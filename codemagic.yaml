@@ -1,0 +1,87 @@
+# Scripture Ripples — Codemagic workflow
+# Repository root is this iOS project (package.json, capacitor.config.json, ios/).
+# Bundle ID: com.sararefundini.scriptureripples
+# Signing: automatic, via the App Store Connect API key added in Codemagic.
+# Destination: TestFlight only (this workflow does not submit to the App Store).
+
+workflows:
+  ios-testflight:
+    name: Scripture Ripples iOS (TestFlight)
+    instance_type: mac_mini_m2
+    max_build_duration: 90
+    integrations:
+      # Name of the App Store Connect key under
+      # Teams > Integrations in Codemagic.
+      # If you named the key something else, change this line to match.
+      app_store_connect: Scripture Ripples
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.sararefundini.scriptureripples
+      vars:
+        XCODE_WORKSPACE: ios/App/App.xcworkspace
+        XCODE_SCHEME: App
+        BUNDLE_ID: com.sararefundini.scriptureripples
+      node: 22
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Install npm dependencies
+        script: |
+          set -e
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+      - name: Sync the web app into the iOS project
+        script: |
+          set -e
+          npx cap sync ios
+      - name: Install CocoaPods
+        script: |
+          set -e
+          if [ -f ios/App/Podfile ]; then
+            cd ios/App
+            pod install
+          fi
+      - name: Set up code signing
+        script: |
+          set -e
+          xcode-project use-profiles
+      - name: Increment build number
+        script: |
+          set -e
+          cd ios/App
+          LATEST=""
+          if LATEST=$(app-store-connect get-latest-testflight-build-number "$BUNDLE_ID" --platform IOS 2>/dev/null); then
+            :
+          elif LATEST=$(app-store-connect get-latest-app-store-build-number "$BUNDLE_ID" --platform IOS 2>/dev/null); then
+            :
+          else
+            LATEST=""
+          fi
+          if ! [[ "$LATEST" =~ ^[0-9]+$ ]]; then
+            LATEST=0
+          fi
+          agvtool new-version -all $((LATEST + 1))
+      - name: Build the App Store package
+        script: |
+          set -e
+          xcode-project build-ipa \
+            --workspace "$XCODE_WORKSPACE" \
+            --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      email:
+        recipients:
+          - scriptureripples.app@gmail.com
+        notify:
+          success: true
+          failure: true
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        submit_to_app_store: false

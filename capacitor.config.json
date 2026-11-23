@@ -1,0 +1,31 @@
+{
+  "appId": "com.sararefundini.scriptureripples",
+  "appName": "Scripture Ripples",
+  "webDir": "www",
+  "server": {
+    "iosScheme": "capacitor",
+    "androidScheme": "https",
+    "appStartPath": "app.html"
+  },
+  "ios": {
+    "contentInset": "automatic",
+    "preferredContentMode": "mobile",
+    "backgroundColor": "#f4ead8",
+    "allowsLinkPreview": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "backgroundColor": "#f4ead8",
+      "launchShowDuration": 3000,
+      "launchAutoHide": false,
+      "showSpinner": false,
+      "splashFullScreen": true,
+      "splashImmersive": true,
+      "androidScaleType": "CENTER"
+    },
+    "StatusBar": {
+      "style": "LIGHT",
+      "backgroundColor": "#f4ead8"
+    }
+  }
+}

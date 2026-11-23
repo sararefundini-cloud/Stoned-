@@ -1,0 +1,30 @@
+{
+  "name": "scripture-ripples",
+  "version": "1.0.0",
+  "description": "Scripture Ripples — an interactive graph of themes throughout Scripture.",
+  "private": true,
+  "author": "Sara Refundini",
+  "license": "UNLICENSED",
+  "scripts": {
+    "build:www": "node -e \"console.log('www/ is already the static app bundle; no compile step.')\"",
+    "sync": "npx cap sync ios",
+    "add:ios": "npx cap add ios",
+    "open:ios": "npx cap open ios",
+    "test:web": "node scripts/ios-web-check.js"
+  },
+  "dependencies": {
+    "@capacitor/app": "^7.1.0",
+    "@capacitor/browser": "^7.0.2",
+    "@capacitor/core": "^7.4.4",
+    "@capacitor/haptics": "^7.0.2",
+    "@capacitor/preferences": "^7.0.2",
+    "@capacitor/share": "^7.0.2",
+    "@capacitor/splash-screen": "^7.0.3",
+    "@capacitor/status-bar": "^7.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.4",
+    "@capacitor/ios": "^7.4.4",
+    "puppeteer-core": "^24.29.1"
+  }
+}
