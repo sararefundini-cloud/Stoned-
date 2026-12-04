@@ -1,0 +1,25 @@
+name: STONED - iOS compile check
+on:
+  push:
+    branches: [stoned-store-screenshot-upload]
+    paths: ['ios/**', 'index.html', 'people/**']
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build unsigned for simulator
+        run: |
+          xcodebuild -project ios/Stoned.xcodeproj -scheme Stoned \
+            -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: Check bundled files
+        run: |
+          APP=build/Build/Products/Release-iphonesimulator/Stoned.app
+          ls "$APP" "$APP/people" "$APP/people/models"
+          test -f "$APP/index.html"
+          test -f "$APP/people/models/mason_jesus.glb"
