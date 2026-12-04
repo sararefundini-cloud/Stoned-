@@ -90,12 +90,28 @@ body.touch #kh{bottom:auto;top:12vh}
 body.choosing #cardp,body.choosing #toast,body.choosing #rot{display:none!important}
 #rot{display:none;position:fixed;left:50%;top:30%;transform:translate(-50%,-50%);z-index:26;font-size:13px;letter-spacing:.15em;background:rgba(10,8,6,.8);border:1px solid rgba(176,141,87,.4);padding:10px 14px;pointer-events:none;text-align:center}
 #errbar{display:none;position:fixed;left:0;right:0;top:0;z-index:99;background:#5a1010;color:#fff;font:12px monospace;padding:8px;white-space:pre-wrap}
-#stick{display:none;position:fixed;left:calc(16px + env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));width:108px;height:108px;border-radius:50%;border:2px solid rgba(214,178,110,.7);background:radial-gradient(circle,rgba(20,14,9,.28) 0%,rgba(10,8,6,.5) 100%);box-shadow:0 0 14px rgba(0,0,0,.5),inset 0 0 10px rgba(214,178,110,.18);z-index:15;pointer-events:auto;touch-action:none;transition:left .22s ease-out,bottom .22s ease-out,top .22s ease-out}
+#stick{display:none;position:fixed;left:calc(16px + env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));width:150px;height:150px;border-radius:50%;border:2px solid rgba(214,178,110,.7);background:radial-gradient(circle,rgba(20,14,9,.28) 0%,rgba(10,8,6,.5) 100%);box-shadow:0 0 14px rgba(0,0,0,.5),inset 0 0 10px rgba(214,178,110,.18);z-index:15;pointer-events:auto;touch-action:none;transition:left .22s ease-out,bottom .22s ease-out,top .22s ease-out}
 #stick.drag{transition:none}
 body.touch.playing #stick{display:block}
-#stick i{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:radial-gradient(circle at 40% 35%,rgba(240,214,160,.9),rgba(176,141,87,.75));border:1px solid rgba(255,236,190,.8);box-shadow:0 1px 6px rgba(0,0,0,.6);pointer-events:none}
+#stick i{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px;border-radius:50%;background:radial-gradient(circle at 40% 35%,rgba(240,214,160,.9),rgba(176,141,87,.75));border:1px solid rgba(255,236,190,.8);box-shadow:0 1px 6px rgba(0,0,0,.6);pointer-events:none}
 #stick b{position:absolute;font-size:10px;line-height:1;color:rgba(232,210,154,.75);pointer-events:none;font-weight:normal}
 #stick .au{left:50%;top:5px;transform:translateX(-50%)}#stick .ad{left:50%;bottom:5px;transform:translateX(-50%)}#stick .al{top:50%;left:6px;transform:translateY(-50%)}#stick .ar{top:50%;right:6px;transform:translateY(-50%)}
+
+#help{font-size:16px;opacity:.8}#prompt{font-size:21px}#toast{font-size:20px}.vt{font-size:19px}#title .ctl{font-size:16px;opacity:.85}#title .cr{font-size:13px}#hud{font-size:14px}#count{font-size:16px}#cue{font-size:14px}
+#touch button{font-size:15px;min-height:48px}
+body.touch #touch button[data-k=use],body.touch #touch button[data-k=putdown]{width:92px;height:92px;border-radius:50%;font-size:16px;font-weight:600;order:-1}
+#touch button[hidden]{display:none!important}
+body.touch #prompt,body.touch #toast{font-size:17px}body.touch .vt{font-size:16px}body.touch #cue{font-size:13px}
+@media (orientation:portrait){body.touch #touch{width:200px}}
+#controls-btn,#hint-btn{display:none;position:fixed;z-index:26;right:14px;font:600 16px/1 Georgia,serif;padding:10px 14px;min-height:44px;background:rgba(20,16,12,.88);color:#f1e3c2;border:1px solid #b08d57;border-radius:6px;cursor:pointer}
+#controls-btn{bottom:14px}#hint-btn{bottom:66px}body.in-game #controls-btn,body.in-game #hint-btn{display:block}
+body.touch #controls-btn{right:auto;left:12px;bottom:auto;top:calc(8px + env(safe-area-inset-top))}body.touch #hint-btn{right:auto;left:12px;bottom:auto;top:calc(62px + env(safe-area-inset-top))}
+#controls-panel{position:fixed;z-index:40;left:50%;top:50%;transform:translate(-50%,-50%);width:min(580px,92vw);max-height:84vh;overflow:auto;background:rgba(14,11,8,.96);color:#f1e3c2;border:1px solid #b08d57;border-radius:8px;padding:18px 22px;font:18px/1.45 Georgia,serif;box-shadow:0 10px 60px #000;pointer-events:auto;touch-action:pan-y}
+#controls-panel[hidden]{display:none}#controls-panel h2{margin:0 0 8px;font-size:22px;letter-spacing:.08em}#controls-panel h3{margin:14px 0 6px;font-size:16px;letter-spacing:.14em;color:#d9b97c}#controls-panel .next{color:#f4d793;margin:0 0 6px}
+#controls-panel table{border-collapse:collapse;width:100%}#controls-panel td{padding:5px 8px;border-top:1px solid rgba(176,141,87,.25);vertical-align:top}#controls-panel td:first-child{white-space:nowrap;color:#f4d793;font-weight:600}
+#controls-panel .x{float:right;font:16px Georgia,serif;min-height:40px;padding:6px 14px;background:transparent;color:#f1e3c2;border:1px solid #b08d57;border-radius:6px}
+#nudge{display:none;position:fixed;z-index:27;left:50%;top:22%;transform:translateX(-50%);width:min(560px,90vw);padding:12px 16px;background:rgba(14,11,8,.92);border:1px solid #b08d57;border-radius:8px;color:#f8ecd0;font:19px/1.4 Georgia,serif;text-align:center;pointer-events:none}
+@media (max-width:620px){#controls-panel{font-size:16px;padding:14px 16px}#nudge{font-size:16px}}
 </style>
 </head>
 <body>
@@ -129,7 +145,7 @@ window.addEventListener("unhandledrejection",function(e){ var g=document.getElem
   <div class="s">A COMPANION TO SCRIPTURE RIPPLES</div>
   <div class="go" id="go">LOADING…</div>
   <div id="nojs" style="margin-top:14px;font-size:12px;opacity:.75;max-width:440px;line-height:1.6">If this never changes to TAP TO ENTER, this viewer blocked the game's script from running. Opening the file in a full web browser usually works.</div>
-  <div class="ctl" id="ctl">WASD / arrow keys move (←/→ turn) · mouse or drag to look · E use · Right-click or K kaleidoscope · T telescope<br>Scroll or Q/E turn / zoom · R scroll of the Law · Enter continue · H hide hints<br>Headphones recommended. The hallway loops.</div>
+  <div class="ctl" id="ctl">WASD / arrow keys move (←/→ turn) · mouse or drag to look · E use · Right-click or K kaleidoscope · T telescope<br>Scroll or Q/E turn / zoom · R scroll of the Law · Enter continue · H or ? all controls<br>Headphones recommended. The hallway loops.</div>
   <div class="cr">Stonings tab and readings from Scripture Ripples, by Sara · KJV text · AI-assisted</div>
 </div>
 <script id="stoning-data" type="application/json">__STONING__</script>

@@ -8,6 +8,7 @@ function frame(){
   // movement
   if(G.area!=='title' && !G.frozen && !G.scrollOpen && !G.choosing){
     let f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-touch.mz, s=(keys.KeyD?1:0)-(keys.KeyA?1:0)+touch.mx;
+    if(TOUCH_STEER && touch.move && Math.abs(touch.mx)>.25) player.yaw-=(touch.mx-Math.sign(touch.mx)*.25)*dt*2.2;
     { const tr=(keys.ArrowRight||keys.KeyL?1:0)-(keys.ArrowLeft||keys.KeyJ?1:0); if(tr) player.yaw-=tr*rawDt*(G.mode==='scope'?.6/G.zoom:1.9); }
     if(G.mode==='kaleido'){ f*=.3; s*=.3; }
     let sp=(keys.ShiftLeft||keys.ShiftRight?4.4:2.5)*(G.area==='hall'?.9:1);

@@ -173,7 +173,7 @@ const touchText = h => !document.body.classList.contains('touch') ? h : String(h
 const byInput = (desk, tch) => document.body.classList.contains('touch') ? tch : desk;
 const ui = {
   toastT:0,
-  toast(html, ms=4500){ const t=$('toast'); t.innerHTML=touchText(html); t.style.opacity=1; clearTimeout(this.toastT); this.toastT=setTimeout(()=>t.style.opacity=0, ms*Math.max(FAST,.4)); },
+  toast(html, ms=4500){ const t=$('toast'); t.innerHTML=touchText(html); t.style.opacity=1; clearTimeout(this.toastT); this.toastT=setTimeout(()=>{ t._armed=1; }, 900); t._armed=0; },
   prompt(s){ const p=$('prompt'); if(p._s!==s){ p._s=s; p.textContent=touchText(s||''); p.style.opacity=s?1:0; } },
   hud(){ const names=['jordan','altar','house','stones']; const lbl={jordan:'JORDAN',altar:'ALTAR',house:'HOUSE',stones:'STONES'};
     $('hud').innerHTML = `LOOP ${String(G.loop).padStart(2,'0')}<br>` + names.map(n=>`<span class="m ${G.done[n]?'on':''}"></span>${G.done[n]?lbl[n]:'· · ·'}`).join('<br>') + (G.attuned&&G.area==='hall'?`<br><span style="color:#e8d29a">THE DOOR: ${lbl[G.attuned]}</span>`:'');
@@ -185,8 +185,8 @@ const ui = {
     const el=$('cue'); if(el && el._c!==c){ el._c=c; if(c) el.textContent=c; el.style.opacity=c?.8:0; } },
   help(){ $('help').style.display=hintsOn?'block':'none';
     $('help').innerHTML = G.hasScope
-      ? 'WASD / arrow keys move · mouse or drag to look · E use<br>Right-click / K kaleidoscope · scroll or Q/E turn<br>T telescope · scroll or Q/E zoom · R scroll of the Law · H hide'
-      : 'WASD / arrow keys move (←/→ turn) · mouse or drag to look · E use · H hide hints'; }
+      ? 'WASD / arrow keys move · mouse or drag to look · E use<br>Right-click / K kaleidoscope · scroll or Q/E turn<br>T telescope · scroll or Q/E zoom · R scroll of the Law · H or ? all controls'
+      : 'WASD / arrow keys move (←/→ turn) · mouse or drag to look · E or Space use · H or ? all controls'; }
 };
 function verseHTML(item){
   if(item.lab==='TEXT'){ const v=V(item.id); return `<div><span class="lab TEXT">TEXT</span><span class="ref">${esc(v.ref)}</span><div class="vt kjv">${esc(v.text)}</div></div>`; }
