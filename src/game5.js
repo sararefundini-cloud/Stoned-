@@ -50,7 +50,7 @@ function visionStones(){
     flying.push({m,from,to:new THREE.Vector3((Math.random()-.5)*.6,.9,(Math.random()-.5)*.6),t:0,dur:.55,hit:true,keepDark}); }
   function dropStone(cw){ const st=cw.f.userData.stone; if(!st) return; const from=st.getWorldPosition(new THREE.Vector3()); st.visible=false; const m=boulder(.09,(Math.random()*1e5)|0,'basalt',0x9a9286); g.add(m); flying.push({m,from,to:new THREE.Vector3(from.x,.1,from.z),t:0,dur:.45,hit:false}); setTimeout(()=>Audio.thud(.35),400); }
   // Sara's clarification: the accused is truly guilty under the Law; the sentence is carried out
-  // (Romans 6:23, not softened). Repenting during the stoning leads to heaven; refusing leads to hell.
+  // (Romans 6:23, not softened). Repenting during the stoning leads to heaven.
   // The heavens opening (as for Stephen) is visual only, not a claim of innocence.
   const witnesses=[crowd[0],crowd[1]];
   (async()=>{
@@ -88,37 +88,29 @@ function startVision(id){ narrClear(); setMode('walk'); G.zoom=1; dropCarry(); (
 /* ---------------- the ending: the Stone Mason ---------------- */
 async function beginEnding(){
   if(G.ended) return; G.ended=true; G.frozen=true; setMode('walk'); narrClear(); Audio.chime(262); $('white').style.opacity=1; await sleep(2000);
-  const hell = G.done.stones==='refuse';
   const g=new THREE.Group(); const sr=rng(99);
   const N=makeNoise(118); const hf=(x,z)=>Math.max(0,Math.hypot(x,z+1)-8)*.25+(N.fbm(x*.1,z*.1)-.5)*.8*smooth(3,9,Math.hypot(x,z+1));
-  g.add(terrain({size:70,seg:IS_MOBILE?70:100,hf,kind:'soil',rep:18,colorFn:(x,z,y,c)=>{ const n=N.fbm(x*.3,z*.3); const k=hell?.45:.8; c.setRGB((.6+n*.3)*k,(.56+n*.28)*k,(.52+n*.24)*k); }}));
+  g.add(terrain({size:70,seg:IS_MOBILE?70:100,hf,kind:'soil',rep:18,colorFn:(x,z,y,c)=>{ const n=N.fbm(x*.3,z*.3); const k=.8; c.setRGB((.6+n*.3)*k,(.56+n*.28)*k,(.52+n*.24)*k); }}));
   // the builders' yard: rubble of rejected stones and squared blocks
   for(let i=0;i<70;i++){ const a=sr()*Math.PI*2, r=2.4+sr()*13; const x=Math.cos(a)*r, z=Math.sin(a)*r-3; const s=sr()<.3?hewnBlock(2000+i):boulder(.1+sr()*.32,2000+i,'basalt',0x8a8070); s.position.set(x,hf(x,z)+.06,z); s.rotation.y=sr()*6; g.add(s); }
-  const corner=boulder(.6,4242,'block',hell?0x8a8070:0xe0d2b4); corner.position.set(1.4,hf(1.4,-4)+.35,-4); g.add(corner);
+  const corner=boulder(.6,4242,'block',0xe0d2b4); corner.position.set(1.4,hf(1.4,-4)+.35,-4); g.add(corner);
   // the Stone Mason: tall, dark-cloaked, rim-lit, turning the rough stone the builders refused
   const mason=makePerson({dress:'cloak',color:0x221e1a,head:'hood',hoodColor:0x1a1714,pose:'hold',h:1.95,beard:0x2a2420,skin:0x6a5040,seed:9}); mason.position.set(0,hf(0,-3.2),-3.2); g.add(mason);
   const held=mason.userData.stone;
-  const rimL=new THREE.DirectionalLight(hell?0xff5a30:0xfff0d8,hell?2.2:3.2); rimL.position.set(0,5,-12); rimL.target=mason; g.add(rimL);
-  const warm=new THREE.PointLight(hell?0xff2a10:0xffd8a0, hell?4:14, 12, 1.5); warm.position.set(0,3,-1.5); g.add(warm);
-  setArea('ending', g, {fog:new THREE.FogExp2(hell?0x2a0a06:0xb4b2ac,hell?.06:.04), bg:hell?0x2a0a06:0xb4b2ac, walk:(x,z)=>Math.hypot(x,z+1)<5.5, ground:hf});
-  const esky=dress(g,{sky:hell?{top:0x140806,hor:0x4a1a10,cloud:0x2a1410,lit:0xff6a30,sun:[0,.1,-1],shaft:.2}:{top:0x7a8692,hor:0xe2e0da,cloud:0xb8bcc0,lit:0xfff4e0,sun:[0,.45,-1],shaft:1.3},
-    mist:[{count:26,radius:16,y:[.1,1.2],size:[6,12],opacity:hell?.18:.35,color:hell?0x5a2a20:0xe8e8e4}], rim:hell?{sky:0x5a2a20,ground:0x0a0402,hemi:.7,rim:0xff5a30,rimI:1.2,rimPos:[0,6,-12]}:{sky:0xe8ecf0,hemi:1.3,rimI:2,rimPos:[0,8,-14]}});
-  if(!hell){ esky.userData.u.uOpen.value=.55; } G.figs.push(mason);
-  player.pos.set(0,0,2); player.yaw=0; player.pitch=.05; Audio.mood({bpm:hell?96:46,filter:hell?220:520,wind:.03,pitch:hell?.8:1.05,beat:hell?.8:.35});
-  G.update=(dt,t)=>{ held.rotation.y+=dt*.3; if(hell) mason.rotation.y=lerp(mason.rotation.y,Math.PI,dt*.4); warm.intensity=(hell?4:14)+Math.sin(t*2)*1.2; };
+  const rimL=new THREE.DirectionalLight(0xfff0d8,3.2); rimL.position.set(0,5,-12); rimL.target=mason; g.add(rimL);
+  const warm=new THREE.PointLight(0xffd8a0, 14, 12, 1.5); warm.position.set(0,3,-1.5); g.add(warm);
+  setArea('ending', g, {fog:new THREE.FogExp2(0xb4b2ac,.04), bg:0xb4b2ac, walk:(x,z)=>Math.hypot(x,z+1)<5.5, ground:hf});
+  const esky=dress(g,{sky:{top:0x7a8692,hor:0xe2e0da,cloud:0xb8bcc0,lit:0xfff4e0,sun:[0,.45,-1],shaft:1.3},
+    mist:[{count:26,radius:16,y:[.1,1.2],size:[6,12],opacity:.35,color:0xe8e8e4}], rim:{sky:0xe8ecf0,hemi:1.3,rimI:2,rimPos:[0,8,-14]}});
+  esky.userData.u.uOpen.value=.55; G.figs.push(mason);
+  player.pos.set(0,0,2); player.yaw=0; player.pitch=.05; Audio.mood({bpm:46,filter:520,wind:.03,pitch:1.05,beat:.35});
+  G.update=(dt,t)=>{ held.rotation.y+=dt*.3; warm.intensity=14+Math.sin(t*2)*1.2; };
   $('white').style.opacity=0; await sleep(1500);
-  if(!hell){
-    await narrate([{lab:'SCENE',title:'The Stone Mason',text:'A cloaked figure turns a rough stone in its hands, the one the builders would not use.'},{lab:'TYPOLOGY',text:'God is Jesus; Jesus is the Mason — one figure. The stone the builders refused is become the head of the corner.'},T('Psalms.118.22'),T('1 Peter.2.4'),T('1 Peter.2.5'),T('1 Peter.2.6'),T('1 Peter.2.7')]);
-    await showLedger(['debt','bigger','who_pays','payment']);
-    await narrate([T('Romans.6.23')]);
-    $('white').style.opacity=1; await sleep(2400);
-    endPanel('THE LOOP IS BROKEN', `<p>The rejected stone is the head of the corner.</p><p style="font-size:14px;opacity:.85">The debt on the ledger is real: <i>${esc(V('Romans.6.23').text)}</i> <span class="ref">(Romans 6:23)</span><br>Eternal life is God\u2019s gift through Jesus Christ, the stone the builders refused: <i>${esc(V('Psalms.118.22').text)}</i> <span class="ref">(Psalm 118:22)</span></p>${creditHTML()}`, 'WALK THE HALLWAY AGAIN', ()=>location.reload());
-  } else {
-    await narrate([{lab:'SCENE',title:'The Stone Mason',text:'The figure holds the rough stone, and turns away. In the vision of the stones, the debt was refused.'}]);
-    await showLedger(['debt','bigger']);
-    await narrate([T('Revelation.20.14')]);
-    endPanel('THE LOOP HOLDS', `<p>The debt and the bigger debt stand on the ledger. The rows for who pays, and payment, stay unread.</p><p style="opacity:.7">The vision of the stones can be entered again.</p>`, 'RETURN TO THE HALLWAY', ()=>{ $('end').style.display='none'; delete G.done.stones; G.ended=false; G.loop++; fade(1,10); enterHall(); fade(0,1200); });
-  }
+  await narrate([{lab:'SCENE',title:'The Stone Mason',text:'A cloaked figure turns a rough stone in its hands, the one the builders would not use.'},{lab:'TYPOLOGY',text:'God is Jesus; Jesus is the Mason — one figure. The stone the builders refused is become the head of the corner.'},T('Psalms.118.22'),T('1 Peter.2.4'),T('1 Peter.2.5'),T('1 Peter.2.6'),T('1 Peter.2.7')]);
+  await showLedger(['debt','bigger','who_pays','payment']);
+  await narrate([T('Romans.6.23')]);
+  $('white').style.opacity=1; await sleep(2400);
+  endPanel('THE LOOP IS BROKEN', `<p>The rejected stone is the head of the corner.</p><p style="font-size:14px;opacity:.85">The debt on the ledger is real: <i>${esc(V('Romans.6.23').text)}</i> <span class="ref">(Romans 6:23)</span><br>Eternal life is God\u2019s gift through Jesus Christ, the stone the builders refused: <i>${esc(V('Psalms.118.22').text)}</i> <span class="ref">(Psalm 118:22)</span></p>${creditHTML()}`, 'WALK THE HALLWAY AGAIN', ()=>location.reload());
 }
 function creditHTML(){ return `<p style="font-size:12px;opacity:.6;letter-spacing:.1em;margin-top:30px">STONED · a companion to Scripture Ripples, by Sara<br>Stonings tab, ledger and readings from Scripture Ripples · KJV text · AI-assisted</p>`; }
 function endPanel(title, html, btn, fn){ const e=$('end'); e.innerHTML=`<h2>${title}</h2>${html}<button>${btn}</button>`; e.style.display='flex'; e.querySelector('button').onclick=fn; unlockPointer(); }

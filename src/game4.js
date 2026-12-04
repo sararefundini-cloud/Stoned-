@@ -191,7 +191,7 @@ function visionAltar(){
     const s=dropCarry(); g.add(s); Audio.thud(.8);
     if(s.userData.hewn){ s.position.copy(site).add(slots[Math.min(placed.length,5)]); ui.toast('The cut face catches the light.');
       await narrate([T('Exodus.20.25')]);
-      for(const p of [...placed,s]){ p.userData.placed=false; scatter(p); } s.visible=false; s.userData.placed=true; placed=[]; $('count').textContent='WHOLE STONES 0 / 6'; Audio.thud(1); ui.toast('The altar falls apart. Begin again with whole stones.'); return; }
+      for(const p of [...placed,s]){ p.userData.placed=false; p.visible=true; scatter(p); } placed=[]; $('count').textContent='WHOLE STONES 0 / 6'; Audio.thud(1); ui.toast('The altar falls apart. Begin again with whole stones.'); return; }
     s.position.copy(site).add(slots[placed.length]); s.userData.placed=true; placed.push(s); $('count').textContent=`WHOLE STONES ${placed.length} / 6`;
     if(placed.length===6) finish(); }}];
   $('count').textContent='WHOLE STONES 0 / 6';
@@ -423,7 +423,7 @@ function visionHouse(){
     for(let i=0;i<slots.length;i++){
       const old=slots[i]; const home=old.userData.home.clone();
       const n=new THREE.Mesh(geo, freshMats[i%freshMats.length]);
-      n.rotation.y=old.rotation.y; n.position.copy(home).add(new THREE.Vector3(0,-1.2,0)); g.add(n);
+      n.rotation.y=old.rotation.y; n.userData.out=false; n.userData.home=home.clone(); n.position.copy(home).add(new THREE.Vector3(0,-1.2,0)); g.add(n); blocks.push(n);
       Audio.thud(.35); await tween(n.position, home, .5); await sleep(180);
     }
     // hide the piled plagued stones? keep them visible outside as "cast out"
@@ -471,6 +471,6 @@ function visionHouse(){
     capVerse('Leviticus.14.40', 'take away the stones in which the plague is');
     ui.toast('Take away only the stones in which the plague is — the ones with mold in the cracks. Pry them out one at a time; they are cast without the city. The whole wall stays.',12000); }
 
-  G.houseApi={ get stage(){ return stage; }, infected, removed, pryOut, beginScrape, beginReplace, beginPlaster, showBird, setCap };
+  G.houseApi={ get stage(){ return stage; }, blocks, infected, removed, pryOut, beginScrape, beginReplace, beginPlaster, showBird, setCap };
 }
 

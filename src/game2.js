@@ -171,9 +171,10 @@ function disableTouchUI(){ if(!isTouch) return; isTouch=false; document.body.cla
 addEventListener('pointerdown',e=>{ lastPT=e.pointerType||''; if(e.pointerType==='mouse' && isTouch && G.area!=='title' && !(e.target.closest && e.target.closest('#stick,#touch,#choices,#narr,#scroll,#ledger,#end,#cardp,#controls-panel,#controls-btn,#hint-btn,#tools,#tip,#nudge'))) disableTouchUI(); },{capture:true});
 addEventListener('touchstart',()=>{ if(!document.body.classList.contains('touch')) enableTouchUI(); },{passive:true,capture:true});
 // block page scroll / pinch / double-tap zoom (scrollable panels excepted)
-document.addEventListener('touchmove',e=>{ if(!(e.target.closest && e.target.closest('#scroll .parch,#ledger .in'))) e.preventDefault(); },{passive:false});
+const SCROLLABLE_PANELS='#scroll .parch,#ledger .in,#controls-panel,#tools';
+document.addEventListener('touchmove',e=>{ if(!(e.target.closest && e.target.closest(SCROLLABLE_PANELS))) e.preventDefault(); },{passive:false});
 ['gesturestart','gesturechange','gestureend','dblclick'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
-addEventListener('touchmove',e=>{ if(e.touches && e.touches.length>1 && !(e.target.closest && e.target.closest('#scroll .parch,#ledger .in'))) e.preventDefault(); },{passive:false});
+addEventListener('touchmove',e=>{ if(e.touches && e.touches.length>1 && !(e.target.closest && e.target.closest(SCROLLABLE_PANELS))) e.preventDefault(); },{passive:false});
 if(isTouch) enableTouchUI();
 {
   const stickHome=()=>{ const s=$('stick'); s.classList.remove('drag'); s.style.left=s.style.top=s.style.bottom=''; s.firstChild.style.transform=''; };
