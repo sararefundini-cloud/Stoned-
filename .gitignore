@@ -1,0 +1,10 @@
+node_modules/
+src/_entry.js
+src/_bundle.js
+*.zip
+*.mp4
+clips/
+video-capture/
+screenshots-preview/
+test-shots-v2/
+test-shots-v3/

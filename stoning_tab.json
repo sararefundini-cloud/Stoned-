@@ -1,0 +1,2012 @@
+{
+  "title": "Stonings",
+  "intro": "If you are reading the Old Testament and come to a stoning, the ledger at the top is the math: the debt the Law names, a bigger debt than the death of the body, who pays, and what happens to that debt. Each card below still shows the statute for that passage, and whether the narrative carried it out, misused it, or left it as an attempt. KJV wording is the verse itself, marked TEXT. Inferences are marked INFERENCE. Counter-cases are included honestly. This companion gathers the 54 stoning verses from the Stones work.",
+  "intro_interpretation": "The Law named stoning as a real sentence, and it also set careful limits: witnesses, and both guilty parties (Deuteronomy 17:6; Leviticus 20:10). The LORD gave the command, the judges decided the case, and only then did the witnesses and the people carry it out (Leviticus 24:13-16; Deuteronomy 17:7-9). In John 8 those conditions are not met. Nadab and Abihu died before the LORD for handling his commands wrongly (Leviticus 10:1-2). Here the accusers stand before him breaking the very Law they claim to carry out, and they walk away alive. (TYPOLOGY) Scripture calls him 'like a refiner's fire' (Malachi 3:2). Fire is not only destruction; it is refinement, death that clears the way for what comes next. By preventing the stoning, Jesus is upholding the Law, not setting it aside. The accusers walk away, and the only one without sin chooses not to throw. He sends her off with mercy: 'go, and sin no more.' Some read this as Jesus rejecting stoning. But ask: did he stop the Law, or this case? He never abolished death as a punishment, and he told Pilate his power was 'given thee from above' (John 19:11). The stones could only end the body. He came to carry the greater debt.",
+  "ledger": {
+    "title": "The ledger",
+    "rows": [
+      {
+        "id": "debt",
+        "label": "Debt",
+        "claim": "TEXT",
+        "summary": "The Law sets a death sentence for the offence. Romans 6:23 says, For the wages of sin is death. Each stoning card below keeps its own statute.",
+        "verse_ids": [
+          "Leviticus.20.10",
+          "Romans.6.23"
+        ],
+        "use_card_law": true
+      },
+      {
+        "id": "bigger",
+        "label": "Bigger debt",
+        "claim": "TEXT",
+        "summary": "These verses distinguish those who kill the body from him who can destroy both soul and body in hell, and they name the second death.",
+        "verse_ids": [
+          "Matthew.10.28",
+          "Luke.12.4",
+          "Luke.12.5",
+          "Revelation.20.14"
+        ],
+        "use_card_law": false
+      },
+      {
+        "id": "who_pays",
+        "label": "Who pays",
+        "claim": "TEXT",
+        "summary": "The accusers, convicted by their own conscience, went out. Jesus said, Neither do I condemn thee: go, and sin no more. They sought to take him, but he escaped out of their hand. Of his life he says, No man taketh it from me, but I lay it down of myself.",
+        "verse_ids": [
+          "John.8.7",
+          "John.8.9",
+          "John.8.11",
+          "John.10.39",
+          "John.10.18"
+        ],
+        "use_card_law": false
+      },
+      {
+        "id": "payment",
+        "label": "Payment",
+        "claim": "INFERENCE",
+        "summary": "The Law named stoning as a real sentence, and it also set careful limits: witnesses, and both guilty parties (Deuteronomy 17:6; Leviticus 20:10). The LORD gave the command, the judges decided the case, and only then did the witnesses and the people carry it out (Leviticus 24:13-16; Deuteronomy 17:7-9). In John 8 those conditions are not met. Nadab and Abihu died before the LORD for handling his commands wrongly (Leviticus 10:1-2). Here the accusers stand before him breaking the very Law they claim to carry out, and they walk away alive. (TYPOLOGY) Scripture calls him 'like a refiner's fire' (Malachi 3:2). Fire is not only destruction; it is refinement, death that clears the way for what comes next. By preventing the stoning, Jesus is upholding the Law, not setting it aside. The accusers walk away, and the only one without sin chooses not to throw. He sends her off with mercy: 'go, and sin no more.' Some read this as Jesus rejecting stoning. But ask: did he stop the Law, or this case? He never abolished death as a punishment, and he told Pilate his power was 'given thee from above' (John 19:11). The stones could only end the body. He came to carry the greater debt.",
+        "sara_reading": "Understanding the significance of the stonings is the premise for 'the wages of sin is death' (Romans 6:23). It shouldn't be softened.",
+        "sara_label": "Sara's reading",
+        "verse_ids": [],
+        "use_card_law": false
+      }
+    ]
+  },
+  "stoning_count": 54,
+  "stoning_ids": [
+    "Exodus.8.26",
+    "Exodus.17.4",
+    "Exodus.19.13",
+    "Exodus.21.28",
+    "Exodus.21.29",
+    "Exodus.21.32",
+    "Leviticus.20.2",
+    "Leviticus.20.27",
+    "Leviticus.24.14",
+    "Leviticus.24.16",
+    "Leviticus.24.23",
+    "Numbers.14.10",
+    "Numbers.15.35",
+    "Numbers.15.36",
+    "Deuteronomy.13.10",
+    "Deuteronomy.17.5",
+    "Deuteronomy.21.21",
+    "Deuteronomy.22.21",
+    "Deuteronomy.22.24",
+    "Joshua.7.25",
+    "1 Samuel.30.6",
+    "2 Samuel.16.6",
+    "2 Samuel.16.13",
+    "1 Kings.12.18",
+    "1 Kings.21.10",
+    "1 Kings.21.13",
+    "1 Kings.21.14",
+    "1 Kings.21.15",
+    "2 Chronicles.10.18",
+    "2 Chronicles.24.21",
+    "2 Chronicles.26.14",
+    "Lamentations.3.53",
+    "Ezekiel.16.40",
+    "Ezekiel.23.47",
+    "Matthew.21.35",
+    "Matthew.23.37",
+    "Mark.12.4",
+    "Luke.13.34",
+    "Luke.20.6",
+    "John.8.5",
+    "John.8.7",
+    "John.8.59",
+    "John.10.31",
+    "John.10.32",
+    "John.10.33",
+    "John.11.8",
+    "Acts.5.26",
+    "Acts.7.58",
+    "Acts.7.59",
+    "Acts.14.5",
+    "Acts.14.19",
+    "2 Corinthians.11.25",
+    "Hebrews.11.37",
+    "Hebrews.12.20"
+  ],
+  "verses": {
+    "Leviticus.24.11": {
+      "ref": "Leviticus 24:11",
+      "text": "And the Israelitish woman’s son blasphemed the name of the Lord, and cursed. And they brought him unto Moses: (and his mother’s name was Shelomith, the daughter of Dibri, of the tribe of Dan:)"
+    },
+    "Leviticus.24.14": {
+      "ref": "Leviticus 24:14",
+      "text": "Bring forth him that hath cursed without the camp; and let all that heard him lay their hands upon his head, and let all the congregation stone him."
+    },
+    "Leviticus.24.16": {
+      "ref": "Leviticus 24:16",
+      "text": "And he that blasphemeth the name of the Lord, he shall surely be put to death, and all the congregation shall certainly stone him: as well the stranger, as he that is born in the land, when he blasphemeth the name of the Lord, shall be put to death."
+    },
+    "Leviticus.24.23": {
+      "ref": "Leviticus 24:23",
+      "text": "And Moses spake to the children of Israel, that they should bring forth him that had cursed out of the camp, and stone him with stones. And the children of Israel did as the Lord commanded Moses."
+    },
+    "Deuteronomy.17.6": {
+      "ref": "Deuteronomy 17:6",
+      "text": "At the mouth of two witnesses, or three witnesses, shall he that is worthy of death be put to death; but at the mouth of one witness he shall not be put to death."
+    },
+    "Deuteronomy.17.7": {
+      "ref": "Deuteronomy 17:7",
+      "text": "The hands of the witnesses shall be first upon him to put him to death, and afterward the hands of all the people. So thou shalt put the evil away from among you."
+    },
+    "Deuteronomy.32.4": {
+      "ref": "Deuteronomy 32:4",
+      "text": "He is the Rock, his work is perfect: for all his ways are judgment: a God of truth and without iniquity, just and right is he."
+    },
+    "John.8.7": {
+      "ref": "John 8:7",
+      "text": "So when they continued asking him, he lifted up himself, and said unto them, He that is without sin among you, let him first cast a stone at her."
+    },
+    "John.8.59": {
+      "ref": "John 8:59",
+      "text": "Then took they up stones to cast at him: but Jesus hid himself, and went out of the temple, going through the midst of them, and so passed by."
+    },
+    "John.10.31": {
+      "ref": "John 10:31",
+      "text": "Then the Jews took up stones again to stone him."
+    },
+    "John.10.32": {
+      "ref": "John 10:32",
+      "text": "Jesus answered them, Many good works have I shewed you from my Father; for which of those works do ye stone me?"
+    },
+    "John.10.33": {
+      "ref": "John 10:33",
+      "text": "The Jews answered him, saying, For a good work we stone thee not; but for blasphemy; and because that thou, being a man, makest thyself God."
+    },
+    "1 Corinthians.10.4": {
+      "ref": "1 Corinthians 10:4",
+      "text": "And did all drink the same spiritual drink: for they drank of that spiritual Rock that followed them: and that Rock was Christ."
+    },
+    "Numbers.15.32": {
+      "ref": "Numbers 15:32",
+      "text": "And while the children of Israel were in the wilderness, they found a man that gathered sticks upon the sabbath day."
+    },
+    "Numbers.15.35": {
+      "ref": "Numbers 15:35",
+      "text": "And the Lord said unto Moses, The man shall be surely put to death: all the congregation shall stone him with stones without the camp."
+    },
+    "Numbers.15.36": {
+      "ref": "Numbers 15:36",
+      "text": "And all the congregation brought him without the camp, and stoned him with stones, and he died; as the Lord commanded Moses."
+    },
+    "Exodus.31.14": {
+      "ref": "Exodus 31:14",
+      "text": "Ye shall keep the sabbath therefore; for it is holy unto you: every one that defileth it shall surely be put to death: for whosoever doeth any work therein, that soul shall be cut off from among his people."
+    },
+    "Joshua.6.18": {
+      "ref": "Joshua 6:18",
+      "text": "And ye, in any wise keep yourselves from the accursed thing, lest ye make yourselves accursed, when ye take of the accursed thing, and make the camp of Israel a curse, and trouble it."
+    },
+    "Joshua.7.19": {
+      "ref": "Joshua 7:19",
+      "text": "And Joshua said unto Achan, My son, give, I pray thee, glory to the Lord God of Israel, and make confession unto him; and tell me now what thou hast done; hide it not from me."
+    },
+    "Joshua.7.20": {
+      "ref": "Joshua 7:20",
+      "text": "And Achan answered Joshua, and said, Indeed I have sinned against the Lord God of Israel, and thus and thus have I done:"
+    },
+    "Joshua.7.24": {
+      "ref": "Joshua 7:24",
+      "text": "And Joshua, and all Israel with him, took Achan the son of Zerah, and the silver, and the garment, and the wedge of gold, and his sons, and his daughters, and his oxen, and his asses, and his sheep, and his tent, and all that he had: and they brought them unto the valley of Achor."
+    },
+    "Joshua.7.25": {
+      "ref": "Joshua 7:25",
+      "text": "And Joshua said, Why hast thou troubled us? the Lord shall trouble thee this day. And all Israel stoned him with stones, and burned them with fire, after they had stoned them with stones."
+    },
+    "1 Kings.21.8": {
+      "ref": "1 Kings 21:8",
+      "text": "So she wrote letters in Ahab’s name, and sealed them with his seal, and sent the letters unto the elders and to the nobles that were in his city, dwelling with Naboth."
+    },
+    "1 Kings.21.9": {
+      "ref": "1 Kings 21:9",
+      "text": "And she wrote in the letters, saying, Proclaim a fast, and set Naboth on high among the people:"
+    },
+    "1 Kings.21.10": {
+      "ref": "1 Kings 21:10",
+      "text": "And set two men, sons of Belial, before him, to bear witness against him, saying, Thou didst blaspheme God and the king. And then carry him out, and stone him, that he may die."
+    },
+    "1 Kings.21.13": {
+      "ref": "1 Kings 21:13",
+      "text": "And there came in two men, children of Belial, and sat before him: and the men of Belial witnessed against him, even against Naboth, in the presence of the people, saying, Naboth did blaspheme God and the king. Then they carried him forth out of the city, and stoned him with stones, that he died."
+    },
+    "1 Kings.21.14": {
+      "ref": "1 Kings 21:14",
+      "text": "Then they sent to Jezebel, saying, Naboth is stoned, and is dead."
+    },
+    "1 Kings.21.15": {
+      "ref": "1 Kings 21:15",
+      "text": "And it came to pass, when Jezebel heard that Naboth was stoned, and was dead, that Jezebel said to Ahab, Arise, take possession of the vineyard of Naboth the Jezreelite, which he refused to give thee for money: for Naboth is not alive, but dead."
+    },
+    "Deuteronomy.19.15": {
+      "ref": "Deuteronomy 19:15",
+      "text": "One witness shall not rise up against a man for any iniquity, or for any sin, in any sin that he sinneth: at the mouth of two witnesses, or at the mouth of three witnesses, shall the matter be established."
+    },
+    "Deuteronomy.19.16": {
+      "ref": "Deuteronomy 19:16",
+      "text": "If a false witness rise up against any man to testify against him that which is wrong;"
+    },
+    "Deuteronomy.19.17": {
+      "ref": "Deuteronomy 19:17",
+      "text": "Then both the men, between whom the controversy is, shall stand before the Lord, before the priests and the judges, which shall be in those days;"
+    },
+    "Deuteronomy.19.18": {
+      "ref": "Deuteronomy 19:18",
+      "text": "And the judges shall make diligent inquisition: and, behold, if the witness be a false witness, and hath testified falsely against his brother;"
+    },
+    "Deuteronomy.19.19": {
+      "ref": "Deuteronomy 19:19",
+      "text": "Then shall ye do unto him, as he had thought to have done unto his brother: so shalt thou put the evil away from among you."
+    },
+    "2 Chronicles.24.20": {
+      "ref": "2 Chronicles 24:20",
+      "text": "And the Spirit of God came upon Zechariah the son of Jehoiada the priest, which stood above the people, and said unto them, Thus saith God, Why transgress ye the commandments of the Lord, that ye cannot prosper? because ye have forsaken the Lord, he hath also forsaken you."
+    },
+    "2 Chronicles.24.21": {
+      "ref": "2 Chronicles 24:21",
+      "text": "And they conspired against him, and stoned him with stones at the commandment of the king in the court of the house of the Lord."
+    },
+    "2 Chronicles.24.22": {
+      "ref": "2 Chronicles 24:22",
+      "text": "Thus Joash the king remembered not the kindness which Jehoiada his father had done to him, but slew his son. And when he died, he said, The Lord look upon it, and require it."
+    },
+    "Psalms.94.22": {
+      "ref": "Psalms 94:22",
+      "text": "But the Lord is my defence; and my God is the rock of my refuge."
+    },
+    "Matthew.23.37": {
+      "ref": "Matthew 23:37",
+      "text": "O Jerusalem, Jerusalem, thou that killest the prophets, and stonest them which are sent unto thee, how often would I have gathered thy children together, even as a hen gathereth her chickens under her wings, and ye would not!"
+    },
+    "1 Kings.12.18": {
+      "ref": "1 Kings 12:18",
+      "text": "Then king Rehoboam sent Adoram, who was over the tribute; and all Israel stoned him with stones, that he died. Therefore king Rehoboam made speed to get him up to his chariot, to flee to Jerusalem."
+    },
+    "2 Chronicles.10.18": {
+      "ref": "2 Chronicles 10:18",
+      "text": "Then king Rehoboam sent Hadoram that was over the tribute; and the children of Israel stoned him with stones, that he died. But king Rehoboam made speed to get him up to his chariot, to flee to Jerusalem."
+    },
+    "2 Samuel.22.2": {
+      "ref": "2 Samuel 22:2",
+      "text": "And he said, The Lord is my rock, and my fortress, and my deliverer;"
+    },
+    "2 Samuel.22.3": {
+      "ref": "2 Samuel 22:3",
+      "text": "The God of my rock; in him will I trust: he is my shield, and the horn of my salvation, my high tower, and my refuge, my saviour; thou savest me from violence."
+    },
+    "Numbers.14.10": {
+      "ref": "Numbers 14:10",
+      "text": "But all the congregation bade stone them with stones. And the glory of the Lord appeared in the tabernacle of the congregation before all the children of Israel."
+    },
+    "1 Samuel.30.6": {
+      "ref": "1 Samuel 30:6",
+      "text": "And David was greatly distressed; for the people spake of stoning him, because the soul of all the people was grieved, every man for his sons and for his daughters: but David encouraged himself in the Lord his God."
+    },
+    "Exodus.17.4": {
+      "ref": "Exodus 17:4",
+      "text": "And Moses cried unto the Lord, saying, What shall I do unto this people? they be almost ready to stone me."
+    },
+    "Exodus.17.6": {
+      "ref": "Exodus 17:6",
+      "text": "Behold, I will stand before thee there upon the rock in Horeb; and thou shalt smite the rock, and there shall come water out of it, that the people may drink. And Moses did so in the sight of the elders of Israel."
+    },
+    "John.8.4": {
+      "ref": "John 8:4",
+      "text": "They say unto him, Master, this woman was taken in adultery, in the very act."
+    },
+    "John.8.5": {
+      "ref": "John 8:5",
+      "text": "Now Moses in the law commanded us, that such should be stoned: but what sayest thou?"
+    },
+    "John.8.9": {
+      "ref": "John 8:9",
+      "text": "And they which heard it, being convicted by their own conscience, went out one by one, beginning at the eldest, even unto the last: and Jesus was left alone, and the woman standing in the midst."
+    },
+    "John.8.10": {
+      "ref": "John 8:10",
+      "text": "When Jesus had lifted up himself, and saw none but the woman, he said unto her, Woman, where are those thine accusers? hath no man condemned thee?"
+    },
+    "John.8.11": {
+      "ref": "John 8:11",
+      "text": "She said, No man, Lord. And Jesus said unto her, Neither do I condemn thee: go, and sin no more."
+    },
+    "Deuteronomy.22.22": {
+      "ref": "Deuteronomy 22:22",
+      "text": "If a man be found lying with a woman married to an husband, then they shall both of them die, both the man that lay with the woman, and the woman: so shalt thou put away evil from Israel."
+    },
+    "Deuteronomy.22.23": {
+      "ref": "Deuteronomy 22:23",
+      "text": "If a damsel that is a virgin be betrothed unto an husband, and a man find her in the city, and lie with her;"
+    },
+    "Deuteronomy.22.24": {
+      "ref": "Deuteronomy 22:24",
+      "text": "Then ye shall bring them both out unto the gate of that city, and ye shall stone them with stones that they die; the damsel, because she cried not, being in the city; and the man, because he hath humbled his neighbour’s wife: so thou shalt put away evil from among you."
+    },
+    "Leviticus.20.10": {
+      "ref": "Leviticus 20:10",
+      "text": "And the man that committeth adultery with another man’s wife, even he that committeth adultery with his neighbour’s wife, the adulterer and the adulteress shall surely be put to death."
+    },
+    "John.8.58": {
+      "ref": "John 8:58",
+      "text": "Jesus said unto them, Verily, verily, I say unto you, Before Abraham was, I am."
+    },
+    "John.10.39": {
+      "ref": "John 10:39",
+      "text": "Therefore they sought again to take him: but he escaped out of their hand,"
+    },
+    "John.11.8": {
+      "ref": "John 11:8",
+      "text": "His disciples say unto him, Master, the Jews of late sought to stone thee; and goest thou thither again?"
+    },
+    "Acts.7.55": {
+      "ref": "Acts 7:55",
+      "text": "But he, being full of the Holy Ghost, looked up stedfastly into heaven, and saw the glory of God, and Jesus standing on the right hand of God,"
+    },
+    "Acts.7.57": {
+      "ref": "Acts 7:57",
+      "text": "Then they cried out with a loud voice, and stopped their ears, and ran upon him with one accord,"
+    },
+    "Acts.7.58": {
+      "ref": "Acts 7:58",
+      "text": "And cast him out of the city, and stoned him: and the witnesses laid down their clothes at a young man’s feet, whose name was Saul."
+    },
+    "Acts.7.59": {
+      "ref": "Acts 7:59",
+      "text": "And they stoned Stephen, calling upon God, and saying, Lord Jesus, receive my spirit."
+    },
+    "Acts.14.5": {
+      "ref": "Acts 14:5",
+      "text": "And when there was an assault made both of the Gentiles, and also of the Jews with their rulers, to use them despitefully, and to stone them,"
+    },
+    "Acts.14.19": {
+      "ref": "Acts 14:19",
+      "text": "And there came thither certain Jews from Antioch and Iconium, who persuaded the people, and, having stoned Paul, drew him out of the city, supposing he had been dead."
+    },
+    "Acts.14.20": {
+      "ref": "Acts 14:20",
+      "text": "Howbeit, as the disciples stood round about him, he rose up, and came into the city: and the next day he departed with Barnabas to Derbe."
+    },
+    "2 Corinthians.11.25": {
+      "ref": "2 Corinthians 11:25",
+      "text": "Thrice was I beaten with rods, once was I stoned, thrice I suffered shipwreck, a night and a day I have been in the deep;"
+    },
+    "Exodus.8.26": {
+      "ref": "Exodus 8:26",
+      "text": "And Moses said, It is not meet so to do; for we shall sacrifice the abomination of the Egyptians to the Lord our God: lo, shall we sacrifice the abomination of the Egyptians before their eyes, and will they not stone us?"
+    },
+    "Luke.20.6": {
+      "ref": "Luke 20:6",
+      "text": "But and if we say, Of men; all the people will stone us: for they be persuaded that John was a prophet."
+    },
+    "Acts.5.26": {
+      "ref": "Acts 5:26",
+      "text": "Then went the captain with the officers, and brought them without violence: for they feared the people, lest they should have been stoned."
+    },
+    "Exodus.19.12": {
+      "ref": "Exodus 19:12",
+      "text": "And thou shalt set bounds unto the people round about, saying, Take heed to yourselves, that ye go not up into the mount, or touch the border of it: whosoever toucheth the mount shall be surely put to death:"
+    },
+    "Exodus.19.13": {
+      "ref": "Exodus 19:13",
+      "text": "There shall not an hand touch it, but he shall surely be stoned, or shot through; whether it be beast or man, it shall not live: when the trumpet soundeth long, they shall come up to the mount."
+    },
+    "Hebrews.12.20": {
+      "ref": "Hebrews 12:20",
+      "text": "(For they could not endure that which was commanded, And if so much as a beast touch the mountain, it shall be stoned, or thrust through with a dart:"
+    },
+    "Leviticus.20.2": {
+      "ref": "Leviticus 20:2",
+      "text": "Again, thou shalt say to the children of Israel, Whosoever he be of the children of Israel, or of the strangers that sojourn in Israel, that giveth any of his seed unto Molech; he shall surely be put to death: the people of the land shall stone him with stones."
+    },
+    "Leviticus.20.27": {
+      "ref": "Leviticus 20:27",
+      "text": "A man also or woman that hath a familiar spirit, or that is a wizard, shall surely be put to death: they shall stone them with stones: their blood shall be upon them."
+    },
+    "Deuteronomy.13.6": {
+      "ref": "Deuteronomy 13:6",
+      "text": "If thy brother, the son of thy mother, or thy son, or thy daughter, or the wife of thy bosom, or thy friend, which is as thine own soul, entice thee secretly, saying, Let us go and serve other gods, which thou hast not known, thou, nor thy fathers;"
+    },
+    "Deuteronomy.13.8": {
+      "ref": "Deuteronomy 13:8",
+      "text": "Thou shalt not consent unto him, nor hearken unto him; neither shall thine eye pity him, neither shalt thou spare, neither shalt thou conceal him:"
+    },
+    "Deuteronomy.13.10": {
+      "ref": "Deuteronomy 13:10",
+      "text": "And thou shalt stone him with stones, that he die; because he hath sought to thrust thee away from the Lord thy God, which brought thee out of the land of Egypt, from the house of bondage."
+    },
+    "Deuteronomy.17.5": {
+      "ref": "Deuteronomy 17:5",
+      "text": "Then shalt thou bring forth that man or that woman, which have committed that wicked thing, unto thy gates, even that man or that woman, and shalt stone them with stones, till they die."
+    },
+    "Deuteronomy.21.18": {
+      "ref": "Deuteronomy 21:18",
+      "text": "If a man have a stubborn and rebellious son, which will not obey the voice of his father, or the voice of his mother, and that, when they have chastened him, will not hearken unto them:"
+    },
+    "Deuteronomy.21.20": {
+      "ref": "Deuteronomy 21:20",
+      "text": "And they shall say unto the elders of his city, This our son is stubborn and rebellious, he will not obey our voice; he is a glutton, and a drunkard."
+    },
+    "Deuteronomy.21.21": {
+      "ref": "Deuteronomy 21:21",
+      "text": "And all the men of his city shall stone him with stones, that he die: so shalt thou put evil away from among you; and all Israel shall hear, and fear."
+    },
+    "Deuteronomy.22.20": {
+      "ref": "Deuteronomy 22:20",
+      "text": "But if this thing be true, and the tokens of virginity be not found for the damsel:"
+    },
+    "Deuteronomy.22.21": {
+      "ref": "Deuteronomy 22:21",
+      "text": "Then they shall bring out the damsel to the door of her father’s house, and the men of her city shall stone her with stones that she die: because she hath wrought folly in Israel, to play the whore in her father’s house: so shalt thou put evil away from among you."
+    },
+    "Exodus.21.28": {
+      "ref": "Exodus 21:28",
+      "text": "If an ox gore a man or a woman, that they die: then the ox shall be surely stoned, and his flesh shall not be eaten; but the owner of the ox shall be quit."
+    },
+    "Exodus.21.29": {
+      "ref": "Exodus 21:29",
+      "text": "But if the ox were wont to push with his horn in time past, and it hath been testified to his owner, and he hath not kept him in, but that he hath killed a man or a woman; the ox shall be stoned, and his owner also shall be put to death."
+    },
+    "Exodus.21.32": {
+      "ref": "Exodus 21:32",
+      "text": "If the ox shall push a manservant or a maidservant; he shall give unto their master thirty shekels of silver, and the ox shall be stoned."
+    },
+    "2 Chronicles.26.14": {
+      "ref": "2 Chronicles 26:14",
+      "text": "And Uzziah prepared for them throughout all the host shields, and spears, and helmets, and habergeons, and bows, and slings to cast stones."
+    },
+    "Lamentations.3.53": {
+      "ref": "Lamentations 3:53",
+      "text": "They have cut off my life in the dungeon, and cast a stone upon me."
+    },
+    "2 Samuel.16.6": {
+      "ref": "2 Samuel 16:6",
+      "text": "And he cast stones at David, and at all the servants of king David: and all the people and all the mighty men were on his right hand and on his left."
+    },
+    "2 Samuel.16.13": {
+      "ref": "2 Samuel 16:13",
+      "text": "And as David and his men went by the way, Shimei went along on the hill’s side over against him, and cursed as he went, and threw stones at him, and cast dust."
+    },
+    "Matthew.21.35": {
+      "ref": "Matthew 21:35",
+      "text": "And the husbandmen took his servants, and beat one, and killed another, and stoned another."
+    },
+    "Mark.12.4": {
+      "ref": "Mark 12:4",
+      "text": "And again he sent unto them another servant; and at him they cast stones, and wounded him in the head, and sent him away shamefully handled."
+    },
+    "Matthew.21.39": {
+      "ref": "Matthew 21:39",
+      "text": "And they caught him, and cast him out of the vineyard, and slew him."
+    },
+    "Matthew.21.42": {
+      "ref": "Matthew 21:42",
+      "text": "Jesus saith unto them, Did ye never read in the scriptures, The stone which the builders rejected, the same is become the head of the corner: this is the Lord’s doing, and it is marvellous in our eyes?"
+    },
+    "Psalms.118.22": {
+      "ref": "Psalms 118:22",
+      "text": "The stone which the builders refused is become the head stone of the corner."
+    },
+    "Luke.13.34": {
+      "ref": "Luke 13:34",
+      "text": "O Jerusalem, Jerusalem, which killest the prophets, and stonest them that are sent unto thee; how often would I have gathered thy children together, as a hen doth gather her brood under her wings, and ye would not!"
+    },
+    "Hebrews.11.37": {
+      "ref": "Hebrews 11:37",
+      "text": "They were stoned, they were sawn asunder, were tempted, were slain with the sword: they wandered about in sheepskins and goatskins; being destitute, afflicted, tormented;"
+    },
+    "Ezekiel.16.40": {
+      "ref": "Ezekiel 16:40",
+      "text": "They shall also bring up a company against thee, and they shall stone thee with stones, and thrust thee through with their swords."
+    },
+    "Ezekiel.23.47": {
+      "ref": "Ezekiel 23:47",
+      "text": "And the company shall stone them with stones, and dispatch them with their swords; they shall slay their sons and their daughters, and burn up their houses with fire."
+    },
+    "Romans.6.23": {
+      "ref": "Romans 6:23",
+      "text": "For the wages of sin is death; but the gift of God is eternal life through Jesus Christ our Lord."
+    },
+    "Matthew.10.28": {
+      "ref": "Matthew 10:28",
+      "text": "And fear not them which kill the body, but are not able to kill the soul: but rather fear him which is able to destroy both soul and body in hell."
+    },
+    "Luke.12.4": {
+      "ref": "Luke 12:4",
+      "text": "And I say unto you my friends, Be not afraid of them that kill the body, and after that have no more that they can do."
+    },
+    "Luke.12.5": {
+      "ref": "Luke 12:5",
+      "text": "But I will forewarn you whom ye shall fear: Fear him, which after he hath killed hath power to cast into hell; yea, I say unto you, Fear him."
+    },
+    "Revelation.20.14": {
+      "ref": "Revelation 20:14",
+      "text": "And death and hell were cast into the lake of fire. This is the second death."
+    },
+    "John.10.18": {
+      "ref": "John 10:18",
+      "text": "No man taketh it from me, but I lay it down of myself. I have power to lay it down, and I have power to take it again. This commandment have I received of my Father."
+    }
+  },
+  "cards": [
+    {
+      "id": "blasphemer_lev24",
+      "title": "The son of Shelomith (Leviticus 24)",
+      "group": "Recorded events",
+      "outcome": "Killed, as the Lord commanded Moses",
+      "passage_ids": [
+        "Leviticus.24.11",
+        "Leviticus.24.14",
+        "Leviticus.24.16",
+        "Leviticus.24.23"
+      ],
+      "law_ids": [
+        "Leviticus.24.16",
+        "Deuteronomy.17.6",
+        "Deuteronomy.17.7"
+      ],
+      "law_observation": "The statute says that he who blasphemes the name of the Lord shall surely be put to death, and all the congregation shall certainly stone him. The same chapter requires those who heard him to lay their hands on his head. Deuteronomy requires two or three witnesses, and that the witnesses’ hands be first upon him.",
+      "practice_verdict": "carried out as commanded",
+      "practice_ids": [
+        "Leviticus.24.11",
+        "Leviticus.24.14",
+        "Leviticus.24.23"
+      ],
+      "practice_observation": "The narrative says the Israelitish woman’s son blasphemed the name of the Lord, and cursed; that the Lord commanded he be brought forth and stoned; and that the children of Israel did as the Lord commanded Moses.",
+      "practice_interpretation": "",
+      "rock_ids": [
+        "Deuteronomy.32.4"
+      ],
+      "rock_observation": "Deuteronomy 32:4 calls the Lord a Rock, and says his work is perfect and all his ways are judgment. The Leviticus narrative presents the death as the Lord’s command carried out.",
+      "rock_interpretation": "",
+      "jesus_ids": [
+        "John.8.7",
+        "John.8.59",
+        "John.10.31",
+        "John.10.32",
+        "John.10.33",
+        "1 Corinthians.10.4"
+      ],
+      "jesus_observation": "John 8 and 10 record charges of blasphemy and stones taken up against Jesus. 1 Corinthians 10:4 says, and that Rock was Christ.",
+      "jesus_interpretation": "One reading of these verses together is that under the Law sin is a matter of death, that the Lord is called a Rock, and that the New Testament says that Rock was Christ, who himself faced stones and, in the gospel, takes the place of the guilty. That is a reading, not a sentence the stoning passage itself writes out.",
+      "graph_nodes": [
+        "Rock / Stones",
+        "Rock / Stones::god_rock",
+        "God",
+        "Jesus",
+        "before_abraham",
+        "light_of_the_world"
+      ],
+      "search_extra": "Leviticus 24 Lev 24 blasphemer Shelomith cursed blasphemy"
+    },
+    {
+      "id": "sabbath_gatherer_num15",
+      "title": "The sabbath gatherer (Numbers 15)",
+      "group": "Recorded events",
+      "outcome": "Killed, as the Lord commanded Moses",
+      "passage_ids": [
+        "Numbers.15.32",
+        "Numbers.15.35",
+        "Numbers.15.36"
+      ],
+      "law_ids": [
+        "Exodus.31.14",
+        "Numbers.15.35",
+        "Deuteronomy.17.6",
+        "Deuteronomy.17.7"
+      ],
+      "law_observation": "Exodus 31:14 says the sabbath is holy, and that everyone who defiles it shall surely be put to death. In this chapter the Lord tells Moses the man shall be surely put to death, and that all the congregation shall stone him with stones without the camp.",
+      "practice_verdict": "carried out as commanded",
+      "practice_ids": [
+        "Numbers.15.32",
+        "Numbers.15.35",
+        "Numbers.15.36"
+      ],
+      "practice_observation": "The narrative says they found a man gathering sticks on the sabbath day; that the Lord said he must be stoned; and that all the congregation stoned him with stones, and he died, as the Lord commanded Moses.",
+      "practice_interpretation": "",
+      "rock_ids": [
+        "Deuteronomy.32.4"
+      ],
+      "rock_observation": "Deuteronomy 32:4 calls the Lord a Rock, and says all his ways are judgment. This account presents the death as the Lord’s command carried out.",
+      "rock_interpretation": "",
+      "jesus_ids": [
+        "John.8.7",
+        "John.8.59",
+        "John.10.31",
+        "John.10.32",
+        "John.10.33",
+        "1 Corinthians.10.4"
+      ],
+      "jesus_observation": "The Gospels record men taking up stones, and 1 Corinthians 10:4 says that Rock was Christ.",
+      "jesus_interpretation": "One reading of these verses together is that under the Law sin is a matter of death, that the Lord is called a Rock, and that the New Testament says that Rock was Christ, who himself faced stones and, in the gospel, takes the place of the guilty. That is a reading, not a sentence the stoning passage itself writes out.",
+      "graph_nodes": [
+        "Rock / Stones",
+        "God",
+        "Jesus"
+      ],
+      "search_extra": "Numbers 15 Num 15 sabbath sticks gatherer wilderness"
+    },
+    {
+      "id": "achan_josh7",
+      "title": "Achan (Joshua 7)",
+      "group": "Recorded events",
+      "outcome": "Killed; the text also says they stoned them, and burned them with fire",
+      "passage_ids": [
+        "Joshua.6.18",
+        "Joshua.7.19",
+        "Joshua.7.20",
+        "Joshua.7.24",
+        "Joshua.7.25"
+      ],
+      "law_ids": [
+        "Joshua.6.18",
+        "Joshua.7.25"
+      ],
+      "law_observation": "Joshua 6:18 warned Israel to keep themselves from the accursed / devoted thing, lest they make the camp accursed. Joshua 7 does not quote a separate stoning statute; the punishment recorded is that Israel stoned him with stones, and burned them with fire, after they had stoned them with stones.",
+      "practice_verdict": "presented as carried out under the ban",
+      "practice_ids": [
+        "Joshua.7.19",
+        "Joshua.7.20",
+        "Joshua.7.24",
+        "Joshua.7.25"
+      ],
+      "practice_observation": "The chapter records that the Lord identified the guilty party by lot, that Joshua told Achan to give glory to the Lord and confess, and that Achan said he had sinned and had taken the spoil. Israel brought Achan, the spoil, his sons and daughters, his livestock and tent to the valley of Achor. The text says all Israel stoned him with stones, and burned them with fire, after they had stoned them with stones. This companion does not add a legal ruling beyond those verses, including the mention of his family.",
+      "practice_interpretation": "",
+      "rock_ids": [
+        "Deuteronomy.32.4"
+      ],
+      "rock_observation": "Deuteronomy 32:4 says the Lord is the Rock, and all his ways are judgment. Joshua’s words in 7:25 are, Why hast thou troubled us? the Lord shall trouble thee this day.",
+      "rock_interpretation": "",
+      "jesus_ids": [
+        "John.8.7",
+        "John.8.59",
+        "John.10.31",
+        "John.10.32",
+        "John.10.33",
+        "1 Corinthians.10.4"
+      ],
+      "jesus_observation": "The New Testament verses below speak of Christ as the Rock, and of stones taken up against him. They are not a second narrative of Achan.",
+      "jesus_interpretation": "One reading of these verses together is that under the Law sin is a matter of death, that the Lord is called a Rock, and that the New Testament says that Rock was Christ, who himself faced stones and, in the gospel, takes the place of the guilty. That is a reading, not a sentence the stoning passage itself writes out.",
+      "graph_nodes": [
+        "Rock / Stones",
+        "God",
+        "Jesus"
+      ],
+      "search_extra": "Joshua 7 Josh 7 Achan Achor devoted accursed Jericho wedge of gold"
+    },
+    {
+      "id": "naboth_1kgs21",
+      "title": "Naboth the Jezreelite (1 Kings 21)",
+      "group": "Recorded events",
+      "outcome": "Killed under a charge the narrative itself marks as contrived",
+      "passage_ids": [
+        "1 Kings.21.8",
+        "1 Kings.21.9",
+        "1 Kings.21.10",
+        "1 Kings.21.13",
+        "1 Kings.21.14",
+        "1 Kings.21.15"
+      ],
+      "law_ids": [
+        "Leviticus.24.16",
+        "Deuteronomy.17.6",
+        "Deuteronomy.17.7",
+        "Deuteronomy.19.15",
+        "Deuteronomy.19.16",
+        "Deuteronomy.19.17",
+        "Deuteronomy.19.18",
+        "Deuteronomy.19.19"
+      ],
+      "law_observation": "The charge spoken in the trial is blasphemy against God and the king, which Leviticus 24:16 treats as a capital offence by stoning. Deuteronomy 17:6-7 requires two or three witnesses. Deuteronomy 19:16-19 requires the judges to make diligent inquisition if a false witness rises up, and to do to the false witness as he had thought to do unto his brother.",
+      "practice_verdict": "the Law was misused",
+      "practice_ids": [
+        "1 Kings.21.8",
+        "1 Kings.21.9",
+        "1 Kings.21.10",
+        "1 Kings.21.13",
+        "1 Kings.21.14"
+      ],
+      "practice_observation": "The same chapter says Jezebel wrote letters in Ahab’s name to have two men, sons of Belial, bear witness, saying, Thou didst blaspheme God and the king, and then to stone him. The men of Belial witnessed against Naboth, and they stoned him with stones, that he died. The narrative itself presents the witnesses and the charge as arranged, not as a finding reached by diligent inquisition.",
+      "practice_interpretation": "This is a clear counter-case to any claim that every stoning in the Bible is a just carrying-out of the Law. The book records the murder and later judges it (see also 1 Kings 21:19).",
+      "rock_ids": [
+        "Deuteronomy.32.4",
+        "Deuteronomy.19.15"
+      ],
+      "rock_observation": "Deuteronomy 32:4 says all the Lord’s ways are judgment. The Law also provides for the case of a false witness. The Naboth story is one of the places the text itself shows that provision being ignored.",
+      "rock_interpretation": "",
+      "jesus_ids": [
+        "John.8.7",
+        "John.8.59",
+        "John.10.31",
+        "John.10.32",
+        "John.10.33",
+        "1 Corinthians.10.4"
+      ],
+      "jesus_observation": "John 8-10 records stones and a blasphemy charge against Jesus. The contrast with Naboth is a reading of those texts side by side: in one passage false witnesses are openly arranged; in the other, Jesus answers a blasphemy charge and is not stoned in the account.",
+      "jesus_interpretation": "One reading of these verses together is that under the Law sin is a matter of death, that the Lord is called a Rock, and that the New Testament says that Rock was Christ, who himself faced stones and, in the gospel, takes the place of the guilty. That is a reading, not a sentence the stoning passage itself writes out.",
+      "graph_nodes": [
+        "Rock / Stones",
+        "God",
+        "Jesus",
+        "before_abraham",
+        "light_of_the_world"
+      ],
+      "search_extra": "1 Kings 21 1Kgs Naboth Jezebel Ahab Jezreel vineyard Belial false witness"
+    },
+    {
+      "id": "zechariah_2chr24",
+      "title": "Zechariah son of Jehoiada (2 Chronicles 24)",
+      "group": "Recorded events",
+      "outcome": "Killed at the commandment of the king",
+      "passage_ids": [
+        "2 Chronicles.24.20",
+        "2 Chronicles.24.21",
+        "2 Chronicles.24.22"
+      ],
+      "law_ids": [
+        "Deuteronomy.17.6",
+        "Deuteronomy.17.7"
+      ],
+      "law_observation": "No stoning statute in the Law names the killing of a prophet for saying, Why transgress ye the commandments of the Lord. The ordinary capital process in Deuteronomy 17 requires witnesses and a judgment, not a royal order against a speaker of the Lord’s word.",
+      "practice_verdict": "not presented as a lawful trial",
+      "practice_ids": [
+        "2 Chronicles.24.20",
+        "2 Chronicles.24.21",
+        "2 Chronicles.24.22"
+      ],
+      "practice_observation": "The text says the Spirit of God came upon Zechariah, that he rebuked the people for transgressing the commandments of the Lord, that they conspired against him, and that they stoned him with stones at the commandment of the king in the court of the house of the Lord. As he died he said, The Lord look upon it, and require it. His father Jehoiada had shown kindness to Joash; the verse notes that Joash remembered not that kindness.",
+      "practice_interpretation": "The passage reads as violence against a prophet, not as the congregation carrying out a statute against a convicted offender.",
+      "rock_ids": [
+        "Deuteronomy.32.4",
+        "Psalms.94.22"
+      ],
+      "rock_observation": "Deuteronomy 32:4 says the Lord is the Rock, and his ways are judgment. Psalm 94:22 calls God the rock of my refuge. Zechariah’s last recorded words appeal to the Lord to look upon the deed.",
+      "rock_interpretation": "",
+      "jesus_ids": [
+        "John.8.7",
+        "John.8.59",
+        "John.10.31",
+        "John.10.32",
+        "John.10.33",
+        "1 Corinthians.10.4",
+        "Matthew.23.37"
+      ],
+      "jesus_observation": "Jesus later says Jerusalem kills the prophets and stones them which are sent unto her (Matthew 23:37). The Gospels also record stones taken up against Jesus himself.",
+      "jesus_interpretation": "One reading of these verses together is that under the Law sin is a matter of death, that the Lord is called a Rock, and that the New Testament says that Rock was Christ, who himself faced stones and, in the gospel, takes the place of the guilty. That is a reading, not a sentence the stoning passage itself writes out.",
+      "graph_nodes": [
+        "Rock / Stones",
+        "God",
+        "Jesus"
+      ],
+      "search_extra": "2 Chronicles 24 2Chr Zechariah Jehoiada Joash court house of the Lord prophet"
+    },
+    {
+      "id": "adoram_rehoboam",
+      "title": "Adoram / Hadoram (1 Kings 12; 2 Chronicles 10)",
+      "group": "Recorded events",
+      "outcome": "Killed; no legal charge is stated",
+      "passage_ids": [
+        "1 Kings.12.18",
+        "2 Chronicles.10.18"
+      ],
+      "law_ids": [
+        "Deuteronomy.17.6",
+        "Deuteronomy.17.7"
+      ],
+      "law_observation": "The verses do not cite a statute or a trial. Deuteronomy’s capital process is witnesses and judgment; that process is not described here.",
+      "practice_verdict": "not a legal stoning in the text",
+      "practice_ids": [
+        "1 Kings.12.18",
+        "2 Chronicles.10.18"
+      ],
+      "practice_observation": "King Rehoboam sent Adoram (called Hadoram in 2 Chronicles), who was over the tribute, during the revolt of Israel. Both accounts say all Israel, or the children of Israel, stoned him with stones, that he died, and that the king fled to Jerusalem. No blasphemy, sabbath, or idolatry charge is stated.",
+      "practice_interpretation": "",
+      "rock_ids": [
+        "2 Samuel.22.2",
+        "2 Samuel.22.3",
+        "Psalms.94.22"
+      ],
+      "rock_observation": "The recorded refuge in the passage is Rehoboam fleeing to Jerusalem. The Rock and refuge verses name the Lord, not the king’s chariot.",
+      "rock_interpretation": "",
+      "jesus_ids": [
+        "John.8.7",
+        "John.8.59",
+        "John.10.31",
+        "John.10.32",
+        "John.10.33",
+        "1 Corinthians.10.4"
+      ],
+      "jesus_observation": "This event is a political killing with stones. It is included so the companion does not treat every stoning as a court carrying out the Law.",
+      "jesus_interpretation": "This passage does not itself point to a trial of Jesus. It is listed as a counter-case: a stoning without the legal process the Law describes.",
+      "graph_nodes": [
+        "Rock / Stones",
+        "God",
+        "Jesus"
+      ],
+      "search_extra": "1 Kings 12 2 Chronicles 10 Adoram Hadoram Rehoboam tribute revolt"
+    },
+    {
+      "id": "joshua_caleb_num14",
+      "title": "Joshua and Caleb (Numbers 14:10)",
+      "group": "Attempts, threats, and fears",
+      "outcome": "Not carried out",
+      "passage_ids": [
+        "Numbers.14.10"
+      ],
+      "law_ids": [
+        "Deuteronomy.17.6",
+        "Deuteronomy.17.7"
+      ],
+      "law_observation": "The verse does not name a statute they had broken. The congregation had just heard Joshua and Caleb’s report (Numbers 14:6-9).",
+      "practice_verdict": "not carried out",
+      "practice_ids": [
+        "Numbers.14.10"
+      ],
+      "practice_observation": "The text says all the congregation bade stone them with stones, and that the glory of the Lord appeared in the tabernacle. It does not say they were stoned.",
+      "practice_interpretation": "",
+      "rock_ids": [
+        "Deuteronomy.32.4",
+        "2 Samuel.22.2",
+        "2 Samuel.22.3",
+        "Psalms.94.22"
+      ],
+      "rock_observation": "The immediate check in the verse is the appearing of the glory of the Lord. Deuteronomy 32:4 and the refuge psalms name the Lord as Rock and refuge.",
+      "rock_interpretation": "",
+      "jesus_ids": [
+        "John.8.7",
+        "John.8.59",
+        "John.10.31",
+        "John.10.32",
+        "John.10.33",
+        "1 Corinthians.10.4"
+      ],
+      "jesus_observation": "An attempt to stone faithful witnesses is stopped in the narrative. The Gospels record other attempts against Jesus that he also escaped in the account.",
+      "jesus_interpretation": "One reading of these verses together is that under the Law sin is a matter of death, that the Lord is called a Rock, and that the New Testament says that Rock was Christ, who himself faced stones and, in the gospel, takes the place of the guilty. That is a reading, not a sentence the stoning passage itself writes out.",
+      "graph_nodes": [
+        "Rock / Stones",
+        "God",
+        "Jesus"
+      ],
+      "search_extra": "Numbers 14 Num 14 Joshua Caleb spies congregation glory"
+    },
+    {
+      "id": "david_ziklag_1sam30",
+      "title": "David at Ziklag (1 Samuel 30:6)",
+      "group": "Attempts, threats, and fears",
+      "outcome": "Not carried out",
+      "passage_ids": [
+        "1 Samuel.30.6"
+      ],
+      "law_ids": [
+        "Deuteronomy.17.6",
+        "Deuteronomy.17.7"
+      ],
+      "law_observation": "The verse states no legal charge and no trial.",
+      "practice_verdict": "not carried out",
+      "practice_ids": [
+        "1 Samuel.30.6"
+      ],
+      "practice_observation": "David was greatly distressed, for the people spake of stoning him, because the soul of all the people was grieved, every man for his sons and for his daughters, after Ziklag was raided. The same verse says, but David encouraged himself in the Lord his God.",
+      "practice_interpretation": "",
+      "rock_ids": [
+        "1 Samuel.30.6",
+        "2 Samuel.22.2",
+        "2 Samuel.22.3"
+      ],
+      "rock_observation": "The refuge in the verse is not a fortress of stone but this: David encouraged himself in the Lord his God. In 2 Samuel 22 David later says, The Lord is my rock, and my fortress, and my deliverer.",
+      "rock_interpretation": "",
+      "jesus_ids": [
+        "John.8.7",
+        "John.8.59",
+        "John.10.31",
+        "John.10.32",
+        "John.10.33",
+        "1 Corinthians.10.4"
+      ],
+      "jesus_observation": "The verse already joins a threat of stones with taking refuge in the Lord. The New Testament says that Rock was Christ.",
+      "jesus_interpretation": "One reading of these verses together is that under the Law sin is a matter of death, that the Lord is called a Rock, and that the New Testament says that Rock was Christ, who himself faced stones and, in the gospel, takes the place of the guilty. That is a reading, not a sentence the stoning passage itself writes out.",
+      "graph_nodes": [
+        "Rock / Stones",
+        "Rock / Stones::god_rock",
+        "God",
+        "Jesus"
+      ],
+      "search_extra": "1 Samuel 30 1Sam David Ziklag distressed encouraged"
+    },
+    {
+      "id": "moses_ex17",
+      "title": "Moses at Rephidim (Exodus 17:4)",
+      "group": "Attempts, threats, and fears",
+      "outcome": "Not carried out",
+      "passage_ids": [
+        "Exodus.17.4",
+        "Exodus.17.6"
+      ],
+      "law_ids": [
+        "Deuteronomy.17.6",
+        "Deuteronomy.17.7"
+      ],
+      "law_observation": "Moses’ cry is not a trial under a statute. The people had chided him for water.",
+      "practice_verdict": "not carried out",
+      "practice_ids": [
+        "Exodus.17.4",
+        "Exodus.17.6"
+      ],
+      "practice_observation": "Moses cried, What shall I do unto this people? they be almost ready to stone me. In the same passage the Lord says he will stand before Moses upon the rock in Horeb, and that Moses is to smite the rock, and there shall come water out of it.",
+      "practice_interpretation": "",
+      "rock_ids": [
+        "Exodus.17.6",
+        "1 Corinthians.10.4"
+      ],
+      "rock_observation": "The rock in Horeb is in the same episode as the fear of being stoned. Paul later writes of Israel, they drank of that spiritual Rock that followed them: and that Rock was Christ (1 Corinthians 10:4).",
+      "rock_interpretation": "",
+      "jesus_ids": [
+        "1 Corinthians.10.4",
+        "John.8.7",
+        "John.8.59",
+        "John.10.31",
+        "John.10.32",
+        "John.10.33"
+      ],
+      "jesus_observation": "1 Corinthians 10:4 is the text that itself names the wilderness rock as Christ. The link is made in the canon, not added from outside it.",
+      "jesus_interpretation": "This is one of the tightest stone/rock joins in the companion: a threat to stone Moses, water from the rock, and Paul’s words, that Rock was Christ.",
+      "graph_nodes": [
+        "Rock / Stones",
+        "Rock / Stones::water_from_rock",
+        "Rock / Stones::christ_rock",
+        "God",
+        "Jesus"
+      ],
+      "search_extra": "Exodus 17 Ex 17 Moses Rephidim Massah Meribah water rock almost ready to stone"
+    },
+    {
+      "id": "woman_adultery_john8",
+      "title": "The woman taken in adultery (John 8)",
+      "group": "Recorded events",
+      "outcome": "Not stoned, and not condemned in the passage",
+      "passage_ids": [
+        "John.8.4",
+        "John.8.5",
+        "John.8.7",
+        "John.8.9",
+        "John.8.10",
+        "John.8.11",
+        "Deuteronomy.22.22",
+        "Deuteronomy.22.23",
+        "Deuteronomy.22.24"
+      ],
+      "law_ids": [
+        "Leviticus.20.10",
+        "Deuteronomy.22.22",
+        "Deuteronomy.22.24",
+        "John.8.5",
+        "Deuteronomy.17.6",
+        "Deuteronomy.17.7"
+      ],
+      "law_observation": "The accusers say, Moses in the law commanded us, that such should be stoned. Leviticus 20:10 says the adulterer and the adulteress shall surely be put to death. Deuteronomy 22:22-24 treats adultery, and in the case of a betrothed damsel in the city, stoning of both parties. Deuteronomy 17 requires witnesses, and that the witnesses’ hands be first.",
+      "practice_verdict": "not carried out",
+      "practice_ids": [
+        "John.8.7",
+        "John.8.9",
+        "John.8.10",
+        "John.8.11"
+      ],
+      "practice_observation": "Jesus said, He that is without sin among you, let him first cast a stone at her. They went out, beginning at the eldest. He asked, hath no man condemned thee? She said, No man, Lord. He said, Neither do I condemn thee: go, and sin no more. The passage does not record a stoning, and it does not say the woman was found innocent of the charge; it records that no accuser remained and that Jesus did not condemn her.",
+      "practice_interpretation": "",
+      "rock_ids": [
+        "Deuteronomy.32.4"
+      ],
+      "rock_observation": "The Law’s own witness rule (the hands of the witnesses shall be first) is the background of Jesus’ words about who should first cast a stone.",
+      "rock_interpretation": "",
+      "jesus_ids": [
+        "John.8.7",
+        "John.8.11",
+        "1 Corinthians.10.4"
+      ],
+      "jesus_observation": "The words are spoken by Jesus in the temple, in the same Gospel stretch where men later take up stones against him (John 8:59).",
+      "jesus_interpretation": "A careful reading is that Jesus does not set aside the fact of sin (go, and sin no more) and does not carry out the sentence. This companion does not claim the passage abolishes the Law’s witness rules; it records what he said and did in the account.",
+      "graph_nodes": [
+        "Rock / Stones",
+        "Jesus",
+        "light_of_the_world",
+        "God"
+      ],
+      "search_extra": "John 8 woman adultery adulterous first cast a stone without sin condemn"
+    },
+    {
+      "id": "jesus_john8_59",
+      "title": "Stones taken up against Jesus (John 8:59)",
+      "group": "Attempts, threats, and fears",
+      "outcome": "He escaped; the stoning was not carried out",
+      "passage_ids": [
+        "John.8.58",
+        "John.8.59"
+      ],
+      "law_ids": [
+        "Leviticus.24.16",
+        "Deuteronomy.17.6",
+        "Deuteronomy.17.7"
+      ],
+      "law_observation": "Leviticus 24:16 is the blasphemy statute. In the verses just before, Jesus said, Before Abraham was, I am, and they took up stones to cast at him.",
+      "practice_verdict": "attempt, not carried out",
+      "practice_ids": [
+        "John.8.58",
+        "John.8.59"
+      ],
+      "practice_observation": "The text says they took up stones to cast at him, but Jesus hid himself, and went out of the temple, going through the midst of them, and so passed by. No completed legal process is recorded in the verse.",
+      "practice_interpretation": "",
+      "rock_ids": [
+        "1 Corinthians.10.4",
+        "Deuteronomy.32.4"
+      ],
+      "rock_observation": "1 Corinthians 10:4 says that Rock was Christ. Deuteronomy 32:4 calls the Lord the Rock.",
+      "rock_interpretation": "",
+      "jesus_ids": [
+        "John.8.58",
+        "John.8.59",
+        "1 Corinthians.10.4"
+      ],
+      "jesus_observation": "The verse is one of the places the Gospels themselves put stones in the hands of men against Jesus, immediately after the words, Before Abraham was, I am.",
+      "jesus_interpretation": "This companion reads the attempt as men applying the blasphemy statute to Jesus’ claim. Whether that application was right is the very question the Gospel is pressing; the verse does not record a lawful conviction.",
+      "graph_nodes": [
+        "Jesus",
+        "before_abraham",
+        "God",
+        "Rock / Stones",
+        "Rock / Stones::christ_rock",
+        "light_of_the_world"
+      ],
+      "search_extra": "John 8:59 I am Abraham stones temple hid himself"
+    },
+    {
+      "id": "jesus_john10",
+      "title": "Stones taken up against Jesus (John 10)",
+      "group": "Attempts, threats, and fears",
+      "outcome": "He escaped; the stoning was not carried out",
+      "passage_ids": [
+        "John.10.31",
+        "John.10.32",
+        "John.10.33",
+        "John.10.39",
+        "John.11.8"
+      ],
+      "law_ids": [
+        "Leviticus.24.16",
+        "Deuteronomy.17.6",
+        "Deuteronomy.17.7"
+      ],
+      "law_observation": "The speakers themselves name the charge: For a good work we stone thee not; but for blasphemy; and because that thou, being a man, makest thyself God. That is the language of the blasphemy law in Leviticus 24:16.",
+      "practice_verdict": "attempt, not carried out",
+      "practice_ids": [
+        "John.10.31",
+        "John.10.32",
+        "John.10.33",
+        "John.10.39",
+        "John.11.8"
+      ],
+      "practice_observation": "The Jews took up stones again to stone him. Jesus asked, for which of those works do ye stone me? They answered with the blasphemy charge. Verse 39 says they sought again to take him, but he escaped out of their hand. John 11:8 recalls, the Jews of late sought to stone thee.",
+      "practice_interpretation": "",
+      "rock_ids": [
+        "1 Corinthians.10.4",
+        "Deuteronomy.32.4"
+      ],
+      "rock_observation": "The same Gospel that calls Jesus the good shepherd records this attempt. Paul says that Rock was Christ.",
+      "rock_interpretation": "",
+      "jesus_ids": [
+        "John.8.7",
+        "John.8.59",
+        "John.10.31",
+        "John.10.32",
+        "John.10.33",
+        "1 Corinthians.10.4"
+      ],
+      "jesus_observation": "John 10:31-33 is one of the passages this companion is built to keep in view: the Law’s word about blasphemy, stones in hand, and Jesus’ works and words.",
+      "jesus_interpretation": "One reading of these verses together is that under the Law sin is a matter of death, that the Lord is called a Rock, and that the New Testament says that Rock was Christ, who himself faced stones and, in the gospel, takes the place of the guilty. That is a reading, not a sentence the stoning passage itself writes out.",
+      "graph_nodes": [
+        "Jesus",
+        "the_good_shepherd",
+        "the_door",
+        "God",
+        "Rock / Stones",
+        "Rock / Stones::christ_rock"
+      ],
+      "search_extra": "John 10 John 11 stones blasphemy makest thyself God good works escaped"
+    },
+    {
+      "id": "stephen_acts7",
+      "title": "Stephen (Acts 7)",
+      "group": "Recorded events",
+      "outcome": "Killed",
+      "passage_ids": [
+        "Acts.7.55",
+        "Acts.7.57",
+        "Acts.7.58",
+        "Acts.7.59"
+      ],
+      "law_ids": [
+        "Leviticus.24.16",
+        "Deuteronomy.17.6",
+        "Deuteronomy.17.7"
+      ],
+      "law_observation": "Stephen had been accused of speaking blasphemous words (Acts 6:11-13). Leviticus 24:16 is the blasphemy statute. Deuteronomy 17:6-7 requires witnesses, and says the hands of the witnesses shall be first upon him.",
+      "practice_verdict": "the text records a rushing and a stoning, not a formal sentence",
+      "practice_ids": [
+        "Acts.7.55",
+        "Acts.7.57",
+        "Acts.7.58",
+        "Acts.7.59"
+      ],
+      "practice_observation": "The text says Stephen, full of the Holy Ghost, saw the glory of God, and Jesus standing on the right hand of God. They cried out with a loud voice, stopped their ears, ran upon him with one accord, cast him out of the city, and stoned him. The witnesses laid down their clothes at a young man’s feet, whose name was Saul. Stephen called upon God, and said, Lord Jesus, receive my spirit. A written sentence from a completed trial is not recorded in these verses; a rushing and a stoning are.",
+      "practice_interpretation": "Readers differ on how far this resembles a legal execution under Deuteronomy 17. This companion notes only what Acts writes: witnesses are present in some sense (they lay down their clothes), yet the action described is a sudden running upon him after his vision and speech.",
+      "rock_ids": [
+        "2 Samuel.22.2",
+        "2 Samuel.22.3",
+        "Psalms.94.22",
+        "1 Corinthians.10.4"
+      ],
+      "rock_observation": "Stephen’s refuge in the verses is the Lord Jesus, whom he sees and to whom he speaks as he is stoned. Paul later writes that Rock was Christ.",
+      "rock_interpretation": "",
+      "jesus_ids": [
+        "Acts.7.55",
+        "Acts.7.59",
+        "John.8.59",
+        "1 Corinthians.10.4"
+      ],
+      "jesus_observation": "The passage already joins a stoning to the name of the Lord Jesus. That is in the text, not added here.",
+      "jesus_interpretation": "One reading of these verses together is that under the Law sin is a matter of death, that the Lord is called a Rock, and that the New Testament says that Rock was Christ, who himself faced stones and, in the gospel, takes the place of the guilty. That is a reading, not a sentence the stoning passage itself writes out.",
+      "graph_nodes": [
+        "Rock / Stones",
+        "Jesus",
+        "God",
+        "Rock / Stones::christ_rock",
+        "Death in General"
+      ],
+      "search_extra": "Acts 7 Stephen Saul witnesses clothes Lord Jesus receive my spirit"
+    },
+    {
+      "id": "paul_acts14",
+      "title": "Paul at Lystra and Iconium (Acts 14; 2 Corinthians 11:25)",
+      "group": "Recorded events",
+      "outcome": "Stoned at Lystra; he rose up. An earlier plot at Iconium was not carried out.",
+      "passage_ids": [
+        "Acts.14.5",
+        "Acts.14.19",
+        "Acts.14.20",
+        "2 Corinthians.11.25"
+      ],
+      "law_ids": [
+        "Deuteronomy.17.6",
+        "Deuteronomy.17.7"
+      ],
+      "law_observation": "No Mosaic trial is described. The Iconium verse names an assault of Gentiles and Jews with their rulers, to use them despitefully, and to stone them.",
+      "practice_verdict": "assault; not a court process in the text",
+      "practice_ids": [
+        "Acts.14.5",
+        "Acts.14.19",
+        "Acts.14.20",
+        "2 Corinthians.11.25"
+      ],
+      "practice_observation": "At Iconium they were aware of the plot and fled (the stoning there is not recorded as carried out). At Lystra, Jews from Antioch and Iconium persuaded the people, and having stoned Paul, drew him out of the city, supposing he had been dead. As the disciples stood round about him, he rose up, and came into the city. Paul later writes, once was I stoned.",
+      "practice_interpretation": "",
+      "rock_ids": [
+        "2 Samuel.22.2",
+        "2 Samuel.22.3",
+        "Psalms.94.22",
+        "1 Corinthians.10.4"
+      ],
+      "rock_observation": "The narrative itself records that he rose up after being stoned and supposed dead. The refuge verses name the Lord as rock and defence.",
+      "rock_interpretation": "",
+      "jesus_ids": [
+        "1 Corinthians.10.4",
+        "John.8.7",
+        "John.8.59",
+        "John.10.31",
+        "John.10.32",
+        "John.10.33"
+      ],
+      "jesus_observation": "Paul, who writes that Rock was Christ, is himself stoned in Acts, and lives.",
+      "jesus_interpretation": "One reading of these verses together is that under the Law sin is a matter of death, that the Lord is called a Rock, and that the New Testament says that Rock was Christ, who himself faced stones and, in the gospel, takes the place of the guilty. That is a reading, not a sentence the stoning passage itself writes out.",
+      "graph_nodes": [
+        "Rock / Stones",
+        "Jesus",
+        "God",
+        "Rock / Stones::christ_rock"
+      ],
+      "search_extra": "Acts 14 Paul Lystra Iconium stoned rose up 2 Corinthians 11:25"
+    },
+    {
+      "id": "egyptians_fear_ex8",
+      "title": "Moses’ fear of being stoned in Egypt (Exodus 8:26)",
+      "group": "Attempts, threats, and fears",
+      "outcome": "Hypothetical / feared; not carried out in the narrative",
+      "passage_ids": [
+        "Exodus.8.26"
+      ],
+      "law_ids": [
+        "Deuteronomy.17.6",
+        "Deuteronomy.17.7"
+      ],
+      "law_observation": "The verse is a reason Moses gives Pharaoh, not a trial.",
+      "practice_verdict": "not carried out",
+      "practice_ids": [
+        "Exodus.8.26"
+      ],
+      "practice_observation": "Moses says it is not meet to sacrifice the abomination of the Egyptians before their eyes; will they not stone us? The narrative does not record that stoning.",
+      "practice_interpretation": "",
+      "rock_ids": [
+        "2 Samuel.22.2",
+        "2 Samuel.22.3",
+        "Psalms.94.22"
+      ],
+      "rock_observation": "The verse is a fear, not a refuge psalm; the Lord is later called a Rock and a defence in the verses cited.",
+      "rock_interpretation": "",
+      "jesus_ids": [
+        "1 Corinthians.10.4"
+      ],
+      "jesus_observation": "This is a feared stoning that the book does not record as happening. It is included so fears and attempts are not counted as executions.",
+      "jesus_interpretation": "The verse does not itself narrate a pointing to Jesus. It is a counter-case to treating every mention of stoning as a death that took place.",
+      "graph_nodes": [
+        "Rock / Stones",
+        "God",
+        "Jesus"
+      ],
+      "search_extra": "Exodus 8 Egypt Pharaoh sacrifice abomination stone us"
+    },
+    {
+      "id": "luke20_rulers_fear",
+      "title": "The rulers’ fear of being stoned (Luke 20:6)",
+      "group": "Attempts, threats, and fears",
+      "outcome": "Hypothetical / feared; not carried out",
+      "passage_ids": [
+        "Luke.20.6"
+      ],
+      "law_ids": [
+        "Deuteronomy.17.6",
+        "Deuteronomy.17.7"
+      ],
+      "law_observation": "The verse is the rulers reasoning among themselves about John’s baptism, not a statute being applied.",
+      "practice_verdict": "not carried out",
+      "practice_ids": [
+        "Luke.20.6"
+      ],
+      "practice_observation": "They say, If we say, Of men; all the people will stone us: for they be persuaded that John was a prophet. No stoning takes place in the passage.",
+      "practice_interpretation": "",
+      "rock_ids": [
+        "2 Samuel.22.2",
+        "2 Samuel.22.3",
+        "Psalms.94.22"
+      ],
+      "rock_observation": "The fear is of the people. The refuge verses name the Lord, not the crowd.",
+      "rock_interpretation": "",
+      "jesus_ids": [
+        "1 Corinthians.10.4"
+      ],
+      "jesus_observation": "Included as a fear, not an execution.",
+      "jesus_interpretation": "The verse does not carry a typological claim. It shows that ‘stone us’ can be a feared public act, not always a completed sentence.",
+      "graph_nodes": [
+        "Rock / Stones",
+        "Jesus",
+        "God"
+      ],
+      "search_extra": "Luke 20 John baptism prophet stone us rulers"
+    },
+    {
+      "id": "acts5_officers_fear",
+      "title": "The officers’ fear of being stoned (Acts 5:26)",
+      "group": "Attempts, threats, and fears",
+      "outcome": "Hypothetical / feared; not carried out",
+      "passage_ids": [
+        "Acts.5.26"
+      ],
+      "law_ids": [
+        "Deuteronomy.17.6",
+        "Deuteronomy.17.7"
+      ],
+      "law_observation": "No statute is applied in the verse.",
+      "practice_verdict": "not carried out",
+      "practice_ids": [
+        "Acts.5.26"
+      ],
+      "practice_observation": "The captain and officers brought the apostles without violence, for they feared the people, lest they should have been stoned. The stoning is not carried out.",
+      "practice_interpretation": "",
+      "rock_ids": [
+        "2 Samuel.22.2",
+        "2 Samuel.22.3",
+        "Psalms.94.22"
+      ],
+      "rock_observation": "The verse records a fear of the people. The cited psalms call God a rock of refuge.",
+      "rock_interpretation": "",
+      "jesus_ids": [
+        "1 Corinthians.10.4"
+      ],
+      "jesus_observation": "Included as a fear, not an execution.",
+      "jesus_interpretation": "This is another counter-case: a mention of stoning that does not become a death in the narrative.",
+      "graph_nodes": [
+        "Rock / Stones",
+        "Jesus",
+        "God"
+      ],
+      "search_extra": "Acts 5 officers captain apostles feared stoned"
+    },
+    {
+      "id": "sinai_bounds_ex19",
+      "title": "The bound of Sinai (Exodus 19; Hebrews 12:20)",
+      "group": "What the Law said (statutes)",
+      "outcome": "Law only; a later epistle recalls it",
+      "passage_ids": [
+        "Exodus.19.12",
+        "Exodus.19.13",
+        "Hebrews.12.20"
+      ],
+      "law_ids": [
+        "Exodus.19.12",
+        "Exodus.19.13"
+      ],
+      "law_observation": "The Lord sets bounds about the mount: whoever touches the mount shall be surely put to death; there shall not a hand touch it, but he shall surely be stoned, or shot through, whether beast or man.",
+      "practice_verdict": "law only in Exodus; recalled in Hebrews",
+      "practice_ids": [
+        "Exodus.19.13",
+        "Hebrews.12.20"
+      ],
+      "practice_observation": "Exodus records the command, not a named person being stoned at Sinai. Hebrews 12:20 recalls, they could not endure that which was commanded, And if so much as a beast touch the mountain, it shall be stoned, or thrust through with a dart.",
+      "practice_interpretation": "",
+      "rock_ids": [
+        "Deuteronomy.32.4"
+      ],
+      "rock_observation": "The same wilderness story later has the rock in Horeb (Exodus 17). Deuteronomy 32:4 names the Lord the Rock, and says all his ways are judgment.",
+      "rock_interpretation": "",
+      "jesus_ids": [
+        "1 Corinthians.10.4",
+        "Hebrews.12.20"
+      ],
+      "jesus_observation": "Hebrews 12 sets Sinai beside the approaching of a different mountain, mount Sion. 1 Corinthians 10:4, in another wilderness recollection, says that Rock was Christ.",
+      "jesus_interpretation": "One reading of these verses together is that under the Law sin is a matter of death, that the Lord is called a Rock, and that the New Testament says that Rock was Christ, who himself faced stones and, in the gospel, takes the place of the guilty. That is a reading, not a sentence the stoning passage itself writes out.",
+      "graph_nodes": [
+        "Rock / Stones",
+        "God",
+        "Jesus",
+        "Rock / Stones::christ_rock"
+      ],
+      "search_extra": "Exodus 19 Sinai mount bounds stoned shot through Hebrews 12:20 beast"
+    },
+    {
+      "id": "molech_lev20_2",
+      "title": "The Molech statute (Leviticus 20:2)",
+      "group": "What the Law said (statutes)",
+      "outcome": "Law only in this verse",
+      "passage_ids": [
+        "Leviticus.20.2"
+      ],
+      "law_ids": [
+        "Leviticus.20.2",
+        "Deuteronomy.17.6",
+        "Deuteronomy.17.7"
+      ],
+      "law_observation": "Whosoever of the children of Israel, or of the strangers, who gives any of his seed unto Molech, shall surely be put to death: the people of the land shall stone him with stones.",
+      "practice_verdict": "law only",
+      "practice_ids": [
+        "Leviticus.20.2"
+      ],
+      "practice_observation": "This verse is a statute. It does not, by itself, record a named person being stoned under it.",
+      "practice_interpretation": "",
+      "rock_ids": [
+        "Deuteronomy.32.4"
+      ],
+      "rock_observation": "Deuteronomy 32:4 says the Lord’s work is perfect and all his ways are judgment. The statute treats giving one’s seed to Molech as a capital offence.",
+      "rock_interpretation": "",
+      "jesus_ids": [
+        "John.8.7",
+        "John.8.59",
+        "John.10.31",
+        "John.10.32",
+        "John.10.33",
+        "1 Corinthians.10.4"
+      ],
+      "jesus_observation": "The New Testament verses are listed as the same stone/rock thread, not as a narrative of a Molech trial.",
+      "jesus_interpretation": "One reading of these verses together is that under the Law sin is a matter of death, that the Lord is called a Rock, and that the New Testament says that Rock was Christ, who himself faced stones and, in the gospel, takes the place of the guilty. That is a reading, not a sentence the stoning passage itself writes out.",
+      "graph_nodes": [
+        "Rock / Stones",
+        "God",
+        "Jesus",
+        "Death in General"
+      ],
+      "search_extra": "Leviticus 20:2 Molech seed people of the land stone him"
+    },
+    {
+      "id": "wizard_lev20_27",
+      "title": "The familiar-spirit / wizard statute (Leviticus 20:27)",
+      "group": "What the Law said (statutes)",
+      "outcome": "Law only in this verse",
+      "passage_ids": [
+        "Leviticus.20.27"
+      ],
+      "law_ids": [
+        "Leviticus.20.27",
+        "Deuteronomy.17.6",
+        "Deuteronomy.17.7"
+      ],
+      "law_observation": "A man also or woman that hath a familiar spirit, or that is a wizard, shall surely be put to death: they shall stone them with stones: their blood shall be upon them.",
+      "practice_verdict": "law only",
+      "practice_ids": [
+        "Leviticus.20.27"
+      ],
+      "practice_observation": "This verse is a statute. It does not, by itself, record a named person being stoned under it.",
+      "practice_interpretation": "",
+      "rock_ids": [
+        "Deuteronomy.32.4"
+      ],
+      "rock_observation": "Deuteronomy 32:4 calls the Lord a Rock, and says all his ways are judgment.",
+      "rock_interpretation": "",
+      "jesus_ids": [
+        "John.8.7",
+        "John.8.59",
+        "John.10.31",
+        "John.10.32",
+        "John.10.33",
+        "1 Corinthians.10.4"
+      ],
+      "jesus_observation": "Listed with the other statutes so a reader can see what the Law said, without treating the verse as a recorded execution.",
+      "jesus_interpretation": "One reading of these verses together is that under the Law sin is a matter of death, that the Lord is called a Rock, and that the New Testament says that Rock was Christ, who himself faced stones and, in the gospel, takes the place of the guilty. That is a reading, not a sentence the stoning passage itself writes out.",
+      "graph_nodes": [
+        "Rock / Stones",
+        "God",
+        "Jesus"
+      ],
+      "search_extra": "Leviticus 20:27 familiar spirit wizard witch stone them"
+    },
+    {
+      "id": "enticer_deut13",
+      "title": "The enticer statute (Deuteronomy 13:10)",
+      "group": "What the Law said (statutes)",
+      "outcome": "Law only in this passage",
+      "passage_ids": [
+        "Deuteronomy.13.6",
+        "Deuteronomy.13.8",
+        "Deuteronomy.13.10"
+      ],
+      "law_ids": [
+        "Deuteronomy.13.6",
+        "Deuteronomy.13.8",
+        "Deuteronomy.13.10",
+        "Deuteronomy.17.6",
+        "Deuteronomy.17.7"
+      ],
+      "law_observation": "If a close family member secretly entices, Let us go and serve other gods, thou shalt not consent, nor spare, nor conceal him. Thou shalt stone him with stones, that he die, because he hath sought to thrust thee away from the Lord thy God.",
+      "practice_verdict": "law only",
+      "practice_ids": [
+        "Deuteronomy.13.10"
+      ],
+      "practice_observation": "This is a statute. The verses do not here record a named person being stoned under it.",
+      "practice_interpretation": "",
+      "rock_ids": [
+        "Deuteronomy.32.4"
+      ],
+      "rock_observation": "The stated reason in the statute is thrusting the hearer away from the Lord. Deuteronomy 32:4 names the Lord the Rock.",
+      "rock_interpretation": "",
+      "jesus_ids": [
+        "John.8.7",
+        "John.8.59",
+        "John.10.31",
+        "John.10.32",
+        "John.10.33",
+        "1 Corinthians.10.4"
+      ],
+      "jesus_observation": "Listed as Law, not as a recorded event.",
+      "jesus_interpretation": "One reading of these verses together is that under the Law sin is a matter of death, that the Lord is called a Rock, and that the New Testament says that Rock was Christ, who himself faced stones and, in the gospel, takes the place of the guilty. That is a reading, not a sentence the stoning passage itself writes out.",
+      "graph_nodes": [
+        "Rock / Stones",
+        "God",
+        "Jesus"
+      ],
+      "search_extra": "Deuteronomy 13 Deut 13 entice secret other gods stone him"
+    },
+    {
+      "id": "idolater_deut17",
+      "title": "The idolater statute, and the witness rule (Deuteronomy 17)",
+      "group": "What the Law said (statutes)",
+      "outcome": "Law only in this passage",
+      "passage_ids": [
+        "Deuteronomy.17.5",
+        "Deuteronomy.17.6",
+        "Deuteronomy.17.7"
+      ],
+      "law_ids": [
+        "Deuteronomy.17.5",
+        "Deuteronomy.17.6",
+        "Deuteronomy.17.7"
+      ],
+      "law_observation": "If a man or woman hath gone and served other gods, and worshipped them, then shalt thou bring them forth to the gates, and shalt stone them with stones, till they die. At the mouth of two witnesses, or three witnesses, shall he that is worthy of death be put to death; but at the mouth of one witness he shall not be put to death. The hands of the witnesses shall be first upon him to put him to death, and afterward the hands of all the people.",
+      "practice_verdict": "law only",
+      "practice_ids": [
+        "Deuteronomy.17.5",
+        "Deuteronomy.17.6",
+        "Deuteronomy.17.7"
+      ],
+      "practice_observation": "These verses are the procedural heart of many stoning statutes: two or three witnesses, and the witnesses’ hands first. The passage itself is law, not a named execution.",
+      "practice_interpretation": "",
+      "rock_ids": [
+        "Deuteronomy.32.4",
+        "Deuteronomy.19.15",
+        "Deuteronomy.19.16",
+        "Deuteronomy.19.17",
+        "Deuteronomy.19.18",
+        "Deuteronomy.19.19"
+      ],
+      "rock_observation": "The same book also provides for a false witness (Deuteronomy 19). Deuteronomy 32:4 says the Lord’s ways are judgment. A reader comparing Naboth with this chapter can see the difference between the statute and a misuse of it.",
+      "rock_interpretation": "",
+      "jesus_ids": [
+        "John.8.7",
+        "John.8.59",
+        "John.10.31",
+        "John.10.32",
+        "John.10.33",
+        "1 Corinthians.10.4"
+      ],
+      "jesus_observation": "When Jesus says, He that is without sin among you, let him first cast a stone, the first hands in Deuteronomy 17:7 are part of the Law he is being asked about.",
+      "jesus_interpretation": "One reading of these verses together is that under the Law sin is a matter of death, that the Lord is called a Rock, and that the New Testament says that Rock was Christ, who himself faced stones and, in the gospel, takes the place of the guilty. That is a reading, not a sentence the stoning passage itself writes out.",
+      "graph_nodes": [
+        "Rock / Stones",
+        "God",
+        "Jesus"
+      ],
+      "search_extra": "Deuteronomy 17 Deut 17 two three witnesses gates idolater stone them"
+    },
+    {
+      "id": "stubborn_son_deut21",
+      "title": "The stubborn and rebellious son (Deuteronomy 21:21)",
+      "group": "What the Law said (statutes)",
+      "outcome": "Law only in this passage",
+      "passage_ids": [
+        "Deuteronomy.21.18",
+        "Deuteronomy.21.20",
+        "Deuteronomy.21.21"
+      ],
+      "law_ids": [
+        "Deuteronomy.21.18",
+        "Deuteronomy.21.20",
+        "Deuteronomy.21.21",
+        "Deuteronomy.17.6",
+        "Deuteronomy.17.7"
+      ],
+      "law_observation": "If a man have a stubborn and rebellious son, who will not obey, his parents are to lay hold on him and bring him to the elders. They shall say he is stubborn and rebellious, a glutton and a drunkard. And all the men of his city shall stone him with stones, that he die: so shalt thou put evil away from among you.",
+      "practice_verdict": "law only",
+      "practice_ids": [
+        "Deuteronomy.21.21"
+      ],
+      "practice_observation": "This is a statute. The verses do not here record a named son being stoned under it. It is included honestly as part of what the Law said.",
+      "practice_interpretation": "",
+      "rock_ids": [
+        "Deuteronomy.32.4"
+      ],
+      "rock_observation": "The stated aim in the verse is, so shalt thou put evil away from among you; and all Israel shall hear, and fear. Deuteronomy 32:4 calls the Lord a Rock, and says all his ways are judgment.",
+      "rock_interpretation": "",
+      "jesus_ids": [
+        "John.8.7",
+        "John.8.59",
+        "John.10.31",
+        "John.10.32",
+        "John.10.33",
+        "1 Corinthians.10.4"
+      ],
+      "jesus_observation": "Listed as Law, not as a recorded event.",
+      "jesus_interpretation": "One reading of these verses together is that under the Law sin is a matter of death, that the Lord is called a Rock, and that the New Testament says that Rock was Christ, who himself faced stones and, in the gospel, takes the place of the guilty. That is a reading, not a sentence the stoning passage itself writes out.",
+      "graph_nodes": [
+        "Rock / Stones",
+        "God",
+        "Jesus"
+      ],
+      "search_extra": "Deuteronomy 21 stubborn rebellious son glutton drunkard elders"
+    },
+    {
+      "id": "damsel_deut22_21",
+      "title": "The damsel statute (Deuteronomy 22:21)",
+      "group": "What the Law said (statutes)",
+      "outcome": "Law only in this passage",
+      "passage_ids": [
+        "Deuteronomy.22.20",
+        "Deuteronomy.22.21"
+      ],
+      "law_ids": [
+        "Deuteronomy.22.20",
+        "Deuteronomy.22.21",
+        "Deuteronomy.17.6",
+        "Deuteronomy.17.7"
+      ],
+      "law_observation": "If the token of virginity was not found, the men of her city shall stone her with stones that she die, because she hath wrought folly in Israel, to play the whore in her father’s house: so shalt thou put evil away from among you.",
+      "practice_verdict": "law only",
+      "practice_ids": [
+        "Deuteronomy.22.21"
+      ],
+      "practice_observation": "This is a statute. The verses do not here record a named woman being stoned under it. It is included as part of what the Law said, not as a recorded event.",
+      "practice_interpretation": "",
+      "rock_ids": [
+        "Deuteronomy.32.4"
+      ],
+      "rock_observation": "Deuteronomy 32:4 says the Lord’s ways are judgment. The statute itself is severe, and this companion does not soften or enlarge it.",
+      "rock_interpretation": "",
+      "jesus_ids": [
+        "John.8.5",
+        "John.8.7",
+        "John.8.11",
+        "1 Corinthians.10.4"
+      ],
+      "jesus_observation": "John 8 is the Gospel passage in which a related charge is brought to Jesus, and a stoning is not carried out in the account. That later scene should not be read back as if it rewrote this statute’s wording.",
+      "jesus_interpretation": "One reading of these verses together is that under the Law sin is a matter of death, that the Lord is called a Rock, and that the New Testament says that Rock was Christ, who himself faced stones and, in the gospel, takes the place of the guilty. That is a reading, not a sentence the stoning passage itself writes out.",
+      "graph_nodes": [
+        "Rock / Stones",
+        "God",
+        "Jesus",
+        "light_of_the_world"
+      ],
+      "search_extra": "Deuteronomy 22:21 damsel father’s house token virginity"
+    },
+    {
+      "id": "betrothed_deut22_24",
+      "title": "The betrothed-in-the-city statute (Deuteronomy 22:23-24)",
+      "group": "What the Law said (statutes)",
+      "outcome": "Law only in this passage",
+      "passage_ids": [
+        "Deuteronomy.22.23",
+        "Deuteronomy.22.24"
+      ],
+      "law_ids": [
+        "Deuteronomy.22.23",
+        "Deuteronomy.22.24",
+        "Deuteronomy.17.6",
+        "Deuteronomy.17.7"
+      ],
+      "law_observation": "If a damsel that is a virgin be betrothed, and a man find her in the city and lie with her, then ye shall bring them both out unto the gate of that city, and ye shall stone them with stones that they die; the damsel, because she cried not, being in the city, and the man, because he hath humbled his neighbour’s wife: so thou shalt put away evil from among you.",
+      "practice_verdict": "law only",
+      "practice_ids": [
+        "Deuteronomy.22.24"
+      ],
+      "practice_observation": "This is a statute, and it concerns both persons. The verses do not here record a named couple being stoned under it. In John 8 the accusers bring a woman and say the Law commanded that such should be stoned; the man is not produced in that account.",
+      "practice_interpretation": "",
+      "rock_ids": [
+        "Deuteronomy.32.4"
+      ],
+      "rock_observation": "Deuteronomy 32:4 says the Lord’s ways are judgment. The statute as written reaches both the man and the woman.",
+      "rock_interpretation": "",
+      "jesus_ids": [
+        "John.8.5",
+        "John.8.7",
+        "John.8.11",
+        "1 Corinthians.10.4"
+      ],
+      "jesus_observation": "John 8 is the nearest Gospel scene. The difference between the statute (them both) and the accusation as brought in John 8 is visible in the text; this companion notes it and does not press it further than that.",
+      "jesus_interpretation": "One reading of these verses together is that under the Law sin is a matter of death, that the Lord is called a Rock, and that the New Testament says that Rock was Christ, who himself faced stones and, in the gospel, takes the place of the guilty. That is a reading, not a sentence the stoning passage itself writes out.",
+      "graph_nodes": [
+        "Rock / Stones",
+        "God",
+        "Jesus",
+        "light_of_the_world"
+      ],
+      "search_extra": "Deuteronomy 22:23 22:24 betrothed city gate both of them"
+    },
+    {
+      "id": "ox_ex21",
+      "title": "The ox that gores (Exodus 21) — not the stoning of a person",
+      "group": "Other uses and counter-cases",
+      "outcome": "The ox is to be stoned; this is not the stoning of a person",
+      "passage_ids": [
+        "Exodus.21.28",
+        "Exodus.21.29",
+        "Exodus.21.32"
+      ],
+      "law_ids": [
+        "Exodus.21.28",
+        "Exodus.21.29",
+        "Exodus.21.32"
+      ],
+      "law_observation": "If an ox gore a man or a woman, that they die, the ox shall be surely stoned, and his flesh shall not be eaten; the owner shall be quit. If the ox were wont to push, and it had been testified to his owner, and he had not kept him in, the ox shall be stoned, and his owner also shall be put to death. The owner’s death is stated; that verse does not say the owner is stoned. If the ox push a servant, the ox is stoned and thirty shekels are given.",
+      "practice_verdict": "not a judicial stoning of a person",
+      "practice_ids": [
+        "Exodus.21.28",
+        "Exodus.21.29",
+        "Exodus.21.32"
+      ],
+      "practice_observation": "These verses belong to the 54 stoning verses because they use the verb stoned, but the one stoned is the ox. They are kept here as a counter-case, so a count of ‘stonings’ is not inflated by an animal statute.",
+      "practice_interpretation": "",
+      "rock_ids": [
+        "Deuteronomy.32.4"
+      ],
+      "rock_observation": "The passage is civil law about a dangerous animal. Deuteronomy 32:4 is cited only as the book’s own name for the Lord as Rock, not as a claim that this statute is a type.",
+      "rock_interpretation": "",
+      "jesus_ids": [
+        "1 Corinthians.10.4"
+      ],
+      "jesus_observation": "No Gospel stoning narrative is a retelling of the ox law.",
+      "jesus_interpretation": "This card is a counter-case. It should not be used to say the Bible stones an ox as it stones a person, nor to force a type onto the statute.",
+      "graph_nodes": [
+        "Rock / Stones",
+        "God"
+      ],
+      "search_extra": "Exodus 21 ox gore gored stoned owner thirty shekels"
+    },
+    {
+      "id": "slings_2chr26",
+      "title": "Uzziah’s slings (2 Chronicles 26:14) — not a stoning of a person",
+      "group": "Other uses and counter-cases",
+      "outcome": "Military equipment, not a judicial stoning",
+      "passage_ids": [
+        "2 Chronicles.26.14"
+      ],
+      "law_ids": [],
+      "law_observation": "The verse does not cite a capital statute. It lists shields, spears, helmets, habergeons, bows, and slings to cast stones.",
+      "practice_verdict": "not a judicial stoning of a person",
+      "practice_ids": [
+        "2 Chronicles.26.14"
+      ],
+      "practice_observation": "This verse is in the 54 because of the language of casting stones. The existing Stones work already notes that it is not the stoning of a person. It is included so the companion stays honest about the word-list.",
+      "practice_interpretation": "",
+      "rock_ids": [
+        "Deuteronomy.32.4"
+      ],
+      "rock_observation": "No Rock claim is made from this verse.",
+      "rock_interpretation": "",
+      "jesus_ids": [
+        "1 Corinthians.10.4"
+      ],
+      "jesus_observation": "Not a pointer to a trial of Jesus.",
+      "jesus_interpretation": "Counter-case only: a stone-word in a military list, not an execution.",
+      "graph_nodes": [
+        "Rock / Stones"
+      ],
+      "search_extra": "2 Chronicles 26:14 Uzziah slings host shields spears"
+    },
+    {
+      "id": "lamentations_3_53",
+      "title": "‘Cast a stone upon me’ (Lamentations 3:53)",
+      "group": "Other uses and counter-cases",
+      "outcome": "A dungeon stone, not a judicial stoning in the wording of the verse",
+      "passage_ids": [
+        "Lamentations.3.53"
+      ],
+      "law_ids": [],
+      "law_observation": "The verse does not cite a statute or a congregation at the gate.",
+      "practice_verdict": "not a judicial stoning in the wording of the verse",
+      "practice_ids": [
+        "Lamentations.3.53"
+      ],
+      "practice_observation": "They have cut off my life in the dungeon, and cast a stone upon me. The Stones work treats this as covering a pit or dungeon, not as the formal language of a stoning execution. It remains in the 54 because of the words, and it is labeled honestly here.",
+      "practice_interpretation": "",
+      "rock_ids": [
+        "2 Samuel.22.2",
+        "2 Samuel.22.3",
+        "Psalms.94.22"
+      ],
+      "rock_observation": "The surrounding lament also looks to the Lord. Psalm 94:22 calls God the rock of my refuge. The verse itself is a complaint from the dungeon, not a courtroom.",
+      "rock_interpretation": "",
+      "jesus_ids": [
+        "1 Corinthians.10.4"
+      ],
+      "jesus_observation": "The verse is not a recorded judicial stoning.",
+      "jesus_interpretation": "Counter-case: do not file this as a court stoning on the basis of the word stone alone.",
+      "graph_nodes": [
+        "Rock / Stones",
+        "God"
+      ],
+      "search_extra": "Lamentations 3:53 dungeon cast a stone pit"
+    },
+    {
+      "id": "shimei_2sam16",
+      "title": "Shimei casting stones at David (2 Samuel 16)",
+      "group": "Other uses and counter-cases",
+      "outcome": "Pelting; the text does not say David was stoned",
+      "passage_ids": [
+        "2 Samuel.16.6",
+        "2 Samuel.16.13"
+      ],
+      "law_ids": [
+        "Deuteronomy.17.6",
+        "Deuteronomy.17.7"
+      ],
+      "law_observation": "No statute or trial is described.",
+      "practice_verdict": "not a judicial stoning",
+      "practice_ids": [
+        "2 Samuel.16.6",
+        "2 Samuel.16.13"
+      ],
+      "practice_observation": "Shimei cast stones at David and at all the servants of king David, and went along the hill’s side, cursing and throwing stones. The text says he cast stones and threw stones; it does not say David was stoned in the judicial sense, and David survives the scene.",
+      "practice_interpretation": "",
+      "rock_ids": [
+        "2 Samuel.22.2",
+        "2 Samuel.22.3"
+      ],
+      "rock_observation": "In the same book David says, The Lord is my rock, and my fortress, and my deliverer. That confession is David’s, later in the story, not Shimei’s.",
+      "rock_interpretation": "",
+      "jesus_ids": [
+        "1 Corinthians.10.4"
+      ],
+      "jesus_observation": "Included as pelting, not as an execution, so the two are not mixed.",
+      "jesus_interpretation": "Counter-case: casting stones in contempt is not the same, in the wording of the text, as ‘they stoned him, and he died.’",
+      "graph_nodes": [
+        "Rock / Stones",
+        "Rock / Stones::god_rock",
+        "God",
+        "Jesus"
+      ],
+      "search_extra": "2 Samuel 16 Shimei David Bahurim cursed threw stones"
+    },
+    {
+      "id": "parable_vineyard",
+      "title": "The parable of the husbandmen (Matthew 21:35; Mark 12:4)",
+      "group": "Other uses and counter-cases",
+      "outcome": "A parable; not a new named historical victim in these verses",
+      "passage_ids": [
+        "Matthew.21.35",
+        "Mark.12.4",
+        "Matthew.21.39",
+        "Matthew.21.42"
+      ],
+      "law_ids": [
+        "Deuteronomy.17.6",
+        "Deuteronomy.17.7"
+      ],
+      "law_observation": "These verses are a parable Jesus told, not a statute and not a court record.",
+      "practice_verdict": "parable",
+      "practice_ids": [
+        "Matthew.21.35",
+        "Mark.12.4",
+        "Matthew.21.39"
+      ],
+      "practice_observation": "Matthew says the husbandmen beat one servant, killed another, and stoned another, and later caught the son and slew him. Mark says they cast stones at another servant, wounded him, and sent him away. The wording of the two tellings is not identical; both are kept. The parable then has the lord of the vineyard coming, and Jesus cites, The stone which the builders rejected is become the head of the corner (Matthew 21:42).",
+      "practice_interpretation": "",
+      "rock_ids": [
+        "Matthew.21.42",
+        "Psalms.118.22"
+      ],
+      "rock_observation": "The stone the builders rejected is in the parable’s close, and is itself a psalm (Psalm 118:22).",
+      "rock_interpretation": "",
+      "jesus_ids": [
+        "Matthew.21.39",
+        "Matthew.21.42",
+        "1 Corinthians.10.4",
+        "John.8.7",
+        "John.8.59",
+        "John.10.31",
+        "John.10.32",
+        "John.10.33"
+      ],
+      "jesus_observation": "In the parable, the son is killed. Jesus applies the rejected stone to himself in the same scene. That application is in the Gospel text.",
+      "jesus_interpretation": "The parable is already interpretive speech about how Israel’s leaders have treated the servants and the son. This companion does not add a second allegory on top of the one Jesus tells.",
+      "graph_nodes": [
+        "Rock / Stones",
+        "Rock / Stones::foundation",
+        "Jesus",
+        "God",
+        "Wine, Grapes & Vineyard"
+      ],
+      "search_extra": "Matthew 21 Mark 12 husbandmen vineyard servants stoned rejected stone corner"
+    },
+    {
+      "id": "lament_jerusalem",
+      "title": "Jerusalem, that stonest them which are sent (Matthew 23:37; Luke 13:34)",
+      "group": "Other uses and counter-cases",
+      "outcome": "A lament; no new named victim in these verses",
+      "passage_ids": [
+        "Matthew.23.37",
+        "Luke.13.34"
+      ],
+      "law_ids": [],
+      "law_observation": "The verses are Jesus’ lament, not a new statute.",
+      "practice_verdict": "summary lament",
+      "practice_ids": [
+        "Matthew.23.37",
+        "Luke.13.34"
+      ],
+      "practice_observation": "O Jerusalem, Jerusalem, thou that killest the prophets, and stonest them which are sent unto thee. The verses do not name a further victim beyond that history. Zechariah son of Jehoiada is one earlier named case of a prophet stoned in the house of the Lord.",
+      "practice_interpretation": "",
+      "rock_ids": [
+        "2 Samuel.22.2",
+        "2 Samuel.22.3",
+        "Psalms.94.22"
+      ],
+      "rock_observation": "The lament also says, how often would I have gathered thy children. The refuge verses name the Lord as a rock of refuge.",
+      "rock_interpretation": "",
+      "jesus_ids": [
+        "John.8.7",
+        "John.8.59",
+        "John.10.31",
+        "John.10.32",
+        "John.10.33",
+        "1 Corinthians.10.4",
+        "Matthew.23.37"
+      ],
+      "jesus_observation": "The same Jesus who says this later has stones taken up against him in John.",
+      "jesus_interpretation": "One reading of these verses together is that under the Law sin is a matter of death, that the Lord is called a Rock, and that the New Testament says that Rock was Christ, who himself faced stones and, in the gospel, takes the place of the guilty. That is a reading, not a sentence the stoning passage itself writes out.",
+      "graph_nodes": [
+        "Rock / Stones",
+        "Jesus",
+        "God"
+      ],
+      "search_extra": "Matthew 23:37 Luke 13:34 Jerusalem prophets stonest sent gathered hen"
+    },
+    {
+      "id": "heb11_37",
+      "title": "‘They were stoned’ (Hebrews 11:37)",
+      "group": "Other uses and counter-cases",
+      "outcome": "A summary of the faithful; no new name in the verse",
+      "passage_ids": [
+        "Hebrews.11.37"
+      ],
+      "law_ids": [],
+      "law_observation": "The verse is a summary of earlier sufferings, not a statute.",
+      "practice_verdict": "summary",
+      "practice_ids": [
+        "Hebrews.11.37"
+      ],
+      "practice_observation": "They were stoned, they were sawn asunder, were tempted, were slain with the sword. The verse does not name who was stoned. It stands as a general witness that stoning happened to people the same chapter calls faithful.",
+      "practice_interpretation": "",
+      "rock_ids": [
+        "2 Samuel.22.2",
+        "2 Samuel.22.3",
+        "Psalms.94.22"
+      ],
+      "rock_observation": "Hebrews 11 is about faith in God. The refuge verses call him a rock and a defence.",
+      "rock_interpretation": "",
+      "jesus_ids": [
+        "1 Corinthians.10.4",
+        "Hebrews.11.37"
+      ],
+      "jesus_observation": "The chapter runs toward Jesus, the author and finisher of faith, in the next chapter. The stoning clause itself remains a summary, not a new narrative.",
+      "jesus_interpretation": "One reading of these verses together is that under the Law sin is a matter of death, that the Lord is called a Rock, and that the New Testament says that Rock was Christ, who himself faced stones and, in the gospel, takes the place of the guilty. That is a reading, not a sentence the stoning passage itself writes out.",
+      "graph_nodes": [
+        "Rock / Stones",
+        "Jesus",
+        "God",
+        "Death in General"
+      ],
+      "search_extra": "Hebrews 11:37 they were stoned sawn asunder faithful martyrs"
+    },
+    {
+      "id": "ezek16_23",
+      "title": "The prophetic image in Ezekiel 16:40 and 23:47",
+      "group": "Other uses and counter-cases",
+      "outcome": "Prophetic image, not a recorded historical stoning of a named person in these verses",
+      "passage_ids": [
+        "Ezekiel.16.40",
+        "Ezekiel.23.47"
+      ],
+      "law_ids": [
+        "Deuteronomy.22.24",
+        "Deuteronomy.17.5"
+      ],
+      "law_observation": "The images use the language of stoning in a prophetic address to Jerusalem / Samaria and Jerusalem under the figures of unfaithful women. The Law’s adultery and idolatry statutes are the background vocabulary, not a court record in these two verses.",
+      "practice_verdict": "prophetic image, not a named historical execution in these verses",
+      "practice_ids": [
+        "Ezekiel.16.40",
+        "Ezekiel.23.47"
+      ],
+      "practice_observation": "They shall bring up a company against thee, and they shall stone thee with stones. And the company shall stone them with stones, and dispatch them with their swords. The Stones work already treats this as prophetic allegory, not as a recorded historical stoning of a named person. It is included so those verses in the 54 are not silently dropped or quietly treated as court minutes.",
+      "practice_interpretation": "",
+      "rock_ids": [
+        "Deuteronomy.32.4"
+      ],
+      "rock_observation": "Deuteronomy 32:4 remains the book’s own sentence about the Lord as Rock and about judgment. These Ezekiel verses are a prophetic charge, not a trial transcript.",
+      "rock_interpretation": "",
+      "jesus_ids": [
+        "1 Corinthians.10.4"
+      ],
+      "jesus_observation": "The verses are not a Gospel narrative.",
+      "jesus_interpretation": "Counter-case for method: prophetic image should be read as image, not as an extra historical execution list.",
+      "graph_nodes": [
+        "Rock / Stones",
+        "God"
+      ],
+      "search_extra": "Ezekiel 16:40 Ezekiel 23:47 company stone thee allegory Jerusalem"
+    }
+  ],
+  "groups": [
+    "Recorded events",
+    "Attempts, threats, and fears",
+    "What the Law said (statutes)",
+    "Other uses and counter-cases"
+  ]
+}

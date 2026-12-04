@@ -1,0 +1,13 @@
+import { webkit, devices } from 'playwright';
+const browser = await webkit.launch(); const ctx=await browser.newContext({...devices['iPhone 13']}); const page=await ctx.newPage();
+page.on('pageerror', e=>console.log('pageerror', e.message));
+await page.goto('file:///workspace/stoned/index.html?fast'); await page.waitForTimeout(1500); await page.locator('#title').tap(); await page.waitForTimeout(2500);
+const S=(fn,a)=>page.evaluate(fn,a);
+const vh=page.viewportSize().height;
+const touchEv=(type,id,x,y)=>S(([type,id,x,y])=>{ const tgt=document.elementFromPoint(x,y)||document.body; const ev=new Event(type,{bubbles:true,cancelable:true}); const t={identifier:id,clientX:x,clientY:y,target:tgt}; Object.defineProperty(ev,'changedTouches',{value:[t]}); tgt.dispatchEvent(ev); },[type,id,x,y]);
+await S(()=>STONED.narrClear()); await touchEv('touchstart',1,80,vh-90); await touchEv('touchmove',1,80,vh-140); await page.waitForTimeout(1500); await touchEv('touchend',1,80,vh-140);
+console.log(await S(()=>[STONED.G.frozen, STONED.G.area, document.getElementById('narr').style.display, document.getElementById('narr').textContent.slice(0,80), document.body.className]));
+await S(()=>{ STONED.narrClear(); STONED.at(0.55,-2.3); STONED.lookAt(1.0,0.88,-3); }); await page.waitForTimeout(800);
+console.log(await S(()=>[document.getElementById('prompt').textContent, STONED.G.frozen, STONED.G.mode, STONED.G.choosing, STONED.player.pos.x, STONED.player.pos.z, STONED.G.pick.length, STONED.G.near.length]));
+console.log(await S(()=>{ const c=STONED.camera; const d=c.getWorldDirection(c.position.clone()); return [c.position.toArray().map(v=>v.toFixed(2)), d.toArray().map(v=>v.toFixed(2)), STONED.G.near.map(n=>{ const p=n.pos(); return [p.x.toFixed(2),p.z.toFixed(2),n.r,n.can?n.can():'-',n.label]; }), STONED.G.carry, STONED.G.hasScope]; }));
+await browser.close();

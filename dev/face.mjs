@@ -1,0 +1,10 @@
+import { chromium } from 'playwright-core';
+const browser = await chromium.launch({ executablePath:'/usr/bin/google-chrome', args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'] });
+const page = await browser.newPage({ viewport:{width:1024,height:576} });
+page.on('pageerror', e=>console.log('pageerror: '+e.message));
+await page.goto('file:///workspace/stoned/index.html?fast'); await page.waitForTimeout(1500); await page.mouse.click(400,200); await page.waitForTimeout(1000);
+const S=(fn,a)=>page.evaluate(fn,a);
+await S(()=>{ STONED.startVision('jordan'); }); await page.waitForTimeout(1500);
+await S(()=>{ STONED.narrClear(); STONED.at(-1.4,-0.2); STONED.lookAt(-0.55,1.55,-1.85); }); await page.waitForTimeout(2500);
+await page.screenshot({path:'/workspace/stoned/test-shots-v2/dbg-face.png'});
+await browser.close();

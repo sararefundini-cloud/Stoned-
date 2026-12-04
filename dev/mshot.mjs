@@ -1,0 +1,13 @@
+import { webkit, devices } from 'playwright';
+const out=process.argv[2]||'/workspace/stoned/test-shots-v2/';
+const browser = await webkit.launch();
+const ctx = await browser.newContext({ ...devices['iPhone 13 landscape'] }); await ctx.route('**/*', r=> r.request().url().startsWith('file:') ? r.continue() : r.abort());
+const page = await ctx.newPage(); const errs=[]; page.on('pageerror', e=>errs.push(e.message)); page.on('console', m=>{ if(m.type()==='error') errs.push(m.text()); });
+await page.goto('file:///workspace/stoned/index.html?fast'); await page.waitForTimeout(1500);
+await page.locator('#go').tap().catch(()=>page.tap('body')); await page.waitForTimeout(1500);
+const S=(fn,a)=>page.evaluate(fn,a);
+await S(()=>{ STONED.takeScope(); STONED.startVision('jordan'); }); await page.waitForTimeout(2500);
+await S(()=>{ STONED.narrClear(); STONED.at(-2.6,.4); STONED.lookAt(0,1.2,-3.6); for(const id of ['toast']) document.getElementById(id).style.opacity=0; }); await page.waitForTimeout(3500);
+await page.screenshot({path:out+'v2-mobile-jordan.png'});
+console.log('dpr', await S(()=>[devicePixelRatio, STONED.G.area]), 'errors', errs.length?errs:'none');
+await browser.close();

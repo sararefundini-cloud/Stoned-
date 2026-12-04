@@ -1,0 +1,10 @@
+import { chromium } from 'playwright';
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+const p=await b.newPage({viewport:{width:1280,height:800},deviceScaleFactor:+(process.argv[2]||1)});
+await p.goto('file:///workspace/stoned/'+(process.argv[3]||'index.html')); await p.waitForTimeout(1500); await p.mouse.click(640,400); await p.waitForTimeout(2500);
+const S=(f)=>p.evaluate(f);
+console.log('spawn', await S(()=>[STONED.player.pos.x,STONED.player.pos.z,STONED.player.yaw].map(v=>v.toFixed(2))));
+const fps=await S(()=>new Promise(r=>{let n=0;const t0=performance.now();const f=()=>{n++; if(performance.now()-t0<2000) requestAnimationFrame(f); else r(n/((performance.now()-t0)/1000));}; requestAnimationFrame(f);}));
+const a=await S(()=>STONED.player.pos.z); await p.keyboard.down('KeyW'); await p.waitForTimeout(2000); await p.keyboard.up('KeyW'); const c=await S(()=>STONED.player.pos.z);
+console.log('fps',fps.toFixed(1),'W 2s dz',(c-a).toFixed(2), 'gfx', await S(()=>JSON.stringify({r:STONED_GFX.renderer.slice(0,40),soft:STONED_GFX.soft,pr:STONED_GFX.pr})));
+await b.close();
