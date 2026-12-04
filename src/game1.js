@@ -209,7 +209,7 @@ async function narrate(items, {hold=false, stay=false}={}){
   }
   if(gen===narrGen){ if(!hold){ n.style.opacity=0; } narrBusy=false; } return tok===seqId;
 }
-function narrClear(){ document.body.classList.remove('choosing'); seqId++; $('narr').style.opacity=0; if(narrSkip) narrSkip(); $('choices').style.display='none'; document.querySelectorAll('#touch .ch').forEach(b=>b.style.display='none'); }
+function narrClear(){ document.body.classList.remove('choosing','verse-pop'); seqId++; $('narr').style.opacity=0; if(narrSkip) narrSkip(); $('choices').style.display='none'; document.querySelectorAll('#touch .ch').forEach(b=>b.style.display='none'); }
 $('narr').addEventListener('click', e=>{ e.stopPropagation(); narrSkip&&narrSkip(); });
 function choose(opts){ return new Promise(res=>{ const ch=$('choices'); ch.innerHTML=''; document.body.classList.add('choosing'); G.choosing=(i)=>{ if(!opts[i]) return; document.body.classList.remove('choosing'); ch.style.display='none'; document.querySelectorAll('#touch .ch').forEach(b=>b.style.display='none'); G.choosing=null; if(typeof focusGame==='function') focusGame(); res(i); };
   opts.forEach((o,i)=>{ const b=document.createElement('button'); b.innerHTML=`<b>${i+1}</b>${esc(o)}`; b.onclick=e=>{ e.stopPropagation(); G.choosing&&G.choosing(i); }; ch.appendChild(b); });
