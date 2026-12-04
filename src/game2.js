@@ -55,6 +55,12 @@ const VISIONS = [
   {id:'house',  a:Math.PI*1.25,name:'THE HOUSE', ref:'Leviticus 14:33–48', tint:new THREE.Color(.45,.9,.4), dots:7},
   {id:'stones', a:Math.PI*1.75,name:'THE STONES', ref:'Leviticus 20:10 · Deuteronomy 17:6–7 · Romans 6:23', tint:new THREE.Color(1,.25,.2), dots:3},
 ];
+// what ties each place to the others: its hall clue / scene wording, already in the game (no new scripture)
+const LINKS={
+  jordan:'THE JORDAN · twelve stones · Joshua 3–4 · “What mean these stones?” (Joshua 4:21)',
+  altar:'THE ALTAR · whole stones · Exodus 20:25, Deuteronomy 27:5–6 · “no iron tool” (Deuteronomy 27:5)',
+  house:'THE HOUSE · stones with the plague taken out · Leviticus 14:33–48 · the walls of a house, stone by stone',
+  stones:'THE STONES · a ring of hands, each holding a stone · Leviticus 20:10, Deuteronomy 17:6–7 · “He that is without sin among you” (John 8:7)'};
 const MERGE = {id:'merge', a:0, name:'FOUR BECOME ONE', ref:'', tint:new THREE.Color(1,.92,.7), dots:0};
 const allDone = ()=>VISIONS.every(v=>G.done[v.id]);
 const angDist=(a,b)=>{ let d=((a-b)%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI; return Math.abs(d); };
@@ -118,17 +124,16 @@ addEventListener('keydown', e=>{
   if(isTouch && (MOVEKEYS.test(k)||MOVEKEYS.test(k2))) disableTouchUI();
   // held keys repeat keydown; every toggle / one-shot action below fires only on the first press (no open-close flicker)
   if(e.repeat) return;
+  if(!toolsBox.hidden){ toolsKey(k,e); return; }
   if(G.scrollOpen){ if(k==='KeyR') closeScroll(true); else if(k==='Escape') closeScroll(false); if(k==='KeyA'||k==='ArrowLeft') $('sprev').click(); if(k==='KeyD'||k==='ArrowRight') $('snext').click(); return; }
   if(G.choosing && /^Digit[1-9]$/.test(k)){ G.choosing(+k.slice(5)-1); return; }
-  if(k==='Space' && !narrSkip && !G.ledgerNext && G.mode==='walk' && !G.choosing) interact();
+  if(k==='Space' && !narrSkip && !G.ledgerNext && !G.choosing && G.area!=='title' && G.area!=='starting') openTools();
   if(k==='Enter'||k==='Space'){ narrSkip&&narrSkip(); if(G.ledgerNext) G.ledgerNext(); }
   if(k==='KeyH'||e.key==='?'){ toggleControls(); }
-  if(k==='KeyK') toggleMode('kaleido');
-  if(k==='KeyT') toggleMode('scope');
+  if(k==='Escape' && narrSkip) narrSkip();
   if(k==='Escape' && G.mode!=='walk') setMode('walk');
-  if(k==='KeyR'){ if(G.readScroll || G.area==='stones') openScroll(G.area==='stones'?0:null); else ui.toast('The scroll of the Law lies on the lectern, past the corner.'); }
   if(k==='KeyE' && G.mode==='walk') interact();
-  if((k==='KeyQ'||k==='KeyG') && G.mode==='walk' && G.carry) putDownCarry();
+  if(k==='KeyQ' && G.mode==='walk' && G.carry){ if(!putDownCarry() && G.area==='jordan') ui.toast('Set it down at the lodging place, in the blue light on the far bank.'); }
 });
 addEventListener('keyup', e=>{ const k=keyOf(e); if(k) keys[k]=false; const k2=fromKey(e); if(k2) keys[k2]=false;
   if(/^Shift/.test(k)||k2==='ShiftLeft'){ keys.ShiftLeft=keys.ShiftRight=false; } });
@@ -141,7 +146,6 @@ cv.addEventListener('contextmenu', e=>e.preventDefault());
 const drag={on:false,x:0,y:0,moved:0};
 cv.addEventListener('mousedown', e=>{
   if(G.area==='title') return; focusGame();
-  if(e.button===2){ toggleMode('kaleido'); return; }
   if(e.button!==0) return;
   if(document.pointerLockElement===cv){ if(G.mode==='walk') interact(); return; }
   drag.recap = hadLock; // mouse look was captured before and got lost (Esc, scroll, alt-tab): this click only takes it back
@@ -157,14 +161,14 @@ addEventListener('mousemove', e=>{
   if(document.pointerLockElement===cv){ const s=.0022/(G.mode==='scope'?G.zoom*.7:1); player.yaw-=e.movementX*s; player.pitch=clamp(player.pitch-e.movementY*s,-1.45,1.45); return; }
   if(!drag.on) return; const dx=e.clientX-drag.x, dy=e.clientY-drag.y; drag.x=e.clientX; drag.y=e.clientY; drag.moved+=Math.abs(dx)+Math.abs(dy);
   if(drag.moved<6) return; const s=.0045/(G.mode==='scope'?G.zoom*.7:1); player.yaw-=dx*s; player.pitch=clamp(player.pitch-dy*s,-1.45,1.45); });
-addEventListener('wheel', e=>{ const d=Math.sign(e.deltaY); if(G.mode==='kaleido') G.turn+=d*.045; else if(G.mode==='scope') G.zoom=clamp(G.zoom*(d<0?1.18:1/1.18),1,12); }, {passive:true});
+addEventListener('wheel', e=>{ const d=Math.sign(e.deltaY); if(G.mode==='kaleido') G.turn+=d*.045; else if(G.mode==='scope') G.zoom=clamp(G.zoom*(d<0?1.18:1/1.18),1,ZOOM_MAX); }, {passive:true});
 // touch: left half = move stick, right half = look drag
 const touch={move:null,look:null,mx:0,mz:0};
 let lastPT='';
 function enableTouchUI(){ isTouch=true; document.body.classList.add('touch'); $('touch').style.display='flex'; if(typeof frame==='function') frame._pl=undefined; if(typeof setCtlText==='function') setCtlText(); }
 // back to desktop controls when a mouse or the keyboard is used (hybrid laptops); the stick/buttons stay usable by mouse until then
 function disableTouchUI(){ if(!isTouch) return; isTouch=false; document.body.classList.remove('touch','playing'); $('touch').style.display='none'; touch.move=null; touch.mx=touch.mz=0; if(typeof setCtlText==='function') setCtlText(); }
-addEventListener('pointerdown',e=>{ lastPT=e.pointerType||''; if(e.pointerType==='mouse' && isTouch && G.area!=='title' && !(e.target.closest && e.target.closest('#stick,#touch,#choices,#narr,#scroll,#ledger,#end,#cardp,#controls-panel,#controls-btn,#hint-btn'))) disableTouchUI(); },{capture:true});
+addEventListener('pointerdown',e=>{ lastPT=e.pointerType||''; if(e.pointerType==='mouse' && isTouch && G.area!=='title' && !(e.target.closest && e.target.closest('#stick,#touch,#choices,#narr,#scroll,#ledger,#end,#cardp,#controls-panel,#controls-btn,#hint-btn,#tools,#tip,#nudge'))) disableTouchUI(); },{capture:true});
 addEventListener('touchstart',()=>{ if(!document.body.classList.contains('touch')) enableTouchUI(); },{passive:true,capture:true});
 // block page scroll / pinch / double-tap zoom (scrollable panels excepted)
 document.addEventListener('touchmove',e=>{ if(!(e.target.closest && e.target.closest('#scroll .parch,#ledger .in'))) e.preventDefault(); },{passive:false});
@@ -173,12 +177,12 @@ if(isTouch) enableTouchUI();
 {
   const stickHome=()=>{ const s=$('stick'); s.classList.remove('drag'); s.style.left=s.style.top=s.style.bottom=''; s.firstChild.style.transform=''; };
   const endMove=()=>{ touch.move=null; touch.mx=touch.mz=0; stickHome(); };
-  const UI='#touch,#choices,#narr,#scroll,#ledger,#end,#title,#cardp,#controls-panel,#controls-btn,#hint-btn';
+  const UI='#touch,#choices,#narr,#scroll,#ledger,#end,#title,#cardp,#controls-panel,#controls-btn,#hint-btn,#tools,#tip,#nudge';
   addEventListener('touchstart',e=>{ for(const t of e.changedTouches){ const tg=t.target; if(tg.closest && tg.closest(UI)) continue;
     const s=$('stick'); const inStick=tg.closest && tg.closest('#stick');
     if(!touch.move && (inStick || (t.clientX<innerWidth*.46 && t.clientY>innerHeight*.32))){
       if(inStick){ const r=s.getBoundingClientRect(); touch.move={id:t.identifier,x:r.left+r.width/2,y:r.top+r.height/2}; }
-      else { touch.move={id:t.identifier,x:t.clientX,y:t.clientY}; s.classList.add('drag'); s.style.left=(t.clientX-75)+'px'; s.style.top=(t.clientY-75)+'px'; s.style.bottom='auto'; }
+      else { touch.move={id:t.identifier,x:t.clientX,y:t.clientY}; s.classList.add('drag'); s.style.left=(t.clientX-STICK_R)+'px'; s.style.top=(t.clientY-STICK_R)+'px'; s.style.bottom='auto'; }
     }
     else if(!touch.look) touch.look={id:t.identifier,x:t.clientX,y:t.clientY}; } },{passive:true});
   addEventListener('touchmove',e=>{ for(const t of e.changedTouches){
@@ -188,13 +192,12 @@ if(isTouch) enableTouchUI();
   addEventListener('touchend',e=>{ for(const t of e.changedTouches){ if(touch.move&&t.identifier===touch.move.id) endMove(); if(touch.look&&t.identifier===touch.look.id) touch.look=null; } });
   addEventListener('touchcancel',()=>{ endMove(); touch.look=null; });
   const hold={}; $('touch').querySelectorAll('button').forEach(b=>{ const k=b.dataset.k;
-    const press=()=>{ if(G.area==='title') return; if(k==='use') interact(); if(k==='kal') toggleMode('kaleido'); if(k==='tel') toggleMode('scope');
-      if(k==='scr'){ if(G.scrollOpen) closeScroll(); else if(G.readScroll||G.area==='stones') openScroll(G.area==='stones'?0:null); else ui.toast('The scroll of the Law lies on the lectern, past the corner.'); }
+    const press=()=>{ if(G.area==='title') return; if(k==='use') interact(); if(k==='tools') toggleTools();
       if(k==='next'){ narrSkip&&narrSkip(); if(G.ledgerNext) G.ledgerNext(); } if(k==='c1'&&G.choosing) G.choosing(0); if(k==='c2'&&G.choosing) G.choosing(1); if(k==='l'||k==='r') hold[k]=true; };
     b.addEventListener('touchstart',e=>{ e.preventDefault(); e.stopPropagation(); b._t=Date.now(); press(); b.classList.add('on'); },{passive:false});
     b.addEventListener('touchend',e=>{ e.preventDefault(); e.stopPropagation(); hold[k]=false; b.classList.remove('on'); },{passive:false});
     b.addEventListener('touchcancel',()=>{ hold[k]=false; b.classList.remove('on'); });
-    // a tap fires touchstart and may also fire a compatibility click: ignore that click so SCOPE/KALEID never toggle twice
+    // a tap fires touchstart and may also fire a compatibility click: ignore that click so TOOLS never toggles twice
     b.addEventListener('click',e=>{ e.stopPropagation(); if(b._t && Date.now()-b._t<600) return; press(); setTimeout(()=>hold[k]=false,150); }); });
   touch.hold=hold;
   // the on-screen stick also works with a mouse, trackpad or pen
@@ -216,7 +219,7 @@ if(isTouch) enableTouchUI();
 function setMode(m){
   if(m!=='walk' && !G.hasScope){ ui.toast('Nothing is in your hands yet.'); return; }
   if(m==='kaleido' && G.area!=='hall'){ ui.toast('Here the kaleidoscope shows only stones. It turns in the hallway.'); }
-  G.mode=m; document.body.classList.toggle('using-scope', m==='kaleido'||m==='scope'); $('scope').style.display = m==='scope'?'block':'none'; $('kh').style.display = m==='kaleido'?'block':'none';
+  if(m!=='scope') G.zoom=1; G.mode=m; document.body.classList.toggle('using-scope', m==='kaleido'||m==='scope'); $('scope').style.display = m==='scope'?'block':'none'; $('kh').style.display = m==='kaleido'?'block':'none';
   $('cross').style.display = m==='walk'?'block':'none';
   if(m!=='scope') G.zoom=1; if(m!=='kaleido'){ kHold=0; kLockId=null; }
   if(m==='kaleido') Audio.chime(220);
@@ -238,7 +241,7 @@ function interact(){ if(G.frozen||G.choosing) return; const t=currentTarget(); i
 function carryStone(mesh){ if(!mesh.userData.__home) mesh.userData.__home={parent:mesh.parent,pos:mesh.position.clone(),rot:mesh.rotation.clone(),world:mesh.getWorldPosition(new THREE.Vector3()),area:G.area}; G.carry=mesh; mesh.removeFromParent(); camera.add(mesh); mesh.position.set(.0,-.38,-.62); mesh.rotation.set(.3,.2,0); Audio.thud(.3); }
 function dropCarry(){ const m=G.carry; G.carry=null; if(m) m.removeFromParent(); return m; }
 // set a carried stone down on the ground in front of you (Jordan / Altar); it stays there and can be lifted again
-const canPutDown=()=>!!G.carry && !G.frozen && !G.choosing && !G.scrollOpen && (G.area==='jordan'||G.area==='altar');
+const canPutDown=()=>!!G.carry && !G.frozen && !G.choosing && !G.scrollOpen && G.area==='altar';
 function putDownCarry(){ if(!canPutDown()) return false;
   const sy=Math.sin(player.yaw), cy=Math.cos(player.yaw); let x=player.pos.x, z=player.pos.z;
   for(const d of [1.15,.6]){ const tx=player.pos.x-sy*d, tz=player.pos.z-cy*d; if(!G.walk || G.walk(tx,tz)){ x=tx; z=tz; break; } }
@@ -247,59 +250,123 @@ function putDownCarry(){ if(!canPutDown()) return false;
 
 /* ---------------- forgiving reach, drop zones, phone controls ---------------- */
 const STONE_REACH={dist:2.4,cone:.45,anyDirWithin:.9,nearCone:.6};
-// Where PUT DOWN is offered. "origin" = the spot the stone was lifted from. Add {area,x,z,r} entries for story places.
-const STONE_DROP_ZONES=['origin'];
-const STONE_DROP_RADIUS=1.2;
-const STICK_TRAVEL=56, STICK_KNOB=46;
-const TOUCH_STEER=false; // sideways on the stick also turns; switch on once approved
-function nearestStone(){
+const JORDAN_REACH={dist:3.4,cone:.2,anyDirWithin:1.4,nearCone:.6}; // the riverbed stones: generous reach
+function nearestStone(){ const R=G.area==='jordan'?JORDAN_REACH:STONE_REACH;
   let best=null, score=1e9; const hl=Math.hypot(fwd.x,fwd.z)||1;
   for(const o of G.pick){ const it=o.userData&&o.userData.interact; if(!o.visible||!it||(it.can&&!it.can())) continue;
-    o.getWorldPosition(tmpV); tmpV.sub(camera.position); const d=Math.hypot(tmpV.x,tmpV.z); if(d>STONE_REACH.dist) continue;
-    const dot=d<STONE_REACH.anyDirWithin?1:(tmpV.x*fwd.x+tmpV.z*fwd.z)/(d*hl); if(dot<STONE_REACH.cone) continue;
+    o.getWorldPosition(tmpV); tmpV.sub(camera.position); const d=Math.hypot(tmpV.x,tmpV.z); if(d>R.dist) continue;
+    const dot=d<R.anyDirWithin?1:(tmpV.x*fwd.x+tmpV.z*fwd.z)/(d*hl); if(dot<R.cone) continue;
     const sc=d*(1.6-dot); if(sc<score){ score=sc; best=it; } }
   return best;
 }
-function dropZoneHere(){ const h=G.carry&&G.carry.userData.__home; if(!h) return null;
-  for(const z of STONE_DROP_ZONES){ const zone=z==='origin'?{area:h.area,x:h.world.x,z:h.world.z,r:STONE_DROP_RADIUS}:z;
-    if(zone.area===G.area && Math.hypot(player.pos.x-zone.x,player.pos.z-zone.z)<=(zone.r||STONE_DROP_RADIUS)) return zone; }
-  return null; }
-const canPutDownHere=()=>!!G.carry&&!G.frozen&&!G.choosing&&!G.scrollOpen&&!!dropZoneHere();
-function putDownInZone(){ if(!canPutDownHere()) return false; const h=G.carry.userData.__home, s=dropCarry(); if(!s) return false;
-  if(h.parent&&h.parent.parent){ h.parent.add(s); s.position.copy(h.pos); s.rotation.copy(h.rot); }
-  else { areaGroup.add(s); s.position.set(player.pos.x, G.ground(player.pos.x,player.pos.z)+.14, player.pos.z); }
-  s.userData.placed=false; s.visible=true; if(G.pick.indexOf(s)<0) G.pick.push(s); Audio.thud(.35); return true; }
-{ const bar=$('touch'), use=bar.querySelector('button[data-k=use]');
-  const put=document.createElement('button'); put.type='button'; put.dataset.k='putdown'; put.textContent='PUT DOWN'; put.hidden=true; use.after(put);
-  const press=e=>{ e.preventDefault(); e.stopPropagation(); putDownInZone(); };
-  put.addEventListener('touchstart',press,{passive:false}); put.addEventListener('click',press);
-  addEventListener('keydown',e=>{ if(keyOf(e)==='KeyG' && !e.repeat) putDownInZone(); });
-  setInterval(()=>{ const it=G.area!=='title'&&G.mode==='walk'&&!G.frozen&&!G.choosing?currentTarget():null;
-    use.textContent=it&&/stone/i.test(it.label||'')&&!G.carry?'PICK UP':'USE'; put.hidden=!canPutDownHere(); },200); }
+const STICK_TRAVEL=46, STICK_KNOB=38, STICK_R=58; const ZOOM_MAX=4;
+const TOUCH_STEER=false; // sideways on the stick also turns; switch on once approved
+// No origin drop-zones any more: a stone goes where the story puts it (Jordan: the lit circle; altar: on the altar, or Q).
+/* ---------------- one Tools menu (Space, or the TOOLS button) ---------------- */
+const PLACE_RE=/leave the stone|set the stone|set stone down|lodging/i;
+const isPlaceItem=it=>!!it&&PLACE_RE.test(it.label||'');
+function placeItemInReach(){ if(!G.carry) return null;
+  for(const it of G.near){ if(!isPlaceItem(it)) continue; if(it.can&&!it.can()) continue; const p=it.pos(); if(Math.hypot(player.pos.x-p.x,player.pos.z-p.z)<=(it.r||2.4)) return it; } return null; }
+const toolsBox=document.createElement('section'); toolsBox.id='tools'; toolsBox.hidden=true; toolsBox.setAttribute('role','dialog'); toolsBox.setAttribute('aria-label','Tools'); document.body.append(toolsBox);
+let toolsSel=0, toolsList=[], toolsCh=null;
+function toolItems(){
+  const walking=G.mode==='walk'&&!G.frozen, t=walking?currentTarget():null, place=walking?placeItemInReach():null;
+  const stoneT=t&&!isPlaceItem(t)&&/stone/i.test(t.label||'')?t:null, useT=t&&!isPlaceItem(t)&&!stoneT?t:null;
+  const putOK=!!G.carry&&walking&&(!!place||canPutDown());
+  const items=[
+    {label:'Pick up rock', ok:!!stoneT&&!G.carry, why:G.carry?'already carrying one':'no rock nearby', run:()=>stoneT.act()},
+    {label:'Put down rock', ok:putOK, why:!G.carry?'not carrying a rock':(G.area==='jordan'?'carry it to the lit circle':'not the right place'), run:()=>{ const p=placeItemInReach(); if(p) p.act(); else putDownCarry(); }},
+    {label:useT&&useT.label?('Use · '+useT.label.replace(/^E · /,'')):'Use', ok:!!useT, why:'nothing to use here', run:()=>useT.act()},
+    {label:G.mode==='kaleido'?'Lower the kaleidoscope':'Kaleidoscope', ok:G.hasScope, why:'not in your hands yet', run:()=>toggleMode('kaleido')},
+    {label:G.mode==='scope'?'Lower the telescope':'Telescope (zoom in)', ok:G.hasScope, why:'not in your hands yet', run:()=>toggleMode('scope')},
+    {label:'Scroll of the Law', ok:!!(G.readScroll||G.area==='stones'), why:'not found yet', run:()=>openScroll(G.area==='stones'?0:null)}];
+  if(G.area==='jordan' && G.passage && G.passage.length) items.push({label:'Read the passage', ok:true, run:()=>G.showPassage()});
+  return items; }
+function renderTools(){ toolsBox.innerHTML='<h2>TOOLS</h2>'+toolsList.map((it,i)=>`<button type="button" data-i="${i}" class="${it.ok?'':'dis'}${i===toolsSel?' sel':''}" aria-disabled="${!it.ok}"><span>${esc(it.label)}</span>${it.ok?'':`<em>${esc(it.why)}</em>`}</button>`).join('')+(isTouch?'':'<p>↑ ↓ choose · Space select · Esc close</p>'); }
+function openTools(){ if(!toolsBox.hidden||G.area==='title'||G.area==='starting'||G.frozen||G.choosing||G.scrollOpen) return;
+  if(G.mode!=='walk') setMode('walk'); // the glass comes down first, so picking up a rock always works at the normal view
+  toolsList=toolItems(); toolsSel=Math.max(0,toolsList.findIndex(i=>i.ok)); renderTools(); toolsBox.hidden=false; document.body.classList.add('tools-open');
+  toolsCh=n=>pickTool(n); G.choosing=toolsCh; unlockPointer(); tipDone(); }
+function closeTools(){ if(toolsBox.hidden) return; toolsBox.hidden=true; document.body.classList.remove('tools-open'); if(G.choosing===toolsCh) G.choosing=null; toolsCh=null; focusGame(); }
+function toggleTools(){ if(toolsBox.hidden) openTools(); else closeTools(); }
+function pickTool(i){ const it=toolsList[i]; if(!it) return; if(!it.ok){ toolsSel=i; renderTools(); return; } closeTools(); it.run(); }
+function toolsKey(k,e){ e.preventDefault(); const n=toolsList.length;
+  if(k==='ArrowUp'||k==='KeyW') toolsSel=(toolsSel+n-1)%n; else if(k==='ArrowDown'||k==='KeyS') toolsSel=(toolsSel+1)%n;
+  else if(k==='Space'||k==='Enter'||k==='KeyE'){ pickTool(toolsSel); return; }
+  else if(k==='Escape'||k==='KeyH'){ closeTools(); return; }
+  else if(/^Digit[1-9]$/.test(k)){ pickTool(+k.slice(5)-1); return; }
+  else return;
+  renderTools(); }
+toolsBox.addEventListener('click',e=>{ e.stopPropagation(); const b=e.target.closest('button[data-i]'); if(b) pickTool(+b.dataset.i); });
+toolsBox.addEventListener('mouseover',e=>{ const b=e.target.closest('button[data-i]'); if(b&&+b.dataset.i!==toolsSel){ toolsSel=+b.dataset.i; renderTools(); } });
+['mousedown','pointerdown','touchstart','touchend'].forEach(ev=>toolsBox.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+addEventListener('pointerdown',e=>{ if(!toolsBox.hidden && !(e.target.closest&&e.target.closest('#tools,#touch'))) closeTools(); },true);
+
+/* ---------------- quiet tips: how to open Tools at the start, and how to turn the glass ---------------- */
+const tipEl=document.createElement('div'); tipEl.id='tip'; tipEl.innerHTML='<span></span><button type="button" class="x" aria-label="Dismiss">×</button>';
+const glassTip=document.createElement('div'); glassTip.id='ktip';
+const goalEl=document.createElement('div'); goalEl.id='goal'; const linkEl=document.createElement('div'); linkEl.id='link';
+document.body.append(tipEl,glassTip,goalEl,linkEl);
+let tipGone=false;
+function tipDone(){ tipGone=true; tipEl.style.display='none'; }
+tipEl.querySelector('.x').addEventListener('click',e=>{ e.stopPropagation(); tipDone(); });
+addEventListener('keydown',e=>{ if(e.key==='Escape' && tipEl.style.display==='block' && toolsBox.hidden && G.mode==='walk' && !(typeof nudgeOpen==='function'&&nudgeOpen())){ tipDone(); } },true);
+setInterval(()=>{
+  const live=G.area!=='title'&&G.area!=='starting';
+  const show=live&&!tipGone&&toolsBox.hidden;
+  tipEl.querySelector('span').innerHTML= isTouch ? 'Tap <b>TOOLS</b> to pick up or put down a rock, or use the kaleidoscope and telescope' : 'Press <b>SPACE</b> for Tools: pick up or put down a rock, kaleidoscope, telescope';
+  tipEl.style.display=show?'block':'none';
+  glassTip.innerHTML = G.mode==='kaleido' ? (isTouch ? 'Hold <b>◂ TURN</b> or <b>TURN ▸</b> to turn the glass · <b>TOOLS</b> lowers it' : 'Turn the glass with <b>Q</b> / <b>E</b> or the mouse wheel · <b>Esc</b> lowers it')
+    : G.mode==='scope' ? (isTouch ? 'Hold <b>◂ TURN</b> or <b>TURN ▸</b> to zoom (up to ×4) · <b>TOOLS</b> lowers it' : 'Zoom with the mouse wheel or <b>E</b> / <b>Q</b> (up to ×4) · <b>Esc</b> lowers it') : '';
+  glassTip.style.display=glassTip.innerHTML?'block':'none';
+  { const lk=G.area==='hall'&&G.attuned&&LINKS[G.attuned]?LINKS[G.attuned]+' · four stories, all told in stones':''; if(linkEl._t!==lk){ linkEl._t=lk; linkEl.textContent=lk; } linkEl.style.display=lk&&live?'block':'none'; }
+  const gl=G.goalLine?G.goalLine():''; if(goalEl._t!==gl){ goalEl._t=gl; goalEl.textContent=gl; } goalEl.style.display=gl&&live?'block':'none';
+},300);
+{ const use=document.querySelector('#touch button[data-k=use]');
+  setInterval(()=>{ if(!use) return; const it=G.area!=='title'&&G.mode==='walk'&&!G.frozen&&!G.choosing?currentTarget():null; use.hidden=!(it&&!isPlaceItem(it)&&!/stone/i.test(it.label||'')); },200); }
 // directions stay up until the player does something
 ['keydown','pointerdown','touchstart'].forEach(t=>addEventListener(t,()=>{ const e=$('toast'); if(e&&e._armed){ e.style.opacity=0; e._armed=0; } },{capture:true,passive:true}));
 
 /* ---------------- controls panel, Hint button and idle nudges ---------------- */
 const CONTROLS={
-  keys:[['W S or ↑ ↓','Walk forward / back'],['A D','Step sideways'],['← → (or J L)','Turn'],['Mouse or drag','Look around'],['E, Space or click','Use what is in reach: pick up a stone, place it, read'],['G','Put a stone back down where it belongs (when PUT DOWN shows)'],['Q','Set a carried stone down (Jordan, altar)'],['K or right-click','Kaleidoscope (raise it to the eye)'],['Scroll or Q / E','Turn the kaleidoscope / zoom the telescope'],['T','Telescope'],['R','Scroll of the Law'],['Enter or Space','Continue the text'],['1 / 2','Choose an answer'],['Shift','Hurry'],['Esc','Back to walking / close this panel'],['H or ?','Show or hide these controls']],
-  touch:[['Left stick','Walk (push further to go faster)'],['Drag right side','Look and turn'],['PICK UP / USE','Pick up the stone or use what is in reach'],['PUT DOWN','Appears where a stone can be set down'],['KALEID / SCOPE','Kaleidoscope / telescope · TURN ◂ ▸ turns or zooms'],['SCROLL','Scroll of the Law'],['NEXT','Continue the text'],['1 / 2','Choose an answer']]
+  keys:[['W S or ↑ ↓','Walk forward / back'],['A D','Step sideways'],['← → (or J L)','Turn'],['Mouse or drag','Look around'],['Space','Open Tools: Pick up rock, Put down rock, Use, Kaleidoscope, Telescope (zoom in), Scroll of the Law'],['In Tools','↑ ↓ choose · Space or Enter selects · 1–6 quick pick · Esc closes'],['E or click','Use what is in reach (a stone, a door, a scroll)'],['Q','Set a carried stone down (altar)'],['Kaleidoscope open','Q / E or mouse wheel turn the glass · Esc lowers it'],['Telescope open','Mouse wheel or E / Q zoom in and out (up to ×4) · Esc lowers it'],['Enter','Continue the text'],['1 / 2','Choose an answer'],['Shift','Hurry'],['Esc','Back to walking / close a panel'],['H or ?','Show or hide these controls']],
+  touch:[['Left stick','Walk (push further to go faster)'],['Drag right side','Look and turn'],['TOOLS','Pick up rock · Put down rock · Use · Kaleidoscope · Telescope (zoom in) · Scroll'],['USE','Appears when something can be used'],['◂ TURN   TURN ▸','Turn the kaleidoscope · zoom the telescope'],['NEXT','Continue the text'],['1 / 2','Choose an answer'],['? and Hint','Controls and the next step']]
 };
 const ctlBox=document.createElement('section'); ctlBox.id='controls-panel'; ctlBox.hidden=true; ctlBox.setAttribute('role','dialog'); ctlBox.setAttribute('aria-label','Controls');
-const ctlBtn=document.createElement('button'); ctlBtn.type='button'; ctlBtn.id='controls-btn'; ctlBtn.textContent='? Controls';
+const ctlBtn=document.createElement('button'); ctlBtn.type='button'; ctlBtn.id='controls-btn'; ctlBtn.textContent='?'; ctlBtn.title='Controls'; ctlBtn.setAttribute('aria-label','Controls (H)');
 const hintBtn=document.createElement('button'); hintBtn.type='button'; hintBtn.id='hint-btn'; hintBtn.textContent='Hint';
 const nudge=document.createElement('div'); nudge.id='nudge'; nudge.setAttribute('role','status');
-document.body.append(ctlBox,ctlBtn,hintBtn,nudge);
-const nextStep=()=>{ for(const id of ['prompt','cue','toast']){ const n=$(id); const t=n&&n.style.opacity!=='0'&&n.textContent.trim(); if(t) return t; } return 'Walk the hallway and look for something you can use. When a name appears in the middle of the screen, press E (or tap USE).'; };
+nudge.innerHTML='<span></span><button type="button" class="x">Got it</button>'; document.body.append(ctlBox,ctlBtn,hintBtn,nudge);
+const nextStep=()=>{ const touch=document.body.classList.contains('touch'), tools=touch?'tap TOOLS':'press Space', use=touch?'tap USE':'press E';
+  if(G.area==='title'||G.area==='starting') return 'Press Space, Enter or tap to begin.';
+  if(document.body.classList.contains('choosing')) return 'Choose an answer: press 1 or 2, or tap it.';
+  if(G.goalHint){ const g=G.goalHint(); if(g) return g; }
+  if(narrSkip && G.area!=='hall') return 'Read the text, then press Enter or Space (or tap it) to continue.';
+  if(G.area!=='hall' && exitDoor) return 'Walk through the door that has appeared to return to the hallway.';
+  if(G.area==='stones') return `Look into the faces around you. ${tools}, choose Scroll of the Law to read the case. Choose an answer when you are asked.`;
+  if(G.area==='hall'){ const n=Object.keys(G.done).length;
+    if(!G.hasScope) return `Walk to the table in the hallway and ${use} to take the kaleidoscope.`;
+    if(G.merged) return `${tools}, choose Telescope (zoom in), and look at the glowing stone high in the hallway bend.`;
+    if(allDone()) return `All four places are seen. ${tools}, choose Kaleidoscope and turn it (${touch?'hold ◂ TURN ▸':'Q / E or the mouse wheel'}) until the four become one.`;
+    if(G.attuned) return `The door at the end of the hall now leads to ${PLACE_NAME[G.attuned]}. Walk down the hall and through it.`;
+    return `${tools}, choose Kaleidoscope and turn it (${touch?'hold ◂ TURN ▸':'Q / E or the mouse wheel'}) until a pattern holds. The door at the end of the hall will then lead to a place. ${n} of 4 places seen.`; }
+  return `Look around for something to use. When a name appears in the middle of the screen, ${use}.`; };
 function renderControls(){ const row=([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`, t=document.body.classList.contains('touch');
   const a=`<h3>${t?'TOUCH':'KEYBOARD'}</h3><table>${(t?CONTROLS.touch:CONTROLS.keys).map(row).join('')}</table>`, b=`<h3>${t?'KEYBOARD':'TOUCH'}</h3><table>${(t?CONTROLS.keys:CONTROLS.touch).map(row).join('')}</table>`;
-  ctlBox.innerHTML=`<button type="button" class="x">Close</button><h2>Controls</h2><p class="next">Next step: ${esc(nextStep())}</p>`+a+b;
+  const chp=window.parent!==window?`<h3>CHAPTERS</h3><table>${row(['Chapters','The button at the top left of the page: The Jordan River, The Baker, The Fig Tree'])}</table>`:'';
+  ctlBox.innerHTML=`<button type="button" class="x">Close</button><h2>Controls</h2><p class="next">Next step: ${esc(nextStep())}</p>`+a+b+chp;
   ctlBox.querySelector('.x').onclick=e=>{ e.stopPropagation(); toggleControls(false); }; }
 function toggleControls(on){ on=on===undefined?ctlBox.hidden:on; if(on){ renderControls(); unlockPointer(); } ctlBox.hidden=!on; if(!on) focusGame(); }
 ctlBtn.addEventListener('click',e=>{ e.stopPropagation(); toggleControls(); });
 addEventListener('keydown',e=>{ if(e.key==='Escape'&&!ctlBox.hidden){ toggleControls(false); } },true);
 let idleSince=performance.now(), nudgeLevel=0;
-const sayNudge=l=>{ nudgeLevel=l; nudge.textContent=(l>1?'Here is exactly what to do: ':'Next step: ')+nextStep()+(l>1?'  (Press H or tap ? Controls for every key.)':''); nudge.style.display='block'; };
-hintBtn.addEventListener('click',e=>{ e.stopPropagation(); sayNudge(Math.max(1,nudgeLevel+1)); });
-['keydown','pointerdown','touchstart'].forEach(t=>addEventListener(t,e=>{ if(e.target===hintBtn) return; idleSince=performance.now(); if(nudgeLevel){ nudgeLevel=0; nudge.style.display='none'; } },{capture:true,passive:true}));
+const nudgeTxt=nudge.querySelector('span');
+const nudgeOpen=()=>nudge.style.display==='block';
+function dismissNudge(){ nudgeLevel=0; nudge.style.display='none'; idleSince=performance.now(); focusGame(); }
+const sayNudge=l=>{ nudgeLevel=l; nudgeTxt.textContent=(l>1?'Here is exactly what to do: ':'Next step: ')+nextStep()+(l>1?'  (H or the ? button shows every control.)':''); nudge.style.display='block'; };
+nudge.addEventListener('click',e=>{ e.stopPropagation(); dismissNudge(); });
+hintBtn.addEventListener('click',e=>{ e.stopPropagation(); sayNudge(Math.min(2,Math.max(1,nudgeLevel+1))); });
+addEventListener('keydown',e=>{ if(nudgeOpen() && (e.key==='Escape'||e.code==='Space')){ e.preventDefault(); e.stopImmediatePropagation(); if(!e.repeat) dismissNudge(); } },true);
+['keydown','pointerdown','touchstart'].forEach(t=>addEventListener(t,e=>{ idleSince=performance.now(); },{capture:true,passive:true}));
 setInterval(()=>{ const playing=G.area!=='title'&&!G.frozen&&!G.scrollOpen&&ctlBox.hidden&&!document.hidden; document.body.classList.toggle('in-game',G.area!=='title');
-  if(!playing){ idleSince=performance.now(); return; } const idle=performance.now()-idleSince; if(idle>50000&&nudgeLevel<2) sayNudge(2); else if(idle>25000&&nudgeLevel<1) sayNudge(1); },1000);
+  if(!playing){ idleSince=performance.now(); return; } const idle=performance.now()-idleSince; if(!nudgeOpen()){ if(idle>50000&&nudgeLevel<2) sayNudge(2); else if(idle>25000&&nudgeLevel<1) sayNudge(1); } },1000);

@@ -1,0 +1,40 @@
+// Builds the I AM chapter (Stoned/index.html for the I AM shell) from the same sources as the standalone build,
+// with the shell-only parts: title, passage-journal reports, the 'continue to the Jordan River' ending, the inspection still.
+const fs=require('fs'); const {execFileSync}=require('child_process'); const d=__dirname;
+const outFile=process.argv[2]||'/workspace/i-am-review/Stoned/index.html';
+const live=fs.readFileSync('/workspace/game-test-fixes/backups/iam-Stoned-index-77ecab62.html','utf8');
+const rep=(t,a,b)=>{ if(!t.includes(a)) throw new Error('missing: '+a.slice(0,80)); return t.replace(a,()=>b); };
+const j=f=>JSON.stringify(JSON.parse(fs.readFileSync(f,'utf8'))).replace(/<\//g,'<\\/');
+const tmp=d+'/src_iam'; fs.rmSync(tmp,{recursive:true,force:true}); fs.mkdirSync(tmp);
+for(const f of fs.readdirSync(d+'/src')) if(!f.startsWith('_')&&f!=='head.html') fs.copyFileSync(d+'/src/'+f,tmp+'/'+f);
+let g1=fs.readFileSync(tmp+'/game1.js','utf8');
+g1=rep(g1,"function verseHTML(item){\n  if(item.lab==='TEXT'){ const v=V(item.id);","function reportToGame(event){ if(window.parent!==window) window.parent.postMessage({game:'i-am',...event},'*'); }\nfunction verseHTML(item){\n  if(item.lab==='TEXT'){ const v=V(item.id); reportToGame({type:'passage',ref:v.ref,text:v.text});");
+g1=rep(g1,"    c.innerHTML=verseHTML(it); n.style.opacity=1;","    document.body.classList.toggle('inspecting-mark',G.area==='house'&&it.id==='Leviticus.14.37'); c.innerHTML=verseHTML(it); n.style.opacity=1;");
+g1=rep(g1,"  if(gen===narrGen){ if(!hold){ n.style.opacity=0; } narrBusy=false; }","  if(gen===narrGen){ document.body.classList.remove('inspecting-mark'); if(!hold){ n.style.opacity=0; } narrBusy=false; }");
+g1=rep(g1,"function narrClear(){ document.body.classList.remove('choosing');","function narrClear(){ document.body.classList.remove('choosing','inspecting-mark');");
+fs.writeFileSync(tmp+'/game1.js',g1);
+let g5=fs.readFileSync(tmp+'/game5.js','utf8');
+g5=rep(g5,"'WALK THE HALLWAY AGAIN', ()=>location.reload());","'CONTINUE TO THE JORDAN RIVER', ()=>{ if(parent!==window) parent.postMessage({game:'i-am',type:'next-jordan'},'*'); else location.href='../mason.html'; });");
+g5=rep(g5,"function endPanel(title, html, btn, fn){ const e=$('end');","function endPanel(title, html, btn, fn){ if(title==='THE LOOP IS BROKEN') reportToGame({type:'complete'}); const e=$('end');");
+g5=rep(g5,"margin-top:30px\">STONED · a companion","margin-top:30px\">THE STONING · a companion");
+fs.writeFileSync(tmp+'/game5.js',g5);
+// head
+let h=fs.readFileSync(d+'/src/head.html','utf8');
+const li=live.indexOf('#inspection-still{'); const lcss=live.slice(li,live.indexOf('</style>',li));
+const ldiv=live.match(/<div id="inspection-still"[^>]*><\/div>/)[0];
+h=rep(h,'<title>STONED: a companion to Scripture Ripples</title>','<title>The Stoning — a companion to Scripture Ripples</title>');
+h=rep(h,'<h1>STONED</h1>','<h1>THE STONING</h1>');
+h=rep(h,'<head>','<head>\n<script src="../chapter-help.js" data-chapter="stoning-audio"></script>');
+h=rep(h,'</style>',lcss+'</style>');
+h=rep(h,'<div class="more">ENTER ▸</div>','<div class="more"><span class="desktop-next">SPACE ▸</span><span class="touch-next">NEXT ▸</span></div>');
+h=rep(h,'<button id="sprev">◂ A</button>','<button id="sprev">◂ Previous</button>'); h=rep(h,'<button id="snext">D ▸</button>','<button id="snext">Next ▸</button>');
+h=rep(h,'<div id="touch">',ldiv+'<div id="touch">');
+fs.writeFileSync(tmp+'/head.html',h);
+const entry=tmp+'/_entry.js';
+fs.writeFileSync(entry,['soft','game1','gfx','game2','game3','game4','game5','game6'].map(n=>fs.readFileSync(`${tmp}/${n}.js`,'utf8')).join('\n'));
+execFileSync(d+'/node_modules/esbuild/bin/esbuild',[entry,'--bundle','--format=iife','--target=es2019','--minify','--legal-comments=none','--outfile='+tmp+'/_bundle.js'],{stdio:'inherit'});
+const js=fs.readFileSync(tmp+'/_bundle.js','utf8').replace(/<\/script/gi,'<\\/script').replace(/<!--/g,'<\\!--');
+let html=h.replace('__STONING__',()=>j(d+'/stoning_tab.json')).replace('__EXTRA__',()=>j(d+'/extra_verses.json'));
+html+=`<script>\ntry{\n${js}\n}catch(e){ if(window.__stonedFatal) window.__stonedFatal(e); else throw e; }\n</script>\n</body>\n</html>\n`;
+fs.writeFileSync(outFile,html); console.log('built IAM',html.length,outFile);
+fs.rmSync(tmp,{recursive:true,force:true});

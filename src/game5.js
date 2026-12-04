@@ -56,7 +56,7 @@ function visionStones(){
   (async()=>{
     await narrate([{lab:'VISION',title:'Vision · The Stones',text:'Outside the city. Knees in the dust. A ring of faces, and every hand holds a stone. The charge is adultery, and the charge is true.'},T('Leviticus.20.10')]);
     if(G.area!=='stones') return;
-    ui.toast('Look into each face: every light is a case from the Stonings tab. R opens the scroll of the Law.',8000);
+    ui.toast('Look into each face: every light is a case from the Stonings tab. [Space] → Scroll of the Law reads it.',8000);
     await sleep(5000); if(G.area!=='stones') return;
     const p1=await choose(['Ask for the witnesses (Deuteronomy 17:6–7)','Say nothing']);
     if(G.area!=='stones') return; $('cardp').style.display='none';
@@ -66,9 +66,9 @@ function visionStones(){
     narrate([T('Deuteronomy.17.7')]); phase='end';
     for(const w of witnesses){ throwFrom(w); await sleep(900); }
     await sleep(1200); if(G.area!=='stones') return;
-    const p2=await choose(['Confess the sin and look up','Refuse: curse them, and throw a stone back']);
+    await choose(['Confess the sin and look up']);
     if(G.area!=='stones') return;
-    if(p2===0) await repent(); else await refuse();
+    await repent();
   })();
   async function repent(){
     // the heavens opening: visual only
@@ -81,16 +81,9 @@ function visionStones(){
     for(let i=0;i<crowd.length;i++){ throwFrom(crowd[(i*5+2)%crowd.length], i>9?.45:0); await sleep(700); }
     await said; if(G.area!=='stones') return; await sleep(1500); $('white').style.opacity=1; await sleep(2400);
     completeVision('stones','repent'); $('dark').style.opacity=0; await returnFromVision(); $('white').style.opacity=0; }
-  async function refuse(){
-    const mine=boulder(.1,555,'basalt',0x9a9286); carryStone(mine); await sleep(900);
-    const target=looked||crowd[2]; dropCarry(); g.add(mine); const from=camera.getWorldPosition(new THREE.Vector3()); flying.push({m:mine,from,to:target.f.position.clone().setY(1.2),t:0,dur:.5,hit:false}); Audio.thud(.6);
-    for(const cw of crowd){ cw.bulb.userData.setColor(0xff2a10); }
-    narrate([T('Romans.6.23'),T('Matthew.10.28')]);
-    for(let i=0;i<crowd.length;i++){ throwFrom(crowd[(i*3+2)%crowd.length], i>8?.92:0); await sleep(650); }
-    await sleep(6000); completeVision('stones','refuse'); await sleep(800); $('dark').style.opacity=0; returnFromVision(); }
 }
 
-function startVision(id){ narrClear(); setMode('walk'); dropCarry(); ({jordan:visionJordan, altar:visionAltar, house:visionHouse, stones:visionStones})[id](); ui.help(); }
+function startVision(id){ narrClear(); setMode('walk'); G.zoom=1; dropCarry(); ({jordan:visionJordan, altar:visionAltar, house:visionHouse, stones:visionStones})[id](); ui.help(); }
 
 /* ---------------- the ending: the Stone Mason ---------------- */
 async function beginEnding(){
@@ -147,7 +140,7 @@ function updateScope(dt){
   const cands=hall.clues.filter(c=>c.m.visible).map(c=>({o:c.m,c})); cands.push({o:hall.head,c:HEAD_C}); if(hall.fig.visible) cands.push({o:hall.fig,c:FIG_C});
   let headAim=false;
   for(const k of cands){ k.o.getWorldPosition(tmpV); if(k.c.fig) tmpV.y=1.4; const dist=tmpV.distanceTo(camera.position); tmpV.sub(camera.position).normalize(); const ang=Math.acos(clamp(tmpV.dot(fwd),-1,1));
-    const lim = k.c.head ? Math.max(.04, Math.atan(.3/dist)*1.7) : Math.max(.015, Math.atan(.3/dist)*1.2); const need = k.c.head ? 2.5 : clamp(dist/2.2,1.5,8);
+    const lim = k.c.head ? Math.max(.04, Math.atan(.3/dist)*1.7) : Math.max(.015, Math.atan(.3/dist)*1.2); const need = k.c.head ? 2.5 : clamp(dist/2.2,1.5,3.5);
     if(k.c.head && ang<lim) headAim=true;
     if(ang<lim && G.zoom>=need && ang<bd){ bd=ang; best=k.c; } }
   // aimed at the glowing stone but not zoomed in enough yet: say so at once
@@ -174,11 +167,11 @@ function updateKaleido(dt,t){
   kMat.uniforms.uFold.value = 12;
   const kh=$('kh'); const name=kh.querySelector('.n'), ref=kh.querySelector('.r'), bar=kh.querySelector('i');
   if(lock>.5 && G.area==='hall'){ name.textContent = (best.id!=='merge'&&G.done[best.id]) ? best.name+' · SEEN' : best.name; ref.textContent=best.ref; }
-  else { name.textContent=''; ref.textContent= G.area==='hall' ? touchText('scroll or Q/E to turn') : ''; }
+  else { name.textContent=''; ref.textContent= G.area==='hall' ? touchText('Q / E or scroll to turn') : ''; }
   if(lock>.85 && avail){ kHold+=dt; bar.style.width=Math.min(100,kHold/1.3*100)+'%';
     if(kHold>1.3 && kLockId!==best.id){ kLockId=best.id; Audio.chime(best.id==='merge'?784:494);
-      if(best.id==='merge'){ if(G.merged) ui.toast(byInput('Already one stone. Lower the kaleidoscope, draw out the telescope (T), and look high in the corner of the hallway bend for the glowing stone.','Already one stone. Lower the kaleidoscope, tap SCOPE, and look high in the corner of the hallway bend for the glowing stone.'),8000);
-        else { G.merged=true; ui.hud(); ui.toast(byInput('The four patterns fold into one stone. Lower the kaleidoscope, draw out the telescope (T), and look high in the corner of the hallway bend for the glowing stone.','The four patterns fold into one stone. Lower the kaleidoscope, tap SCOPE, and look high in the corner of the hallway bend for the glowing stone.'),10000); } }
+      if(best.id==='merge'){ if(G.merged) ui.toast(byInput('Already one stone. Lower the kaleidoscope, open Tools and choose Telescope (zoom in), and look high in the corner of the hallway bend for the glowing stone.','Already one stone. Lower the kaleidoscope, tap TOOLS, then Telescope, and look high in the corner of the hallway bend for the glowing stone.'),8000);
+        else { G.merged=true; ui.hud(); ui.toast(byInput('The four patterns fold into one stone. Lower the kaleidoscope, open Tools and choose Telescope (zoom in), and look high in the corner of the hallway bend for the glowing stone.','The four patterns fold into one stone. Lower the kaleidoscope, tap TOOLS, then Telescope, and look high in the corner of the hallway bend for the glowing stone.'),10000); } }
       else { G.attuned=best.id; ui.hud(); applyLoop(G.loop); ui.toast(`The pattern holds: ${best.name}. The door at the end of the hall leads there now.`,6000); } } }
   else { kHold=0; bar.style.width='0%'; if(lock<.3) kLockId=null; }
 }

@@ -4,7 +4,7 @@ let areaGroup=null;
 function setArea(name, group, {fog, bg, walk, ground=()=>0, eye=1.62}={}){
   if(areaGroup && areaGroup!==hall.g) { areaGroup.removeFromParent(); areaGroup.traverse(o=>{ if(o.geometry && !o.geometry.userData.keep) o.geometry.dispose(); }); }
   hall.g.visible = name==='hall'; if(name!=='hall' && group){ scene.add(group); }
-  areaGroup = name==='hall' ? hall.g : group; G.area=name; G.walk=walk; G.ground=ground; G.eye=eye; G.update=null; G.pick=[]; G.near=[]; G.frozen=false; G.sky=null; G.fx=[]; G.figs=[]; document.body.classList.toggle('cine', name!=='hall');
+  areaGroup = name==='hall' ? hall.g : group; document.querySelectorAll('.bubble').forEach(b=>b.remove()); { const tt=$('toast'); if(tt){ tt.style.opacity=0; tt._armed=0; } } if(Audio.unease) Audio.unease(0); G.area=name; G.goalLine=null; G.goalHint=null; G.walk=walk; G.ground=ground; G.eye=eye; G.update=null; G.pick=[]; G.near=[]; G.frozen=false; G.sky=null; G.fx=[]; G.figs=[]; document.body.classList.toggle('cine', name!=='hall');
   scene.fog = fog||null; scene.background = bg!==undefined ? new THREE.Color(bg) : new THREE.Color(0);
   $('cardp').style.display='none'; $('count').textContent=''; ui.hud();
 }
@@ -121,12 +121,18 @@ function enterHall(fromVision=false){
     {pos:()=>new THREE.Vector3(0,1,1.9), r:1.6, label:'E · the door is shut', act:()=>{ Audio.thud(.4); ui.toast(G.loop>=2?'Red light under the door. It does not open from this side.':'It does not open.'); }},
   ];
   G.update=updateHall; ui.hud();
+  G.goalLine=()=>{ if(G.ended) return ''; const n=Object.keys(G.done).length;
+    if(!G.hasScope) return 'HALL · take the kaleidoscope from the table';
+    if(G.merged) return 'HALL · use the telescope on the glowing stone high in the hallway bend';
+    if(allDone()) return 'HALL · 4 of 4 places · turn the kaleidoscope until the four become one';
+    if(G.attuned) return `HALL · ${n} of 4 places · the door now leads to ${PLACE_NAME[G.attuned]}`;
+    return `HALL · ${n} of 4 places · each kaleidoscope pattern points the door to a different place`; };
   if(G.loop===4) setTimeout(()=>Audio.whisper(),3000);
 }
 function takeScope(){
   G.hasScope=true; scopeObj.g.removeFromParent(); camera.add(scopeObj.g); scopeObj.g.rotation.set(0,0,0); hall.caustic.visible=false; hall.prism.visible=false; Audio.chime(440); ui.help();
   narrate([{lab:'',title:'The kaleidoscope',text:'Gold and cut crystal, cold, heavier than it looks. Turned, it shows stones. Drawn out, it shows what is far.'}]);
-  ui.toast('Right-click or K: raise it to the eye. Scroll or Q/E: turn it.<br>T: draw it out as a telescope. Scroll: zoom.', 9000);
+  ui.toast(byInput('[Space] opens Tools. Choose Kaleidoscope to raise it to the eye (Q / E or scroll turn it), or Telescope (zoom in) to see far.','TOOLS opens the kaleidoscope (hold ◂ TURN ▸ to turn it) and the telescope (zoom in).'), 9000);
 }
 let figSeen=0;
 function updateHall(dt,t){
@@ -146,5 +152,5 @@ async function throughDoor(){
   if(G.attuned){ const v=G.attuned; G.attuned=null; startVision(v); }
   else { G.loop++; enterHall(); if(G.loop===1 && !G.merged) setTimeout(()=>ui.toast('The same hallway. Not quite the same.'),900); }
   await fade(0,900);
-  if(G.merged && !G.attuned && !G.ended && G.area==='hall') ui.toast(byInput('The door only brings you back. Draw out the telescope (T) and look high in the corner of the hallway bend for the glowing stone.','The door only brings you back. Tap SCOPE and look high in the corner of the hallway bend for the glowing stone.'),10000);
+  if(G.merged && !G.attuned && !G.ended && G.area==='hall') ui.toast(byInput('The door only brings you back. Open Tools (Space), choose Telescope (zoom in) and look high in the corner of the hallway bend for the glowing stone.','The door only brings you back. Tap TOOLS, then Telescope, and look high in the corner of the hallway bend for the glowing stone.'),10000);
 }

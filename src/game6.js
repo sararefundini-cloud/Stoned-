@@ -33,7 +33,7 @@ function frame(){
     so.g.position.lerp(tmpV.set(...tp),dt*8); so.g.rotation.x=lerp(so.g.rotation.x, kal||sc?0:.15, dt*6); so.g.rotation.y=lerp(so.g.rotation.y, kal||sc?0:.25, dt*6);
     so.g.visible = raise<.8 && !sc; so.sleeves[0].position.z=lerp(so.sleeves[0].position.z, sc?-.22:-.05, dt*6); so.sleeves[1].position.z=lerp(so.sleeves[1].position.z, sc?-.36:-.05, dt*6);
     so.chamber.rotation.z=G.turn; if(G.carry) so.g.visible=false; else if(!so.g.parent) camera.add(so.g); }
-  if(sc){ const zr=(touch.hold?.r?1:0)-(touch.hold?.l?1:0)+(keys.KeyE?1:0)-(keys.KeyQ?1:0); if(zr) G.zoom=clamp(G.zoom*Math.pow(2.2,zr*dt),1,12); updateScope(dt); }
+  if(sc){ const zr=(touch.hold?.r?1:0)-(touch.hold?.l?1:0)+(keys.KeyE?1:0)-(keys.KeyQ?1:0); if(zr) G.zoom=clamp(G.zoom*Math.pow(2.2,zr*dt),1,ZOOM_MAX); updateScope(dt); }
   // hallway life
   if(G.area==='hall'){ for(const tr of hall.torches){ tr.l.intensity=tr.base*(.82+Math.sin(t*13+tr.t.position.z)*.08+Math.sin(t*31+tr.t.position.x)*.06+Math.random()*.06); tr.f.userData.f.scale.y=1+Math.sin(t*17+tr.t.position.z)*.15; } hall.candleL.intensity=2.2+Math.sin(t*11)*.3; }
   if(G.update) G.update(dt,t);
@@ -75,7 +75,7 @@ const startTap=e=>{ if(e.type==='touchend'){ e.preventDefault(); enableTouchUI()
 addEventListener('keydown',e=>{ if(G.area!=='title') return; const k=keyOf(e); if(k==='Enter'||k==='Space'){ e.preventDefault(); startTap(e); } });
 function setCtlText(){
   $('go').textContent = (isTouch ? 'TAP TO ENTER' : 'CLICK TO ENTER') + (NO_WEBGL ? ' · 2D VIEW' : '');
-  $('ctl').innerHTML = isTouch ? 'Left side: drag to walk · right side: drag to look<br>USE · KALEID (kaleidoscope) · SCOPE (telescope) · TURN ◂ ▸ turns or zooms<br>NEXT continues the text · 1 / 2 choose · headphones recommended'
+  $('ctl').innerHTML = isTouch ? 'Left side: drag to walk · right side: drag to look<br>TOOLS: pick up / put down a rock, kaleidoscope, telescope, scroll · ◂ TURN ▸ turns or zooms<br>NEXT continues the text · 1 / 2 choose · headphones recommended'
     : CTL_DESK; if(G.area!=='title') ui.help(); }
 const CTL_DESK=$('ctl').innerHTML;
 setCtlText();
@@ -87,6 +87,6 @@ frame();
 ui.hud();
 
 /* test hooks (used by the automated preview; harmless in play) */
-window.STONED = { G, player, camera, hall, start, startVision, beginEnding, setMode, takeScope, enterHall, applyLoop, openScroll, closeScroll, narrClear,
+window.STONED = { returnFromVision, G, player, camera, hall, start, startVision, beginEnding, setMode, takeScope, enterHall, applyLoop, openScroll, closeScroll, narrClear,
   lookAt(x,y,z){ const c=camera.position; const dx=x-c.x, dy=y-c.y, dz=z-c.z; player.yaw=Math.atan2(-dx,-dz); player.pitch=Math.atan2(dy,Math.hypot(dx,dz)); },
   look(yaw,pitch){ player.yaw=yaw; player.pitch=pitch; }, at(x,z){ player.pos.set(x,0,z); }, data:DATA, scrollPages };

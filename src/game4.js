@@ -2,11 +2,26 @@
 /* ---------------- shared vision helpers ---------------- */
 const smooth=(a,b,x)=>{ const t=clamp((x-a)/(b-a),0,1); return t*t*(3-2*t); };
 let exitDoor=null;
+const PLACE_NAME={jordan:'the Jordan',altar:'the altar',house:'the house',stones:'the stones'};
+function bearingTo(x,z){ const dx=x-player.pos.x, dz=z-player.pos.z, d=Math.hypot(dx,dz); let r=Math.atan2(-dx,-dz)-player.yaw; r=((r+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
+  return {d, dir:Math.abs(r)<.5?'straight ahead':Math.abs(r)>2.4?'behind you':r>0?'to your left':'to your right', steps:Math.round(d/.8)}; }
+// a lit circle: soft additive gold glow + brighter ring + warm light; brighter while a stone is carried
+function litCircle(g,pos,{inner=1,outer=1.18,glowR=2.3,color=0xf4d793,tint=[244,215,147],lightColor=0xffe0a0}={}){ const hi=tint.map(v=>Math.round(v+(255-v)*.55));
+  const ring=new THREE.Mesh(new THREE.RingGeometry(inner,outer,48),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.5,side:THREE.DoubleSide,fog:false})); ring.rotation.x=-Math.PI/2; ring.position.copy(pos).y+=.05; g.add(ring);
+  const c=document.createElement('canvas'); c.width=c.height=128; const x=c.getContext('2d'); const gr=x.createRadialGradient(64,64,4,64,64,62); gr.addColorStop(0,`rgba(${hi},.95)`); gr.addColorStop(.35,`rgba(${tint},.45)`); gr.addColorStop(1,`rgba(${tint},0)`); x.fillStyle=gr; x.fillRect(0,0,128,128);
+  const glow=new THREE.Mesh(new THREE.CircleGeometry(glowR,48),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,opacity:.45,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,side:THREE.DoubleSide})); glow.rotation.x=-Math.PI/2; glow.position.copy(pos).y+=.08; g.add(glow);
+  const light=new THREE.PointLight(lightColor,1.4,7,1.6); light.position.copy(pos).y+=1.2; g.add(light); let k=0;
+  return { update(dt,t){ k+=((G.carry?1:0)-k)*Math.min(1,dt*3); const p=.5+.5*Math.sin(t*2.2); glow.material.opacity=.28+.16*p+.4*k*(.7+.3*p); ring.material.opacity=.42+.22*p+.3*k; light.intensity=1.1+.5*p+2.6*k; } }; }
 function spawnExit(group, x, z, ry=0, y=0){ const d=makeArchDoor(); d.position.set(x,y,z); d.rotation.y=ry; group.add(d); exitDoor=d; ui.toast('A door stands where there was none.'); Audio.chime(330); }
 function completeVision(id, outcome){ G.done[id]=outcome; Audio.chime(523); ui.hud(); }
 async function returnFromVision(){ if(G.returning) return; G.returning=true; G.frozen=true; narrClear(); await fade(1,800); exitDoor=null; G.loop++; enterHall(true); G.returning=false;
   const n=Object.keys(G.done).length; await fade(0,900);
-  ui.toast(n<4 ? `The hallway again. ${['','One mark','Two marks','Three marks'][n]} burn${n===1?'s':''} above the far door.` : 'Four marks burn above the far door. The loop has not broken.', 6000); }
+  const list=['jordan','altar','house','stones'].filter(k=>G.done[k]).map(k=>PLACE_NAME[k]).join(', ');
+  const sp=byInput('Space menu','TOOLS button');
+  const text = G.merged ? `Open Tools (${sp}), choose Telescope (zoom in) and look at the glowing stone high in the hallway bend.`
+    : n<4 ? `You've finished ${n} of 4 places: ${list}. Open the kaleidoscope (${sp}) and turn it until a new pattern holds. The door at the end of the hall will lead there. Each pattern points the door to a different place.`
+    : `You've finished all 4 places: ${list}. Open the kaleidoscope (${sp}) and turn it until the four become one. Then use the telescope (${sp}) on the glowing stone high in the hallway bend.`;
+  seqId++; if(narrSkip) narrSkip(); narrate([{lab:'',title:'The hallway again',text}],{stay:true}); }
 function checkExit(){ if(!exitDoor || G.returning) return; const p=exitDoor.getWorldPosition(tmpV); if(Math.hypot(player.pos.x-p.x, player.pos.z-p.z)<.75) returnFromVision(); }
 function groundMesh(w,d,seg,hf,colorFn){ const geo=new THREE.PlaneGeometry(w,d,seg,seg); geo.rotateX(-Math.PI/2); const p=geo.attributes.position; const col=new Float32Array(p.count*3); const c=new THREE.Color();
   for(let i=0;i<p.count;i++){ const x=p.getX(i), z=p.getZ(i); const y=hf(x,z); p.setY(i,y); colorFn(x,z,y,c); col.set([c.r,c.g,c.b],i*3); }
@@ -67,8 +82,21 @@ function visionJordan(){
     s.userData.interact={label:'E · take up a stone upon the shoulder', can:()=>!G.carry&&!s.userData.placed, act:()=>carryStone(s)}; stones.push(s); }
   // Gilgal, the lodging place, on the far bank
   const gil=new THREE.Vector3(11.5,hf(11.5,0),0);
-  const ring=new THREE.Mesh(new THREE.RingGeometry(1,1.15,40),new THREE.MeshBasicMaterial({color:0xe8d29a,transparent:true,opacity:.3,side:THREE.DoubleSide,fog:false})); ring.rotation.x=-Math.PI/2; ring.position.copy(gil).y+=.05; g.add(ring);
-  const slots=[]; for(let i=0;i<7;i++){ const a=i/7*Math.PI*2; slots.push(new THREE.Vector3(Math.cos(a)*.5,.14,Math.sin(a)*.5)); } for(let i=0;i<4;i++){ const a=i/4*Math.PI*2+.3; slots.push(new THREE.Vector3(Math.cos(a)*.25,.42,Math.sin(a)*.25)); } slots.push(new THREE.Vector3(0,.68,0));
+  
+  // the lodging place is lit: a soft gold glow that brightens while a stone is carried
+  const lit=litCircle(g,gil,{color:0x9cd0ff,tint:[130,196,255],lightColor:0x9cc8ff}); /*
+  const gtex=(()=>{ const c=document.createElement('canvas'); c.width=c.height=128; const x=c.getContext('2d'); const gr=x.createRadialGradient(64,64,4,64,64,62); gr.addColorStop(0,'rgba(255,236,190,.95)'); gr.addColorStop(.35,'rgba(244,215,147,.45)'); gr.addColorStop(1,'rgba(244,215,147,0)'); x.fillStyle=gr; x.fillRect(0,0,128,128); return new THREE.CanvasTexture(c); })();
+  const glow=new THREE.Mesh(new THREE.CircleGeometry(2.3,48),new THREE.MeshBasicMaterial({map:gtex,transparent:true,opacity:.45,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,side:THREE.DoubleSide})); glow.rotation.x=-Math.PI/2; glow.position.copy(gil).y+=.08; g.add(glow);
+  const glowL=new THREE.PointLight(0xffe0a0,1.4,7,1.6); glowL.position.copy(gil).y+=1.2; g.add(glowL); let glowK=0; */
+  // the opening passage unfolds as the stones are gathered (verbatim KJV, in order)
+  // memorial: Joshua 4 unfolds as each stone is set in the blue-lit lodging place (verbatim KJV, TEXT-labelled)
+  const PLACE_VERSES={1:'Joshua.4.3',2:'Joshua.4.5',3:'Joshua.4.6',4:'Joshua.4.7',5:'Joshua.4.8',6:'Joshua.4.9',9:'Joshua.4.18'};
+  G.passage=[]; G.jPlaced=0;
+  const jShow=items=>{ G.passage.push(...items.filter(x=>x.lab==='TEXT')); seqId++; if(narrSkip) narrSkip(); narrate(items,{stay:true}); };
+  const jReveal=n=>{ if(G.area==='jordan' && PLACE_VERSES[n]) jShow([T(PLACE_VERSES[n])]); };
+  G.showPassage=()=>{ seqId++; if(narrSkip) narrSkip(); narrate(G.passage.slice(),{stay:true}); };
+  // twelve stones stand upright in a row at Gilgal, a memorial (not a pile)
+  const slots=[]; for(let i=0;i<12;i++){ const z=(i-5.5)*.42; slots.push(new THREE.Vector3(z*z*.07-.3, .3, z)); }
   let placed=0;
   setArea('jordan', g, {fog:new THREE.FogExp2(0x8e979b,.034), bg:0x8e979b, walk:(x,z)=>x>-14&&x<14&&z>-12.5&&z<14, ground:hf});
   dress(g,{sky:{top:0x4f5a63,hor:0x9aa3a7,cloud:0x6d767c,sun:[.5,.3,-1],shaft:.55},
@@ -76,16 +104,38 @@ function visionJordan(){
     rim:{rimPos:[6,9,-14],hemi:1.25,rimI:1.8}});
   G.figs.push(...figs,...people);
   G.pick=stones;
+  // two Israelites at Gilgal with their own stones; their bubbles are verbatim KJV pieces (swap here)
+  // bubbles: [{id,from,ref}] per figure; several entries take turns. Only verbatim KJV, with its reference.
+  const BUBBLES=[[{id:'Joshua.4.6',from:'What mean ye',ref:'Joshua 4:6'}],[{id:'Joshua.4.7',from:'these stones shall be',ref:'Joshua 4:7'},{id:'Joshua.4.24',from:'That all the people',ref:'Joshua 4:24'}],[]];
+  const bubTxt=list=>list.map(b=>{ const bt=V(b.id).text; return `<span>“${esc(bt.slice(bt.indexOf(b.from)))}”</span><i>${b.ref}</i>`; }).join('');
+  const jf=[0,1,2].map(i=>{ const f=makePerson({dress:'wool',color:[0x3a3228,0x2e2a26,0x403830][i],head:'headcloth',hoodColor:[0x2a2620,0x24221e,0x302a24][i],pose:'hold',seed:61+i,h:1.66+i*.05,beard:i===2?null:0x2a1c12}); f.userData.walk=false; g.add(f);
+    const st=boulder(.15,970+i,'basalt',0xa89c8a); st.position.set(0,1.08,-.32); f.add(st); f.userData.st=st;
+    if(BUBBLES[i].length){ const el=document.createElement('div'); el.className='bubble'; el.innerHTML=bubTxt(BUBBLES[i]); el.title='Click to dismiss'; el.addEventListener('click',e=>{ e.stopPropagation(); el.dataset.gone=1; el.style.display='none'; }); document.body.append(el); f.userData.bub=el; } return f; });
+  jf[1].position.set(gil.x+.6,hf(gil.x+.6,-3.5),-3.5); jf[1].rotation.y=Math.PI*.9;
+  jf[2].position.set(gil.x+.8,hf(gil.x+.8,3.4),3.4); jf[2].rotation.y=Math.PI*1.1;
+  const jfPath={a:new THREE.Vector3(3.5,0,3.2),b:new THREE.Vector3(gil.x-3.6,0,3.4)}; let jfT=0,jfDir=1; const _jp=new THREE.Vector3();
+  function jFigs(dt,t){ const f=jf[0]; jfT+=dt*.07*jfDir; if(jfT>1){ jfT=1; jfDir=-1; } if(jfT<0){ jfT=0; jfDir=1; }
+    const x=jfPath.a.x+(jfPath.b.x-jfPath.a.x)*jfT, z=jfPath.a.z+(jfPath.b.z-jfPath.a.z)*jfT; f.position.set(x,hf(x,z),z); f.rotation.y=jfDir>0?Math.PI/2:-Math.PI/2; f.userData.walk=true; f.userData.st.visible=jfDir>0;
+    // the one who answers sets a stone down and takes up another as the stones are placed
+    jf[2].userData.st.visible=(G.jPlaced%2)===0;
+    for(const q of jf){ const el=q.userData.bub; if(!el) continue; q.getWorldPosition(_jp); _jp.y+=2.05; const d=Math.hypot(player.pos.x-_jp.x,player.pos.z-_jp.z); _jp.project(camera);
+      const on=d<9&&_jp.z<1&&Math.abs(_jp.x)<1.1&&Math.abs(_jp.y)<1.1&&G.area==='jordan'&&!el.dataset.gone; if(on&&el.style.display!=='block') Audio.whisper(); el.style.display=on?'block':'none'; if(on){ el.style.left=((_jp.x*.5+.5)*innerWidth)+'px'; el.style.top=((-_jp.y*.5+.5)*innerHeight)+'px'; } } }
+  G.figs.push(...jf);
   G.near=[{pos:()=>gil, r:2.6, can:()=>!!G.carry, label:'E · leave the stone in the lodging place', act:()=>{
-    const s=dropCarry(); g.add(s); s.position.copy(gil).add(slots[placed]); s.userData.placed=true; placed++; Audio.thud(.7); $('count').textContent=`STONES ${placed} / 12`;
+    const s=dropCarry(); g.add(s); s.position.copy(gil).add(slots[placed]); s.scale.set(.8,1.7,.8); s.rotation.set(0,placed*1.7,0); s.userData.placed=true; placed++; G.jPlaced=placed; Audio.thud(.7); $('count').textContent=`STONES ${placed} / 12`; jReveal(placed);
     if(placed===12) finish(); }}];
   $('count').textContent='STONES 0 / 12';
+  G.goalLine=()=> G.jPlaced>=12 ? 'STONES 12/12 · the twelve stones stand at the lodging place' : `Carry twelve stones from the riverbed to the lodging place, to remember the crossing · STONES ${G.jPlaced}/12`;
+  G.goalHint=()=>{ if(G.area!=='jordan'||G.jPlaced>=12) return ''; const tools=document.body.classList.contains('touch')?'tap TOOLS':'press Space';
+    if(!G.carry) return `Walk to a stone from the riverbed, ${tools} and choose Pick up rock. Twelve are needed.`;
+    const b=bearingTo(gil.x,gil.z); if(b.d<=2.6) return `You are at the lodging place, in the blue light: ${tools} and choose Put down rock to stand the stone there.`;
+    return `Carry the stone to the lodging place on the far bank, the blue light. It is ${b.dir}, about ${b.steps} steps away. There, ${tools} and choose Put down rock.`; };
+  jShow([{lab:'SCENE',title:'Vision · The Jordan',text:'The river has stopped. The bed is dry under bare feet.'},T('Joshua.3.16')]);
   player.pos.set(-3,0,4); player.yaw=-Math.PI*.12; player.pitch=-.05;
   Audio.mood({bpm:50,filter:600,wind:.05,pitch:1.1});
-  G.update=(dt,t)=>{ wm.uniforms.uTime.value=t; rv.uniforms.uTime.value=t; for(const f of people){ f.position.x+=f.userData.sp*dt*.9; if(f.position.x>15) f.position.x=-15; f.position.y=hf(f.position.x,f.position.z); } checkExit(); };
-  (async()=>{ await narrate([{lab:'SCENE',title:'Vision · The Jordan',text:'The river has stopped. The bed is dry under bare feet.'},T('Joshua.3.16'),T('Joshua.3.17'),T('Joshua.4.3'),T('Joshua.4.5')]);
-    if(G.area==='jordan' && placed<12) ui.toast('Twelve stones lie where the priests stand. Carry each across to the lodging place on the far bank (the pale ring). Shift: hurry.',8000); })();
-  async function finish(){ completeVision('jordan','memorial'); await narrate([T('Joshua.4.20'),T('Joshua.4.21'),T('Joshua.4.22'),T('Joshua.4.7')]); if(G.area==='jordan') spawnExit(g,13,4.5,-Math.PI/2,hf(13,4.5)); }
+  G.update=(dt,t)=>{ lit.update(dt,t); jFigs(dt,t); wm.uniforms.uTime.value=t; rv.uniforms.uTime.value=t; for(const f of people){ f.position.x+=f.userData.sp*dt*.9; if(f.position.x>15) f.position.x=-15; f.position.y=hf(f.position.x,f.position.z); } checkExit(); };
+  setTimeout(()=>{ if(G.area==='jordan' && placed<12 && !narrSkip) ui.toast('Twelve stones lie where the priests stand. Carry each across to the lodging place on the far bank (the blue light).',8000); },1200);
+  async function finish(){ completeVision('jordan','memorial'); await narrate([T('Joshua.4.20'),T('Joshua.4.21'),T('Joshua.4.22'),{lab:'INFERENCE',text:'Stones hold memory.'}],{stay:true}); if(G.area==='jordan') spawnExit(g,13,4.5,-Math.PI/2,hf(13,4.5)); }
 }
 
 /* ---------------- VISION 2: the altar of whole stones (Exodus 20:25; Deut 27:5-6) ---------------- */
@@ -96,7 +146,7 @@ function visionAltar(){
   // weathered outcrops of basalt in the moorland
   const br=rng(19); for(let i=0;i<46;i++){ const a=br()*Math.PI*2, r=8+br()*26; const x=Math.cos(a)*r, z=-3+Math.sin(a)*r; const b=boulder(.3+br()*(r>16?2.6:1.1),i*7+3,br()<.5?'moss':'basalt',0xa8a8a0); b.position.set(x,hf(x,z)-.15,z); b.rotation.set(br()*.5,br()*6,br()*.5); g.add(b); }
   const site=new THREE.Vector3(0,hf(0,-3),-3);
-  const ring=new THREE.Mesh(new THREE.RingGeometry(.9,1.0,32),new THREE.MeshBasicMaterial({color:0xe8b07a,transparent:true,opacity:.3,side:THREE.DoubleSide})); ring.rotation.x=-Math.PI/2; ring.position.copy(site).y+=.04; g.add(ring);
+  const lit=litCircle(g,site,{inner:.9,outer:1.08,glowR:2.1,color:0xff9a50,tint:[255,140,60],lightColor:0xff9040});
   const slots=[[-.3,.2,-.25],[.3,.2,-.25],[-.3,.2,.25],[.3,.2,.25],[0,.55,0],[0,.85,0]].map(a=>new THREE.Vector3(...a));
   const sr=rng(33); const all=[];
   const scatter=(s)=>{ const a=sr()*Math.PI*2, r=3+sr()*9; s.position.set(Math.cos(a)*r, 0, -3+Math.sin(a)*r); s.position.y=hf(s.position.x,s.position.z)+.15; s.rotation.y=sr()*6; };
@@ -121,10 +171,15 @@ function visionAltar(){
     s.position.copy(site).add(slots[placed.length]); s.userData.placed=true; placed.push(s); $('count').textContent=`WHOLE STONES ${placed.length} / 6`;
     if(placed.length===6) finish(); }}];
   $('count').textContent='WHOLE STONES 0 / 6';
+  G.goalLine=()=>placed.length>=6?'ALTAR · six whole stones set · the altar stands':`ALTAR · whole, uncut stones only · set them on the lit circle · ${placed.length} of 6`;
+  G.goalHint=()=>{ if(G.area!=='altar'||placed.length>=6) return ''; const tools=document.body.classList.contains('touch')?'tap TOOLS':'press Space';
+    if(!G.carry) return `Pick up a rough, uncut stone from the ground: stand next to it, ${tools} and choose Pick up rock. Squared (cut) stones do not belong on the altar. The telescope helps tell them apart. ${placed.length} of 6 set.`;
+    const b=bearingTo(site.x,site.z); if(b.d<=2.4) return `You are at the lit circle: ${tools} and choose Put down rock (or press E).`;
+    return `Carry the stone to the lit circle. It is ${b.dir}, about ${b.steps} steps away. ${placed.length} of 6 set.`; };
   player.pos.set(0,0,3.5); player.yaw=0; player.pitch=-.1; Audio.mood({bpm:52,filter:420,wind:.07,pitch:.95});
-  G.update=(dt,t)=>{ glint.intensity=1+Math.sin(t*5)*.6; if(fire.visible){ fire.userData.f.scale.y=1+Math.sin(t*14)*.15; fireL.intensity=14+Math.sin(t*11)*4; } checkExit(); };
+  G.update=(dt,t)=>{ lit.update(dt,t); glint.intensity=1+Math.sin(t*5)*.6; if(fire.visible){ fire.userData.f.scale.y=1+Math.sin(t*14)*.15; fireL.intensity=14+Math.sin(t*11)*4; } checkExit(); };
   (async()=>{ await narrate([{lab:'SCENE',title:'Vision · The Altar',text:'Grey ground. Stones everywhere, some broken by hands, some not. Something iron glints in the grass.'},T('Exodus.20.25'),T('Deuteronomy.27.5'),T('Deuteronomy.27.6')]);
-    if(G.area==='altar' && placed.length<6) ui.toast('Build the altar on the pale ring from six whole stones. The telescope helps tell cut from uncut.',8000); })();
+    if(G.area==='altar' && placed.length<6) ui.toast('Build the altar on the lit circle from six whole stones. The telescope helps tell cut from uncut.',8000); })();
   async function finish(){ fire.position.copy(site).add(new THREE.Vector3(0,1.0,0)); fireL.position.copy(fire.position).y+=.5; fire.visible=true; g.add(fire,fireL); completeVision('altar','whole'); await narrate([T('Deuteronomy.27.6')]); if(G.area==='altar') spawnExit(g,0,-7.5,0,hf(0,-7.5)); }
 }
 
@@ -136,37 +191,67 @@ function visionHouse(){
   for(let i=-3;i<=3;i+=1.5){ const b=new THREE.Mesh(cache('beam',()=>{ const c=new THREE.CylinderGeometry(.1,.12,7.2,9,4); const p=c.attributes.position; for(let k=0;k<p.count;k++) p.setX(k,p.getX(k)*(1+Math.sin(p.getY(k)*3+k)*.04)); c.computeVertexNormals(); c.rotateZ(Math.PI/2); return c; }),pmat('wood',{color:0x6a5038,key:'beam'})); b.position.set(0,2.88,i); b.rotation.x=i; g.add(b); }
   const NO=makeNoise(5); const outside=terrain({size:46,seg:60,hf:(x,z)=>Math.max(-.01,(NO.fbm(x*.08,z*.08)-.45)*1.4*smooth(5,12,Math.hypot(x,z)))-.01,kind:'soil',rep:14}); g.add(outside);
   const blocks=[]; const br=rng(144); const geos=[0,1,2,3].map(v=>{ const q=new RoundedBoxGeometry(bw-.03,bh-.03,.34,3,.05); const p=q.attributes.position; const Nn=makeNoise(300+v);
-    for(let i=0;i<p.count;i++){ const x=p.getX(i),y=p.getY(i),z=p.getZ(i); const d=(Nn.fbm(x*6+v*3,y*6+z*4)-.5)*.05; p.setXYZ(i,x*(1+d*.4),y*(1+d*.5),z+(z>0?d:0)); } q.computeVertexNormals(); q.userData.keep=false; return q; }); const geo=geos[0]; const blockM=[0,1,2,3].map(i=>pmat('block',{color:[0xe2dccf,0xd6cfc0,0xe8e2d4,0xccc4b4][i],bump:.03,key:'hb'+i})); const plasterM=pmat('plaster',{color:0xe8e0d2,bump:.02,key:'plas'}); const plagueM=pmat('mildew',{color:0xffffff,bump:.04,key:'plague'}); const replasterSick=pmat('mildew',{color:0xd8e8c8,bump:.03,key:'plague2'});
+    for(let i=0;i<p.count;i++){ const x=p.getX(i),y=p.getY(i),z=p.getZ(i); const d=(Nn.fbm(x*6+v*3,y*6+z*4)-.5)*.1; p.setXYZ(i,x*(1+d*.4),y*(1+d*.5),z+(z>0?d:0)); } q.computeVertexNormals(); q.userData.keep=false; return q; }); const geo=geos[0]; const blockM=[0,1,2,3].map(i=>pmat('block',{color:[0xe2dccf,0xd6cfc0,0xe8e2d4,0xccc4b4][i],bump:.03,key:'hb'+i})); const plasterM=pmat('plaster',{color:0xe8e0d2,bump:.02,key:'plas'}); const plagueM=pmat('mildew',{color:0xffffff,bump:.04,key:'plague'}); const replasterSick=pmat('mildew',{color:0xd8e8c8,bump:.03,key:'plague2'});
   const sides=[ {n:'N',pos:(u,y)=>[u,y,-W],ry:0}, {n:'S',pos:(u,y)=>[u,y,W],ry:Math.PI}, {n:'W',pos:(u,y)=>[-W,y,u],ry:Math.PI/2}, {n:'E',pos:(u,y)=>[W,y,u],ry:-Math.PI/2} ];
   for(const s of sides) for(let r=0;r<5;r++) for(let c=0;c<9;c++){
     const u=-W+bw/2+c*bw+(r%2?bw/2:0); if(u>W-.2) continue; const y=bh/2+r*bh;
     if(s.n==='S' && Math.abs(u)<.75 && r<4) continue; // doorway
-    const m=new THREE.Mesh(geos[(br()*4)|0],blockM[(br()*4)|0]); const [x,yy,z]=s.pos(u,y); m.position.set(x,yy,z); m.rotation.y=s.ry; m.userData.side=s; m.userData.row=r; g.add(m); blocks.push(m); }
+    const m=new THREE.Mesh(geos[(br()*4)|0],blockM[(br()*4)|0]); const [x,yy,z]=s.pos(u,y); m.position.set(x,yy,z); m.rotation.y=s.ry; m.userData.side=s; m.userData.row=r; m.scale.set(.93+br()*.1,.93+br()*.1,.9+br()*.3); m.rotation.z=(br()-.5)*.05; g.add(m); blocks.push(m); }
   // hollow strakes, greenish or reddish, lower than the wall (Lev 14:37)
   const cands=blocks.filter(b=>b.userData.row>=1&&b.userData.row<=3&&b.userData.side.n!=='S'); const infected=[];
   while(infected.length<5){ const b=cands[(br()*cands.length)|0]; if(infected.includes(b)) continue; infected.push(b); b.userData.infected=true;
     b.material=plagueM;
     const inward=new THREE.Vector3(0,0,-1).applyAxisAngle(new THREE.Vector3(0,1,0),b.rotation.y); b.position.addScaledVector(inward,-.06); }
-  const lamp=new THREE.PointLight(0xffc890,7,9,1.5); lamp.position.set(0,2.3,0); g.add(lamp); const doorFill=new THREE.PointLight(0xffd8a8,2.6,4.5,1.6); doorFill.position.set(0,1.9,2.6); g.add(doorFill); const lf=flame(); lf.scale.setScalar(.5); lf.position.set(0,2.1,0); g.add(lf);
+  // sickly stains (Lev 14:37: hollow strakes, greenish or reddish) that creep slowly, plus damp dark patches
+  function stainTex(kind,seed){ const c=document.createElement('canvas'); c.width=c.height=128; const x=c.getContext('2d'); const R=rng(seed);
+    if(kind==='damp'){ const gr=x.createRadialGradient(64,64,6,64,64,62); gr.addColorStop(0,'rgba(8,12,6,.75)'); gr.addColorStop(.55,'rgba(10,14,8,.38)'); gr.addColorStop(1,'rgba(10,14,8,0)'); x.fillStyle=gr; x.fillRect(0,0,128,128); for(let i=0;i<14;i++){ x.fillStyle=`rgba(6,10,5,${.08+R()*.1})`; x.beginPath(); x.arc(30+R()*68,30+R()*68,6+R()*16,0,6.3); x.fill(); } }
+    else { const col=kind==='red'?[176,54,36]:[96,156,58]; const gr=x.createRadialGradient(64,64,4,64,64,60); gr.addColorStop(0,`rgba(${col},.55)`); gr.addColorStop(1,`rgba(${col},0)`); x.fillStyle=gr; x.fillRect(0,0,128,128);
+      x.filter='blur(1.3px)'; for(let k=0;k<7;k++){ const x0=18+R()*92; x.beginPath(); x.moveTo(x0,6); for(let y=6;y<124;y+=10) x.lineTo(x0+Math.sin(y*.09+k*2)*7+(R()-.5)*3,y); x.strokeStyle=`rgba(${col},${.55+R()*.35})`; x.lineWidth=3.5+R()*5; x.lineCap='round'; x.stroke(); x.strokeStyle='rgba(6,8,4,.6)'; x.lineWidth=1.6; x.stroke(); } }
+    const tx=new THREE.CanvasTexture(c); tx.userData.dark=kind==='damp'; return tx; }
+  const stains=[]; const tG=stainTex('green',3), tR=stainTex('red',4), tD=stainTex('damp',5), tD2=stainTex('damp',9);
+  const addStain=(b,tex,sx,sy,op,dz)=>{ const m=new THREE.Mesh(new THREE.PlaneGeometry(bw*sx,bh*sy),new THREE.MeshBasicMaterial({map:tex,color:tex.userData.dark?0xffffff:0xc8c8c8,transparent:true,opacity:op,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2-dz*10,polygonOffsetUnits:-2})); m.position.set((br()-.5)*.1,(br()-.5)*.1,.19+dz); b.add(m); stains.push({m,base:op,ph:br()*6}); };
+  infected.forEach((b,i)=>{ addStain(b,i%2?tR:tG,1.7,1.9,.9,.002); addStain(b,tD,2.8,2.6,.85,.001); });
+  for(let i=0;i<9;i++){ const b=cands[(br()*cands.length)|0]; if(b.userData.infected) continue; addStain(b,i%2?tD:tD2,2.2,2.0,.55,.001); }
+  // crumbling: debris that falls and stays, and dust that rises
+  const debris=[], dust=[]; const chipGeo=new THREE.IcosahedronGeometry(1,0);
+  const dustTex=(()=>{ const c=document.createElement('canvas'); c.width=c.height=64; const x=c.getContext('2d'); const gr=x.createRadialGradient(32,32,2,32,32,30); gr.addColorStop(0,'rgba(150,146,126,.8)'); gr.addColorStop(1,'rgba(150,146,126,0)'); x.fillStyle=gr; x.fillRect(0,0,64,64); return new THREE.CanvasTexture(c); })();
+  function crumble(b,quiet){ const n=quiet?3:16;
+    for(let i=0;i<n;i++){ const m=new THREE.Mesh(chipGeo,b.userData.infected?plagueM:blockM[i%4]); const s=.025+Math.random()*(quiet?.03:.06); m.scale.set(s*(1+Math.random()),s,s*(1+Math.random())); m.position.copy(b.position).add(new THREE.Vector3((Math.random()-.5)*.5,Math.random()*.2,(Math.random()-.5)*.3)); g.add(m); debris.push({m,v:new THREE.Vector3((Math.random()-.5)*1.6,1+Math.random()*1.8,(Math.random()-.5)*1.6),w:new THREE.Vector3(Math.random()*8,Math.random()*8,Math.random()*8)}); }
+    while(debris.length>170){ const d=debris.shift(); g.remove(d.m); }
+    if(!quiet){ for(let i=0;i<7;i++){ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:dustTex,transparent:true,opacity:.5,depthWrite:false})); sp.position.copy(b.position).add(new THREE.Vector3((Math.random()-.5)*.6,.1+Math.random()*.3,(Math.random()-.5)*.6)); sp.scale.setScalar(.3); g.add(sp); dust.push({sp,t:-Math.random()*.15,v:new THREE.Vector3((Math.random()-.5)*.5,.35+Math.random()*.4,(Math.random()-.5)*.5)}); } Audio.thud(1); Audio.crack(.9); } }
+  let h0=null, nextCreak=0;
+  const lamp=new THREE.PointLight(0xc8c890,4.4,8,1.6); lamp.position.set(0,2.3,0); g.add(lamp); const doorFill=new THREE.PointLight(0xb8c8a0,1.6,4.5,1.6); doorFill.position.set(0,1.9,2.6); g.add(doorFill); const lf=flame(); lf.scale.setScalar(.5); lf.position.set(0,2.1,0); g.add(lf);
   const clay=new THREE.Mesh(new THREE.LatheGeometry([[0,0],[.07,.01],[.1,.04],[.09,.07],[.03,.08]].map(([r,y])=>new THREE.Vector2(r,y)),16),pmat('soil',{color:0xb07a50,key:'clay'})); clay.position.set(0,2.02,0); g.add(clay);
   for(const sx of [-1,1]){ const ch=new THREE.Mesh(cache('chain',()=>new THREE.CylinderGeometry(.004,.004,.86,4)),goldMat()); ch.position.set(sx*.05,2.45,0); g.add(ch); }
-  g.add(new THREE.HemisphereLight(0x9a8a70,0x1a140e,.6)); const hsky=makeSky({top:0x46505a,hor:0x8a9296,shaft:.3}); g.add(hsky); { const mm=makeMist({count:14,radius:14,center:[0,12],y:[.2,1.2],opacity:.3}); g.add(mm); G._houseMist=mm; } const doorL=new THREE.PointLight(0xe8eef2,3.5,7,1.4); doorL.position.set(-.8,2.6,6.2); g.add(doorL);
+  g.add(new THREE.HemisphereLight(0x7c8a68,0x10140c,.42)); const hsky=makeSky({top:0x46505a,hor:0x8a9296,shaft:.3}); g.add(hsky); { const mm=makeMist({count:14,radius:14,center:[0,12],y:[.2,1.2],color:0x8fa088,opacity:.42}); g.add(mm); G._houseMist=mm; } const doorL=new THREE.PointLight(0xe8eef2,3.5,7,1.4); doorL.position.set(-.8,2.6,6.2); g.add(doorL);
   // Lev 14 names only "the priest"; dressed here in the high priest's garments of Ex 28 (switch dress:'linen' for an ordinary priest)
   const priest=makePerson({dress:'high', head:'turban', pose:'inspect', beard:0x8a8278, seed:7});
   priest.position.set(0,0,5); priest.rotation.y=Math.PI; g.add(priest);
   let stage='tell'; let removed=[]; const falling=[];
-  setArea('house', g, {fog:new THREE.FogExp2(0x2a2c2c,.045), bg:0x2a2c2c, walk:(x,z)=>(Math.abs(x)<3.1&&Math.abs(z)<3.1)||(Math.abs(x)<.5&&z<6.2&&z>2.9)||(stage==='done'&&Math.abs(x)<5&&z>3.6&&z<9)});
+  setArea('house', g, {fog:new THREE.FogExp2(0x1f2a22,.062), bg:0x1f2a22, walk:(x,z)=>(Math.abs(x)<3.1&&Math.abs(z)<3.1)||(Math.abs(x)<.5&&z<6.2&&z>2.9)||(stage==='done'&&Math.abs(x)<5&&z>3.6&&z<9)});
   for(const b of blocks) b.userData.interact={label:'E · take out this stone', can:()=>stage==='remove'&&!b.userData.out, act:()=>{ b.userData.out=true; removed.push(b); Audio.thud(.6);
-    const inward=new THREE.Vector3(0,0,1).applyAxisAngle(new THREE.Vector3(0,1,0),b.rotation.y); falling.push({b,v:inward.multiplyScalar(1.6),vy:1,t:0}); $('count').textContent=`STONES TAKEN OUT ${removed.length}`; }};
+    const inward=new THREE.Vector3(0,0,1).applyAxisAngle(new THREE.Vector3(0,1,0),b.rotation.y); falling.push({b,v:inward.multiplyScalar(.9),vy:.5,t:0,heavy:1,sp:[(Math.random()-.5)*3,(Math.random()-.5)*3]}); Audio.crack(.7); $('count').textContent=`STONES TAKEN OUT ${removed.length}`; }};
   G.sky=hsky; if(G._houseMist){ G.fx.push(G._houseMist.userData.update); G._houseMist=null; } G.figs.push(priest);
   G.pick=blocks;
   G.near=[{pos:()=>priest.position, r:2.4, can:()=>stage==='tell'||stage==='remove', label:'', act:()=>{ if(stage==='tell') tell(); else if(stage==='remove') callPriest(); }}];
   Object.defineProperty(G.near[0],'label',{get:()=>stage==='tell'?'E · tell the priest':'E · call the priest back to look'});
   player.pos.set(0,0,-1.5); player.yaw=Math.PI; player.pitch=0; Audio.mood({bpm:58,filter:280,wind:.02,pitch:.92});
+  G.goalHint=()=>{ if(G.area!=='house') return ''; const use=document.body.classList.contains('touch')?'tap USE':'press E';
+    if(stage==='tell') return `Walk to the priest standing at the door and ${use} to tell him about the marks in your wall.`;
+    if(stage==='remove') return `Look along the walls for stones with green or red hollow marks (five are marked) and ${use} to take each one out: ${removed.length} so far. The telescope shows the walls up close. When you are done, go back to the priest and ${use} to call him.`;
+    if(stage==='done') return ''; return 'Read the text, then wait. The priest is looking at the house.'; };
   let pw=null; // priest walk target
-  G.update=(dt,t)=>{ lamp.intensity=7+Math.sin(t*9)*.6+Math.sin(t*23)*.3;
+  G.update=(dt,t)=>{ lamp.intensity=(4.6+Math.sin(t*9)*.9+Math.sin(t*23)*.6)*(Math.random()<.02?.35:1);
+    if(h0===null) h0=t; { const lt=t-h0, cr=Math.min(1,lt/150); for(const s of stains){ s.m.scale.setScalar(.6+.55*cr); s.m.material.opacity=Math.min(1,s.base*(.5+.5*cr)*(.92+.08*Math.sin(lt*.8+s.ph))); } }
+    for(const d of debris){ d.v.y-=14*dt; d.m.position.addScaledVector(d.v,dt); d.m.rotation.x+=d.w.x*dt; d.m.rotation.y+=d.w.y*dt; if(d.m.position.y<.04){ d.m.position.y=.04; d.v.y*=-.25; d.v.x*=.55; d.v.z*=.55; d.w.multiplyScalar(.6); } }
+    for(let i=dust.length-1;i>=0;i--){ const d=dust[i]; d.t+=dt; if(d.t<0) continue; const k=d.t/1.8; d.sp.position.addScaledVector(d.v,dt); d.sp.scale.setScalar(.3+k*1.3); d.sp.material.opacity=Math.max(0,.5*(1-k)); if(k>=1){ g.remove(d.sp); dust.splice(i,1); } }
+    { let near=0; for(const b of infected){ if(b.userData.out) continue; const dd=Math.hypot(player.pos.x-b.position.x,player.pos.z-b.position.z); near=Math.max(near,1-smooth(.8,4.5,dd)); }
+      Audio.unease(stage==='done'?.08:.22+near*.78); if(near>.35 && t>nextCreak){ Audio.creak(); nextCreak=t+5+Math.random()*7; } }
     priest.userData.walk=!!pw; if(pw){ const d=pw.clone().sub(priest.position); d.y=0; const L=d.length(); if(L>.05){ priest.position.addScaledVector(d.normalize(),Math.min(L,dt*1.2)); priest.rotation.y=Math.atan2(d.x,d.z); } else pw=null; }
-    for(const f of falling){ if(f.t>1.4){ f.b.visible=false; continue; } f.t+=dt; f.b.position.addScaledVector(f.v,dt); f.vy-=9*dt; f.b.position.y=Math.max(.17,f.b.position.y+f.vy*dt); f.b.rotation.x+=dt*2; }
+    for(const f of falling){ if(f.done) continue; if(f.t>3){ f.b.visible=false; f.done=1; continue; } f.t+=dt; if(f.t<0) continue;
+      f.b.position.addScaledVector(f.v,dt); f.vy-=(f.heavy?15:9)*dt; const ny=f.b.position.y+f.vy*dt;
+      if(ny<=.17){ f.b.position.y=.17; crumble(f.b,!f.heavy); f.b.visible=false; f.done=1; continue; } f.b.position.y=ny;
+      f.b.rotation.x+=dt*(f.sp?f.sp[0]:2); if(f.sp) f.b.rotation.z+=dt*f.sp[1]; }
     checkExit(); };
   (async()=>{ await narrate([{lab:'SCENE',title:'Vision · The House',text:'A house of stone, your own. Something is in the walls.'},T('Leviticus.14.34'),T('Leviticus.14.35')]);
     if(stage==='tell') ui.toast('The priest waits at the door.',6000); })();
@@ -175,7 +260,7 @@ function visionHouse(){
     await fade(1,900); $('toast').style.opacity=0; ui.toast('<span style="letter-spacing:.4em">SEVEN DAYS</span>',3000); await sleep(2200); await fade(0,900);
     await narrate([T('Leviticus.14.39'),T('Leviticus.14.40')]); if(G.area!=='house') return;
     stage='remove'; $('count').textContent='STONES TAKEN OUT 0';
-    ui.toast('Find the stones with hollow strakes, greenish or reddish, lower than the wall. E takes a stone out.<br>The telescope (T) shows the walls up close. Call the priest back when the work is done.',10000); }
+    ui.toast('Find the stones with hollow strakes, greenish or reddish, lower than the wall. E takes a stone out.<br>The telescope ([Space] → Telescope) shows the walls up close. Call the priest back when the work is done.',10000); }
   async function callPriest(){ stage='judge'; pw=new THREE.Vector3(0,0,.5);
     await narrate([T('Leviticus.14.42')]); if(G.area!=='house') return;
     for(const b of removed){ const n=new THREE.Mesh(geo,plasterM); n.position.copy(b.userData.home||b.position); n.rotation.y=b.rotation.y; g.add(n); }

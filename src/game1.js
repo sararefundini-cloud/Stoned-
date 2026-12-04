@@ -160,16 +160,18 @@ const Audio = {
   chime(f=660){ const c=this.ctx; if(!c) return; const t=c.currentTime; [1,1.5,2.01].forEach((m,i)=>{ const o=c.createOscillator(); o.type='sine'; o.frequency.value=f*m; const g=c.createGain(); g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.12/(i+1),t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+2.5); o.connect(g); g.connect(this.master); o.start(t); o.stop(t+2.6); }); },
   whisper(){ const c=this.ctx; if(!c) return; const t=c.currentTime; const s=c.createBufferSource(); s.buffer=this.noiseBuf; const f=c.createBiquadFilter(); f.type='bandpass'; f.frequency.setValueAtTime(1800,t); f.frequency.linearRampToValueAtTime(900,t+1.5); f.Q.value=8;
     const g=c.createGain(); g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(.18,t+.4); g.gain.linearRampToValueAtTime(.0001,t+1.6); const p=c.createStereoPanner?c.createStereoPanner():null; s.connect(f); if(p){p.pan.value=Math.random()*2-1; f.connect(p); p.connect(g);} else f.connect(g); g.connect(this.master); s.start(t); s.stop(t+1.7); },
+  // plague-house dread: a low beating drone that grows near the sick walls, a slow wooden creak, a dry crack
+  unease(v){ const c=this.ctx; if(!c) return; if(!this.uG){ const g=this.uG=c.createGain(); g.gain.value=0; const lp=c.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=170; [37,38.6,55.3].forEach((f,i)=>{ const o=c.createOscillator(); o.type=i===2?'sawtooth':'sine'; o.frequency.value=f; o.connect(lp); o.start(); }); lp.connect(g); g.connect(this.master); } this.uG.gain.setTargetAtTime(Math.max(0,Math.min(1,v))*.2,c.currentTime,.6); },
+  creak(){ const c=this.ctx; if(!c) return; const t=c.currentTime; const o=c.createOscillator(); o.type='sawtooth'; o.frequency.setValueAtTime(92+Math.random()*30,t); o.frequency.exponentialRampToValueAtTime(48+Math.random()*10,t+1.1); const f=c.createBiquadFilter(); f.type='bandpass'; f.frequency.value=340; f.Q.value=9; const g=c.createGain(); g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(.07,t+.25); g.gain.linearRampToValueAtTime(.0001,t+1.2); o.connect(f); f.connect(g); g.connect(this.master); o.start(t); o.stop(t+1.3); },
+  crack(v=1){ const c=this.ctx; if(!c) return; const t=c.currentTime; const s=c.createBufferSource(); s.buffer=this.noiseBuf; const f=c.createBiquadFilter(); f.type='bandpass'; f.frequency.value=1400; f.Q.value=.8; const g=c.createGain(); g.gain.setValueAtTime(.5*v,t); g.gain.exponentialRampToValueAtTime(.001,t+.45); s.connect(f); f.connect(g); g.connect(this.master); s.start(t); s.stop(t+.5); },
   mood({bpm=54, filter=320, wind=.025, pitch=1, beat=.55}={}){ this.bpm=bpm; this.beatGain=beat; if(!this.ctx) return; const t=this.ctx.currentTime;
     this.lp.frequency.setTargetAtTime(filter,t,1.5); this.windG.gain.setTargetAtTime(wind,t,1.5); this.oscs.forEach((o,i)=>o.frequency.setTargetAtTime([55,55.35,82.6,41.2][i]*pitch,t,2)); }
 };
 
 /* ---------------- UI ---------------- */
 let hintsOn = true;
-const touchText = h => !document.body.classList.contains('touch') ? h : String(h)
-  .replace('Right-click or K: raise it to the eye. Scroll or Q/E: turn it.<br>T: draw it out as a telescope. Scroll: zoom.','KALEID: raise it to the eye. TURN ◂ ▸: turn it.<br>SCOPE: draw it out as a telescope. TURN ◂ ▸: zoom.')
-  .replace(' Shift: hurry.','').replace('E takes a stone out.','USE takes a stone out.').replace('The telescope (T)','The telescope (SCOPE)')
-  .replace('R opens the scroll','SCROLL opens the scroll').replace(/^E · /,'USE · ').replace('scroll or Q/E to turn','TURN ◂ ▸');
+const touchText = h => { h=String(h).replace(' Shift: hurry.','');
+  return document.body.classList.contains('touch') ? h.replace('E takes a stone out.','USE takes a stone out.').replace('[Space]','TOOLS').replace(/^E · (take up|lift|leave|set the|take out)/,'TOOLS · $1').replace(/^E · /,'USE · ').replace('Q / E or scroll to turn','hold ◂ TURN ▸') : h.replace('[Space]','Space'); };
 const byInput = (desk, tch) => document.body.classList.contains('touch') ? tch : desk;
 const ui = {
   toastT:0,
@@ -180,13 +182,13 @@ const ui = {
   },
   // quiet, persistent cue for the ending path (refreshed every frame; only writes when it changes)
   cue(){ let c=''; try{ if(G.area==='hall' && !G.ended && G.hasScope && G.mode!=='scope'){
-      if(G.merged) c=byInput('USE TELESCOPE (T) · LOOK HIGH IN THE CORNER','TAP SCOPE · LOOK HIGH IN THE CORNER');
-      else if(allDone()) c=byInput('4 / 4 · TURN KALEIDOSCOPE (K) TO FOUR BECOME ONE','4 / 4 · TURN KALEIDOSCOPE TO FOUR BECOME ONE'); } }catch(e){}
+      if(G.merged) c=byInput('SPACE → TELESCOPE · LOOK HIGH IN THE CORNER','TOOLS → TELESCOPE · LOOK HIGH IN THE CORNER');
+      else if(allDone()) c=byInput('4 / 4 · SPACE → KALEIDOSCOPE, TURN IT TO FOUR BECOME ONE','4 / 4 · TOOLS → KALEIDOSCOPE, TURN IT TO FOUR BECOME ONE'); } }catch(e){}
     const el=$('cue'); if(el && el._c!==c){ el._c=c; if(c) el.textContent=c; el.style.opacity=c?.8:0; } },
   help(){ $('help').style.display=hintsOn?'block':'none';
     $('help').innerHTML = G.hasScope
-      ? 'WASD / arrow keys move · mouse or drag to look · E use<br>Right-click / K kaleidoscope · scroll or Q/E turn<br>T telescope · scroll or Q/E zoom · R scroll of the Law · H or ? all controls'
-      : 'WASD / arrow keys move (←/→ turn) · mouse or drag to look · E or Space use · H or ? all controls'; }
+      ? 'WASD / arrows move · mouse or drag to look · E use · Space tools<br>Kaleidoscope: Q / E or scroll turns it · Esc lowers it · H or ? all controls'
+      : 'WASD / arrow keys move (←/→ turn) · mouse or drag to look · E use · Space tools · H or ? all controls'; }
 };
 function verseHTML(item){
   if(item.lab==='TEXT'){ const v=V(item.id); return `<div><span class="lab TEXT">TEXT</span><span class="ref">${esc(v.ref)}</span><div class="vt kjv">${esc(v.text)}</div></div>`; }
@@ -195,15 +197,16 @@ function verseHTML(item){
 }
 // narration queue: items are {lab:'TEXT',id} | {lab:'INFERENCE'|'OBS'|'SARA'|'',text,title}
 let narrSkip=null, narrBusy=false, seqId=0;
-async function narrate(items, {hold=false}={}){
-  const tok=seqId; narrBusy=true; const n=$('narr'), c=n.querySelector('.c');
+let narrGen=0;
+async function narrate(items, {hold=false, stay=false}={}){
+  const tok=seqId, gen=++narrGen; narrBusy=true; const n=$('narr'), c=n.querySelector('.c');
   for(const it of items){ if(tok!==seqId) break;
     c.innerHTML=verseHTML(it); n.style.opacity=1;
     const len = it.lab==='TEXT' ? V(it.id).text.length : (it.text||'').length;
     const dur = clamp(2600+len*48, 4200, 15000);
-    await new Promise(res=>{ let done=false; const fin=()=>{ if(done) return; done=true; narrSkip=null; res(); }; narrSkip=fin; setTimeout(fin, dur*FAST); });
+    await new Promise(res=>{ let done=false; const fin=()=>{ if(done) return; done=true; narrSkip=null; res(); }; narrSkip=fin; if(!(stay||it.lab==='TEXT'||it.lab==='INFERENCE'||it.lab==='TYPOLOGY'||it.lab==='OBS'||it.lab==='SARA')) setTimeout(fin, dur*FAST); });
   }
-  if(!hold){ n.style.opacity=0; } narrBusy=false; return tok===seqId;
+  if(gen===narrGen){ if(!hold){ n.style.opacity=0; } narrBusy=false; } return tok===seqId;
 }
 function narrClear(){ document.body.classList.remove('choosing'); seqId++; $('narr').style.opacity=0; if(narrSkip) narrSkip(); $('choices').style.display='none'; document.querySelectorAll('#touch .ch').forEach(b=>b.style.display='none'); }
 $('narr').addEventListener('click', e=>{ e.stopPropagation(); narrSkip&&narrSkip(); });
