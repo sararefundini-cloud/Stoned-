@@ -319,7 +319,7 @@ setInterval(()=>{
   glassTip.innerHTML = G.mode==='kaleido' ? (isTouch ? 'Hold <b>◂ TURN</b> or <b>TURN ▸</b> to turn the glass · <b>TOOLS</b> lowers it' : 'Turn the glass with <b>Q</b> / <b>E</b> or the mouse wheel · <b>Esc</b> lowers it')
     : G.mode==='scope' ? (isTouch ? 'Hold <b>◂ TURN</b> or <b>TURN ▸</b> to zoom (up to ×4) · <b>TOOLS</b> lowers it' : 'Zoom with the mouse wheel or <b>E</b> / <b>Q</b> (up to ×4) · <b>Esc</b> lowers it') : '';
   glassTip.style.display=glassTip.innerHTML?'block':'none';
-  { const lk=G.area==='hall'&&G.attuned&&LINKS[G.attuned]?LINKS[G.attuned]+' · four stories, all told in stones':''; if(linkEl._t!==lk){ linkEl._t=lk; linkEl.textContent=lk; } linkEl.style.display=lk&&live?'block':'none'; }
+  { const lk=G.area==='hall'&&G.attuned&&LINKS[G.attuned]?LINKS[G.attuned]:''; if(linkEl._t!==lk){ linkEl._t=lk; linkEl.textContent=lk; } linkEl.style.display=lk&&live?'block':'none'; }
   const gl=G.goalLine?G.goalLine():''; if(goalEl._t!==gl){ goalEl._t=gl; goalEl.textContent=gl; } goalEl.style.display=gl&&live?'block':'none';
 },300);
 { const use=document.querySelector('#touch button[data-k=use]');

@@ -119,7 +119,14 @@ function visionJordan(){
     // the one who answers sets a stone down and takes up another as the stones are placed
     jf[2].userData.st.visible=(G.jPlaced%2)===0;
     for(const q of jf){ const el=q.userData.bub; if(!el) continue; q.getWorldPosition(_jp); _jp.y+=2.05; const d=Math.hypot(player.pos.x-_jp.x,player.pos.z-_jp.z); _jp.project(camera);
-      const on=d<9&&_jp.z<1&&Math.abs(_jp.x)<1.1&&Math.abs(_jp.y)<1.1&&G.area==='jordan'&&!el.dataset.gone; if(on&&el.style.display!=='block') Audio.whisper(); el.style.display=on?'block':'none'; if(on){ el.style.left=((_jp.x*.5+.5)*innerWidth)+'px'; el.style.top=((-_jp.y*.5+.5)*innerHeight)+'px'; } } }
+      const on=d<9&&_jp.z<1&&Math.abs(_jp.x)<1.1&&Math.abs(_jp.y)<1.1&&G.area==='jordan'&&!el.dataset.gone; if(on&&el.style.display!=='block') Audio.whisper(); el.style.display=on?'block':'none'; if(on){ el.style.left=((_jp.x*.5+.5)*innerWidth)+'px'; el.style.top=((-_jp.y*.5+.5)*innerHeight)+'px'; placeBubble(el); } } }
+  // keep a bubble clear of the goal line and the screen edges (it is anchored above the head: translate(-50%,-100%))
+  function placeBubble(el){ const W=innerWidth,H=innerHeight,w=el.offsetWidth,h=el.offsetHeight; let l=parseFloat(el.style.left),t=parseFloat(el.style.top); const mt=10;
+    l=Math.max(w/2+8,Math.min(W-w/2-8,l));
+    const g=$('goal'); const gr=(g&&g.style.display!=='none')?g.getBoundingClientRect():null; const hudTop=gr&&gr.top<H/2?gr.bottom+8:54; const hudBot=gr&&gr.top>=H/2?gr.top-8:H-8;
+    let top=t-mt-h; let shifted=false;
+    if(top<hudTop){ top=hudTop; shifted=true; } if(top+h>hudBot){ top=hudBot-h; shifted=true; }
+    el.style.left=l+'px'; el.style.top=(top+h+mt)+'px'; el.classList.toggle('shifted',shifted); }
   G.figs.push(...jf);
   G.near=[{pos:()=>gil, r:2.6, can:()=>!!G.carry, label:'E · leave the stone in the lodging place', act:()=>{
     const s=dropCarry(); g.add(s); s.position.copy(gil).add(slots[placed]); s.scale.set(.8,1.7,.8); s.rotation.set(0,placed*1.7,0); s.userData.placed=true; placed++; G.jPlaced=placed; Audio.thud(.7); $('count').textContent=`STONES ${placed} / 12`; jReveal(placed);
