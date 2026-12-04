@@ -12,12 +12,22 @@ function frame(){
     { const tr=(keys.ArrowRight||keys.KeyL?1:0)-(keys.ArrowLeft||keys.KeyJ?1:0); if(tr) player.yaw-=tr*rawDt*(G.mode==='scope'?.6/G.zoom:1.9); }
     if(G.mode==='kaleido'){ f*=.3; s*=.3; }
     let sp=(keys.ShiftLeft||keys.ShiftRight?4.4:2.5)*(G.area==='hall'?.9:1);
-    if(touch.move){ const tm=Math.hypot(touch.mx,touch.mz); if(tm>.75) sp=lerp(sp, G.area==='hall'?2.7:3.6, Math.min(1,(tm-.75)/.25)); }
+    if(touch.move){ const tm=Math.hypot(touch.mx,touch.mz);
+      const base=G.area==='hall'?2.3:2.65, fast=G.area==='hall'?2.85:3.15;
+      sp=lerp(base, fast, Math.min(1,tm)); }
     const L=Math.hypot(f,s); if(L>1){ f/=L; s/=L; }
     // walking speed is independent of the frame rate (sub-stepped so collisions stay exact on slow machines)
+    // radius + axis slide + half-step retry so thumbs do not snag on corners
     if(L>.01 && G.walk){ const cy=Math.cos(player.yaw), sy=Math.sin(player.yaw); const n=Math.max(1,Math.ceil(rawDt/.05)), h=rawDt/n;
+      const rad=.2, can=(x,z)=>G.walk(x,z)&&G.walk(x+rad,z)&&G.walk(x-rad,z)&&G.walk(x,z+rad)&&G.walk(x,z-rad);
       for(let i=0;i<n;i++){ const dx=(-sy*f+cy*s)*sp*h, dz=(-cy*f-sy*s)*sp*h;
-        if(G.walk(player.pos.x+dx,player.pos.z)) player.pos.x+=dx; if(G.walk(player.pos.x,player.pos.z+dz)) player.pos.z+=dz; }
+        if(can(player.pos.x+dx,player.pos.z+dz)){ player.pos.x+=dx; player.pos.z+=dz; }
+        else {
+          if(can(player.pos.x+dx,player.pos.z)) player.pos.x+=dx;
+          else if(can(player.pos.x+dx*.5,player.pos.z)) player.pos.x+=dx*.5;
+          if(can(player.pos.x,player.pos.z+dz)) player.pos.z+=dz;
+          else if(can(player.pos.x,player.pos.z+dz*.5)) player.pos.z+=dz*.5;
+        } }
       player.bob+=Math.min(rawDt,.1)*sp*2.4; }
   }
   if(G.area==='hall' && player.pos.x < -11.25 && !G.frozen) throughDoor();
@@ -61,9 +71,12 @@ function adaptRes(d){ if(NO_WEBGL || document.hidden || G.area==='title') return
 /* ---------------- start ---------------- */
 async function start(){
   if(G.area!=='title') return; G.area='starting'; $('title').style.display='none'; Audio.start(); ui.help();
-  enterHall(); G.loop=0; applyLoop(0); ui.hud(); focusGame(); await fade(0,1400);
+  G.seqDoorOpen=false; G.seqHallOutro=false; enterHall(); G.loop=0; applyLoop(0); ui.hud(); focusGame(); await fade(0,1400);
   focusGame(); if(!document.pointerLockElement) lockPointer();
-  await narrate([{lab:'',title:'Stoned',text:'A hallway of stone. A heartbeat that is not quite yours. At the far end, a door.'}]);
+  await narrate([
+    {lab:'',title:'Stoned',text:'A hallway of stone. A heartbeat that is not quite yours. At the far end, a door.'},
+    {lab:'INFERENCE',text:'The door leads nowhere until every scripture in this hall has been looked at through the telescope, and the kaleidoscope has been turned. Then you may leave.'}
+  ],{stay:true});
   if(!G.hasScope) ui.toast('Something lies on the table to the right.',6000);
 }
 // start on tap / click / touchend (whichever arrives first); no pointer lock on touch devices
@@ -87,6 +100,6 @@ frame();
 ui.hud();
 
 /* test hooks (used by the automated preview; harmless in play) */
-window.STONED = { returnFromVision, G, player, camera, hall, start, startVision, beginEnding, setMode, takeScope, enterHall, applyLoop, openScroll, closeScroll, narrClear,
+window.STONED = { returnFromVision, G, player, camera, hall, start, startVision, beginEnding, setMode, takeScope, enterHall, applyLoop, openScroll, closeScroll, narrClear, doorReady, hallScriptureLeft, markHallVerse, showDoorHint, hideDoorHint, syncEndDoor, stepKaleido, kaleidoBest,
   lookAt(x,y,z){ const c=camera.position; const dx=x-c.x, dy=y-c.y, dz=z-c.z; player.yaw=Math.atan2(-dx,-dz); player.pitch=Math.atan2(dy,Math.hypot(dx,dz)); },
   look(yaw,pitch){ player.yaw=yaw; player.pitch=pitch; }, at(x,z){ player.pos.set(x,0,z); }, data:DATA, scrollPages };

@@ -4,7 +4,7 @@ let areaGroup=null;
 function setArea(name, group, {fog, bg, walk, ground=()=>0, eye=1.62}={}){
   if(areaGroup && areaGroup!==hall.g) { areaGroup.removeFromParent(); areaGroup.traverse(o=>{ if(o.geometry && !o.geometry.userData.keep) o.geometry.dispose(); }); }
   hall.g.visible = name==='hall'; if(name!=='hall' && group){ scene.add(group); }
-  areaGroup = name==='hall' ? hall.g : group; document.querySelectorAll('.bubble').forEach(b=>b.remove()); { const tt=$('toast'); if(tt){ tt.style.opacity=0; tt._armed=0; } } if(Audio.unease) Audio.unease(0); G.area=name; G.goalLine=null; G.goalHint=null; G.walk=walk; G.ground=ground; G.eye=eye; G.update=null; G.pick=[]; G.near=[]; G.frozen=false; G.sky=null; G.fx=[]; G.figs=[]; document.body.classList.toggle('cine', name!=='hall');
+  areaGroup = name==='hall' ? hall.g : group; document.querySelectorAll('.bubble').forEach(b=>b.remove()); { const tt=$('toast'); if(tt){ tt.style.opacity=0; tt._armed=0; } } { const hc=$('housecap'); if(hc) hc.style.display='none'; } if(Audio.unease) Audio.unease(0); G.area=name; G.goalLine=null; G.goalHint=null; G.walk=walk; G.ground=ground; G.eye=eye; G.update=null; G.pick=[]; G.near=[]; G.frozen=false; G.sky=null; G.fx=[]; G.figs=[]; document.body.classList.toggle('cine', name!=='hall');
   scene.fog = fog||null; scene.background = bg!==undefined ? new THREE.Color(bg) : new THREE.Color(0);
   $('cardp').style.display='none'; $('count').textContent=''; ui.hud();
 }
@@ -87,6 +87,53 @@ const hall = (()=>{
 })();
 const HALL_RECTS=[[-1.2,1.2,-20.7,1.7],[-11.9,1.2,-20.7,-18.3]];
 
+/* door lock: the end door leads nowhere until every hall scripture has been
+   looked at through the telescope, and the kaleidoscope has been turned to a held pattern. */
+function hallScriptureIds(){ return (hall.clues||[]).filter(c=>c.vid).map(c=>c.vid); }
+function hallScriptureLeft(){ G.readVerses=G.readVerses||{}; return hallScriptureIds().filter(id=>!G.readVerses[id]); }
+function hallScriptureAllRead(){ return hallScriptureLeft().length===0 && hallScriptureIds().length>0; }
+function markHallVerse(id){ if(!id) return; G.readVerses=G.readVerses||{}; G.readVerses[id]=true; if(typeof syncEndDoor==='function') syncEndDoor(); if(ui&&ui.hud) ui.hud(); }
+function doorReady(){ if(G.ended||G.merged) return false; return hallScriptureAllRead() && !!G.attuned; }
+function doorHintOpen(){ const e=$('doorhint'); return !!(e && e.style.display==='block'); }
+function doorHintText(){
+  if(G.merged) return 'The door is shut. It leads nowhere now. Raise the telescope and look high in the corner of the hallway bend, at the glowing stone.';
+  const left=hallScriptureLeft(); const n=left.length;
+  const held=!!G.attuned;
+  const turned=!!(G.kaleidoTurned||G.attuned);
+  const bits=[];
+  if(n) bits.push(n===1 ? '1 scripture still unread' : n+' scriptures still unread');
+  if(!turned) bits.push('the kaleidoscope has not been turned');
+  else if(!held) bits.push('turn the kaleidoscope until a pattern holds');
+  return 'The door is shut. It leads nowhere. '+(bits.length?bits.join(', and ')+'. ':'')+'Read every scripture through the telescope, and turn the kaleidoscope first.';
+}
+function hideDoorHint(){ const e=$('doorhint'); if(e) e.style.display='none'; }
+function showDoorHint(){
+  let el=$('doorhint');
+  if(!el){ el=document.createElement('div'); el.id='doorhint'; el.setAttribute('role','status');
+    el.innerHTML='<span></span><button type="button" class="x">I hear</button>';
+    document.body.append(el);
+    el.querySelector('.x').addEventListener('click',e=>{ e.stopPropagation(); hideDoorHint(); });
+    el.addEventListener('click',e=>{ if(e.target===el||e.target.tagName==='SPAN') hideDoorHint(); }); }
+  el.querySelector('span').textContent=doorHintText();
+  el.style.display='block';
+}
+function syncEndDoor(){
+  const on=doorReady();
+  if(on && !G.seqDoorOpen && G.area==='hall'){
+    G.seqDoorOpen=true;
+    narrate([{lab:'INFERENCE',text:'The scriptures have been read, and the kaleidoscope has been turned. The door now leads on.'}],{stay:true});
+  }
+  if(!hall.endDoor) return;
+  const strip=hall.endDoor.children[4];
+  if(strip){ strip.visible=true; strip.material.color.set(on?0xffe2b0:0x1a120c); }
+  const voidP=hall.endDoor.children[3];
+  if(voidP) voidP.material.color.set(on?0x1a0e08:0x000000);
+  if(!hall.endGlow){ hall.endGlow=new THREE.PointLight(0xffd9a0,0,5.5,2); hall.endGlow.position.set(-11.35,1.45,-19.5); hall.g.add(hall.endGlow); }
+  hall.endGlow.intensity=on?6.2:0;
+  if(ui&&ui.hud) ui.hud();
+}
+
+
 function applyLoop(n){
   const R=rng(1000+n*31);
   hall.torches.forEach((t,i)=>{ t.base = 9; t.l.color.set(0xff9a55); t.f.visible=true; });
@@ -106,27 +153,43 @@ function applyLoop(n){
   while(hall.pebbles.children.length<Math.min(n,10)){ const i=hall.pebbles.children.length; const p=new THREE.Mesh(new THREE.IcosahedronGeometry(.012,0),roughMat); p.position.set((i%5)*.03,0,Math.floor(i/5)*.03); hall.pebbles.add(p); }
   hall.marks.forEach((m,i)=>{ m.material.emissiveIntensity = G.done[VISIONS[i].id] ? 2.2 : 0; });
   hall.clues.forEach(c=>{ c.m.visible = n>=c.minLoop && Object.keys(G.done).length>=c.minDone; });
+  syncEndDoor();
   headGleam(0,0);
   const done=Object.keys(G.done).length;
   Audio.mood({bpm:54+n*4+done*3, filter:320-Math.min(n,6)*25, wind:.025+n*.006, pitch:1-Math.min(n,8)*.015});
 }
 
+function hallWalk(x,z){
+  if(inRects(HALL_RECTS,x,z)) return true;
+  // soften the inner L-corner so a thumb-stick turn does not snag
+  const dx=x-(-1.2), dz=z-(-18.3); return dx*dx+dz*dz<.18;
+}
 function enterHall(fromVision=false){
-  setArea('hall', null, {walk:(x,z)=>inRects(HALL_RECTS,x,z)});
+  setArea('hall', null, {walk:hallWalk});
   applyLoop(G.loop);
   player.pos.set(0,0,.8); player.yaw=0; player.pitch=0; // G.merged persists once the four become one
   G.near=[
     {pos:()=>hall.table.position, r:2, can:()=>!G.hasScope, label:'E · take the kaleidoscope', act:takeScope},
     {pos:()=>hall.lectern.position, r:2.2, label:'E · read the scroll of the Law', act:()=>openScroll()},
     {pos:()=>new THREE.Vector3(0,1,1.9), r:1.6, label:'E · the door is shut', act:()=>{ Audio.thud(.4); ui.toast(G.loop>=2?'Red light under the door. It does not open from this side.':'It does not open.'); }},
+    {pos:()=>new THREE.Vector3(-11.5,1,-19.5), r:2.4, can:()=>!doorReady(), label:'E · the door is shut', act:()=>{ Audio.thud(.45); showDoorHint(); }},
   ];
-  G.update=updateHall; ui.hud();
+  G.update=updateHall; ui.hud(); syncEndDoor();
+  if(fromVision && typeof allDone==='function' && allDone() && !G.seqHallOutro){
+    G.seqHallOutro=true;
+    narrate([
+      {lab:'INFERENCE',text:'A memorial, a cleansing, a sentence: the stones have spoken. Look up, to the head of the corner.'},
+      T('Psalms.118.22')
+    ],{stay:true});
+  }
   G.goalLine=()=>{ if(G.ended) return ''; const n=Object.keys(G.done).length;
     if(!G.hasScope) return 'HALL · take the kaleidoscope from the table';
     if(G.merged) return 'HALL · use the telescope on the glowing stone high in the hallway bend';
+    const unread=hallScriptureLeft().length;
+    if(unread) return `HALL · the door is shut · ${unread} scripture${unread===1?'':'s'} still unread · look through the telescope`;
     if(allDone()) return 'HALL · 4 of 4 places · turn the kaleidoscope until the four become one';
-    if(G.attuned) return `HALL · ${n} of 4 places · the door now leads to ${PLACE_NAME[G.attuned]}`;
-    return `HALL · ${n} of 4 places · each kaleidoscope pattern points the door to a different place`; };
+    if(doorReady() && G.attuned) return `HALL · ${n} of 4 places · the door now leads to ${PLACE_NAME[G.attuned]}`;
+    return `HALL · ${n} of 4 places · turn the kaleidoscope until a pattern holds · the door stays shut until then`; };
   if(G.loop===4) setTimeout(()=>Audio.whisper(),3000);
 }
 function takeScope(){
@@ -148,7 +211,14 @@ function headGleam(t, boost){ const on=!!G.merged, p=Math.sin(t*3);
   hall.head.material.emissiveIntensity = on ? .45+p*.2+boost*.5 : 0;
   hall.headHalo.visible = on; if(on){ hall.headHalo.material.opacity=Math.min(1,.45+p*.15+boost*.2); const s=1.1+p*.08+boost*.35; hall.headHalo.scale.set(s,s,1); } }
 async function throughDoor(){
-  if(G.frozen) return; G.frozen=true; setMode('walk'); narrClear(); Audio.thud(.5); await fade(1,600);
+  if(G.frozen) return;
+  if(!doorReady()){
+    if(player.pos.x<-11.0) player.pos.x=-11.0;
+    if(!doorHintOpen()){ Audio.thud(.4); showDoorHint(); }
+    return;
+  }
+  hideDoorHint();
+  G.frozen=true; setMode('walk'); narrClear(); Audio.thud(.5); await fade(1,600);
   if(G.attuned){ const v=G.attuned; G.attuned=null; startVision(v); }
   else { G.loop++; enterHall(); if(G.loop===1 && !G.merged) setTimeout(()=>ui.toast('The same hallway. Not quite the same.'),900); }
   await fade(0,900);

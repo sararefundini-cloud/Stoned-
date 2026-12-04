@@ -47,9 +47,19 @@ function pbr(kind){
         h=mortar?.1:.55+f*.45; const k=mortar?.12:.30+f*.18; r=k*1.04; g=k*.98; b=k*.9; if(!mortar && f2>.66){ r*=.85; g*=.9; b*=.8; } ro=.85+f2*.1; break; }
       case 'block': { h=f*.8+f2*.2; const k=.52+f*.2; r=k*1.05; g=k*.98; b=k*.88; const cr=N.ridge(u*2,v*2,P*2,3); if(cr>.92){ r*=.6; g*=.6; b*=.6; h-=.25; } ro=.88; break; }
       case 'plaster': { h=.6+f*.2; const k=.70+f*.12; r=k; g=k*.97; b=k*.9; const cr=N.ridge(u*1.3,v*1.3,P*1.3,3); if(cr>.95){ r*=.55; g*=.55; b*=.55; h=.2; } if(f2>.6){ const t=(f2-.6)*2; r-=t*.15; g-=t*.13; b-=t*.16; } ro=.92; break; }
-      case 'mildew': { const k=.32+f*.15; r=k*1.03; g=k*.97; b=k*.88; h=.55+f*.3;
-        const s1=Math.abs(Math.sin(u*2.2+N.fbm(u,v*.5,P,3)*6)), strake=Math.pow(1-s1,6)*(f2>.42?1:0);
-        if(strake>.05){ const red=N.n2(u*.5,v*.5,P*.5)>.5; r=lerp(r, red?.38:.16, strake); g=lerp(g, red?.14:.30, strake); b=lerp(b, red?.12:.12, strake); h-=strake*.45; } ro=.9; break; }
+      case 'mildew': { const k=.62+f*.16; r=k*1.04; g=k*.99; b=k*.9; h=.55+f*.3; ro=.92;
+        // thin downward mold in the cracks: deep moss green or rust red, darker in the fissure (Lev 14:37)
+        const crack=Math.min(
+          Math.abs((u*3+N.fbm(u*1.2,v*.4,P,3)*.25)%1-.5)*2,
+          Math.abs((u*5.2+N.fbm(u*2,v*.8+4,P,3)*.2)%1-.5)*2);
+        const seep=Math.max(0, 1-smooth(.0,.16,crack)) * (0.35+N.fbm(u*2,v*6,P,3)*.65) * (v*.85+.2);
+        if(seep>.05){ const red=N.n2(u*.7+2,v*.2,P)>.5; const t=Math.min(1,seep*1.4);
+          const core=t*t; // darker in the crack
+          r=lerp(r, red?lerp(.16,.50,1-core):lerp(.05,.20,1-core), t);
+          g=lerp(g, red?lerp(.06,.24,1-core):lerp(.08,.32,1-core), t);
+          b=lerp(b, red?lerp(.04,.14,1-core):lerp(.04,.12,1-core), t);
+          h-=t*.35; ro=lerp(ro,.98,t); }
+        break; }
       case 'linen': { const w=(Math.sin(x*Math.PI*.9)*.5+.5)*(Math.sin(y*Math.PI*.9+1)*.5+.5); h=.5+w*.3+f*.2; const k=.80+w*.08+f*.08; r=k; g=k*.985; b=k*.95; ro=.9; break; }
       case 'wool': { const fib=N.fbm(u*6,v*1.5,P*6,3); h=fib*.6+f*.4; const k=.55+fib*.25+f*.15; r=k; g=k; b=k; ro=.97; break; }
       case 'wood': { const gr=N.fbm(u*.6,v*9,P*.6,4); const ring=Math.sin(gr*28)*.5+.5; h=ring*.5+f*.5; const k=.24+ring*.10+f*.06; r=k*1.25; g=k*.95; b=k*.65; ro=.75; break; }

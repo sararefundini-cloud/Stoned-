@@ -172,7 +172,8 @@ addEventListener('pointerdown',e=>{ lastPT=e.pointerType||''; if(e.pointerType==
 addEventListener('touchstart',()=>{ if(!document.body.classList.contains('touch')) enableTouchUI(); },{passive:true,capture:true});
 // block page scroll / pinch / double-tap zoom (scrollable panels excepted)
 document.addEventListener('touchmove',e=>{ if(!(e.target.closest && e.target.closest('#scroll .parch,#ledger .in'))) e.preventDefault(); },{passive:false});
-['gesturestart','gesturechange','dblclick'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
+['gesturestart','gesturechange','gestureend','dblclick'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
+addEventListener('touchmove',e=>{ if(e.touches && e.touches.length>1 && !(e.target.closest && e.target.closest('#scroll .parch,#ledger .in'))) e.preventDefault(); },{passive:false});
 if(isTouch) enableTouchUI();
 {
   const stickHome=()=>{ const s=$('stick'); s.classList.remove('drag'); s.style.left=s.style.top=s.style.bottom=''; s.firstChild.style.transform=''; };
@@ -184,7 +185,7 @@ if(isTouch) enableTouchUI();
       if(inStick){ const r=s.getBoundingClientRect(); touch.move={id:t.identifier,x:r.left+r.width/2,y:r.top+r.height/2}; }
       else { touch.move={id:t.identifier,x:t.clientX,y:t.clientY}; s.classList.add('drag'); s.style.left=(t.clientX-STICK_R)+'px'; s.style.top=(t.clientY-STICK_R)+'px'; s.style.bottom='auto'; }
     }
-    else if(!touch.look) touch.look={id:t.identifier,x:t.clientX,y:t.clientY}; } },{passive:true});
+    else if(!touch.look && e.touches.length<2) touch.look={id:t.identifier,x:t.clientX,y:t.clientY}; } },{passive:true});
   addEventListener('touchmove',e=>{ for(const t of e.changedTouches){
     if(touch.move&&t.identifier===touch.move.id){ let dx=(t.clientX-touch.move.x)/STICK_TRAVEL, dy=(t.clientY-touch.move.y)/STICK_TRAVEL; const m=Math.hypot(dx,dy); if(m>1){ dx/=m; dy/=m; }
       const mm=Math.min(1,m); const k=mm<.1?0:(mm-.1)/.9/(mm||1); touch.mx=dx*k*(m>1?1:1); touch.mz=dy*k; $('stick').firstChild.style.transform=`translate(${dx*Math.min(1,m)*STICK_KNOB}px,${dy*Math.min(1,m)*STICK_KNOB}px)`; }
@@ -259,7 +260,7 @@ function nearestStone(){ const R=G.area==='jordan'?JORDAN_REACH:STONE_REACH;
     const sc=d*(1.6-dot); if(sc<score){ score=sc; best=it; } }
   return best;
 }
-const STICK_TRAVEL=46, STICK_KNOB=38, STICK_R=58; const ZOOM_MAX=4;
+const STICK_TRAVEL=68, STICK_KNOB=52, STICK_R=84; const ZOOM_MAX=4;
 const TOUCH_STEER=false; // sideways on the stick also turns; switch on once approved
 // No origin drop-zones any more: a stone goes where the story puts it (Jordan: the lit circle; altar: on the altar, or Q).
 /* ---------------- one Tools menu (Space, or the TOOLS button) ---------------- */
@@ -319,11 +320,19 @@ setInterval(()=>{
   glassTip.innerHTML = G.mode==='kaleido' ? (isTouch ? 'Hold <b>◂ TURN</b> or <b>TURN ▸</b> to turn the glass · <b>TOOLS</b> lowers it' : 'Turn the glass with <b>Q</b> / <b>E</b> or the mouse wheel · <b>Esc</b> lowers it')
     : G.mode==='scope' ? (isTouch ? 'Hold <b>◂ TURN</b> or <b>TURN ▸</b> to zoom (up to ×4) · <b>TOOLS</b> lowers it' : 'Zoom with the mouse wheel or <b>E</b> / <b>Q</b> (up to ×4) · <b>Esc</b> lowers it') : '';
   glassTip.style.display=glassTip.innerHTML?'block':'none';
-  { const lk=G.area==='hall'&&G.attuned&&LINKS[G.attuned]?LINKS[G.attuned]:''; if(linkEl._t!==lk){ linkEl._t=lk; linkEl.textContent=lk; } linkEl.style.display=lk&&live?'block':'none'; }
+  { linkEl.style.display='none'; }
   const gl=G.goalLine?G.goalLine():''; if(goalEl._t!==gl){ goalEl._t=gl; goalEl.textContent=gl; } goalEl.style.display=gl&&live?'block':'none';
 },300);
 { const use=document.querySelector('#touch button[data-k=use]');
-  setInterval(()=>{ if(!use) return; const it=G.area!=='title'&&G.mode==='walk'&&!G.frozen&&!G.choosing?currentTarget():null; use.hidden=!(it&&!isPlaceItem(it)&&!/stone/i.test(it.label||'')); },200); }
+  setInterval(()=>{ if(!use) return;
+    const live=G.area!=='title'&&G.area!=='starting';
+    use.hidden=!live;
+    if(!live) return;
+    const it=G.mode==='walk'&&!G.frozen&&!G.choosing?currentTarget():null;
+    const ready=!!(it||(typeof canPutDown==='function'&&canPutDown()));
+    use.classList.toggle('hl',ready);
+    use.textContent=(G.carry && (ready|| (typeof canPutDown==='function'&&canPutDown()))) ? 'PUT DOWN' : 'USE';
+  },200); }
 // directions stay up until the player does something
 ['keydown','pointerdown','touchstart'].forEach(t=>addEventListener(t,()=>{ const e=$('toast'); if(e&&e._armed){ e.style.opacity=0; e._armed=0; } },{capture:true,passive:true}));
 
@@ -342,14 +351,21 @@ const nextStep=()=>{ const touch=document.body.classList.contains('touch'), tool
   if(document.body.classList.contains('choosing')) return 'Choose an answer: press 1 or 2, or tap it.';
   if(G.goalHint){ const g=G.goalHint(); if(g) return g; }
   if(narrSkip && G.area!=='hall') return 'Read the text, then press Enter or Space (or tap it) to continue.';
-  if(G.area!=='hall' && exitDoor) return 'Walk through the door that has appeared to return to the hallway.';
+  if(G.area==='altar' && (exitDoor || G.done.altar)){
+    if(exitDoor){ const b=bearingTo(exitDoor.position.x, exitDoor.position.z);
+      return `A door stands where there was none, ${b.dir}, about ${b.steps} steps away. Walk straight to that lit doorway and go through it to return to the hallway and the kaleidoscope.`; }
+    return 'The altar stands. Look a few steps ahead for a lit stone doorway. Walk through it to return to the hallway and the kaleidoscope.'; }
+  if(G.area!=='hall' && exitDoor){ const b=bearingTo(exitDoor.position.x, exitDoor.position.z);
+    return `A door stands where there was none, ${b.dir}, about ${b.steps} steps away. Walk through it to return to the hallway.`; }
   if(G.area==='stones') return `Look into the faces around you. ${tools}, choose Scroll of the Law to read the case. Choose an answer when you are asked.`;
   if(G.area==='hall'){ const n=Object.keys(G.done).length;
     if(!G.hasScope) return `Walk to the table in the hallway and ${use} to take the kaleidoscope.`;
     if(G.merged) return `${tools}, choose Telescope (zoom in), and look at the glowing stone high in the hallway bend.`;
+    const unread=(typeof hallScriptureLeft==='function'?hallScriptureLeft():[]).length;
+    if(unread) return `Raise the telescope (${tools}) and look at each writing scratched on the hall walls. ${unread} scripture${unread===1?'':'s'} still unread. The door stays shut until every scripture has been looked at and the kaleidoscope has been turned.`;
     if(allDone()) return `All four places are seen. ${tools}, choose Kaleidoscope and turn it (${touch?'hold ◂ TURN ▸':'Q / E or the mouse wheel'}) until the four become one.`;
-    if(G.attuned) return `The door at the end of the hall now leads to ${PLACE_NAME[G.attuned]}. Walk down the hall and through it.`;
-    return `${tools}, choose Kaleidoscope and turn it (${touch?'hold ◂ TURN ▸':'Q / E or the mouse wheel'}) until a pattern holds. The door at the end of the hall will then lead to a place. ${n} of 4 places seen.`; }
+    if(typeof doorReady==='function' && doorReady() && G.attuned) return `The door at the end of the hall now leads to ${PLACE_NAME[G.attuned]}. Walk down the hall and through it.`;
+    return `${tools}, choose Kaleidoscope and turn it (${touch?'hold ◂ TURN ▸':'Q / E or the mouse wheel'}). Turning one way steps Jordan, Altar, House, Stones; the other way steps back. Hold a pattern until it stills. The door stays shut until a pattern holds. ${n} of 4 places seen.`; }
   return `Look around for something to use. When a name appears in the middle of the screen, ${use}.`; };
 function renderControls(){ const row=([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`, t=document.body.classList.contains('touch');
   const a=`<h3>${t?'TOUCH':'KEYBOARD'}</h3><table>${(t?CONTROLS.touch:CONTROLS.keys).map(row).join('')}</table>`, b=`<h3>${t?'KEYBOARD':'TOUCH'}</h3><table>${(t?CONTROLS.keys:CONTROLS.touch).map(row).join('')}</table>`;

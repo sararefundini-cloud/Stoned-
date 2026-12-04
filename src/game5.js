@@ -54,7 +54,7 @@ function visionStones(){
   // The heavens opening (as for Stephen) is visual only, not a claim of innocence.
   const witnesses=[crowd[0],crowd[1]];
   (async()=>{
-    await narrate([{lab:'VISION',title:'Vision · The Stones',text:'Outside the city. Knees in the dust. A ring of faces, and every hand holds a stone. The charge is adultery, and the charge is true.'},T('Leviticus.20.10')]);
+    await narrate([{lab:'VISION',title:'Vision · The Stones',text:'Outside the city. Knees in the dust. A ring of faces, and every hand holds a stone. The charge is adultery, and the charge is true.'},T('Leviticus.20.10'),{lab:'INFERENCE',text:'Under the Law, stoning is not inherently wrong. God uses stones to purify the people, even as punishment — but only where the guilt is true, and at the mouth of two or three witnesses.'},T('Deuteronomy.17.6')]);
     if(G.area!=='stones') return;
     ui.toast('Look into each face: every light is a case from the Stonings tab. [Space] → Scroll of the Law reads it.',8000);
     await sleep(5000); if(G.area!=='stones') return;
@@ -77,7 +77,7 @@ function visionStones(){
     // the imagined vision, tied to Romans 6:23; then Stephen (Acts 7:54-60) in his own, separate beat
     const said=narrate([{lab:'VISION',text:'The stones still come. Above them, the heavens open — an imagined vision of a guilty sinner confessing under the Law\u2019s sentence, looking up for mercy.'},T('Romans.6.23'),
       {lab:'OBS',title:'Stephen · Acts 7:54–60',text:'In Scripture, the opened heavens belong to Stephen, an innocent witness stoned on the word of false witnesses (Acts 6:13). He sees Jesus, and prays for the men stoning him.'},
-      T('Acts.7.55'),T('Acts.7.56'),T('Acts.7.59'),T('Acts.7.60')]);
+      T('Acts.7.55'),T('Acts.7.56'),T('Acts.7.59'),T('Acts.7.60'),{lab:'INFERENCE',text:'This vision was of a guilty sinner under a lawful sentence. Stephen is not this man: he was innocent, and false witnesses were set up against him (Acts 6:13).'}]);
     for(let i=0;i<crowd.length;i++){ throwFrom(crowd[(i*5+2)%crowd.length], i>9?.45:0); await sleep(700); }
     await said; if(G.area!=='stones') return; await sleep(1500); $('white').style.opacity=1; await sleep(2400);
     completeVision('stones','repent'); $('dark').style.opacity=0; await returnFromVision(); $('white').style.opacity=0; }
@@ -108,7 +108,7 @@ async function beginEnding(){
   G.update=(dt,t)=>{ held.rotation.y+=dt*.3; if(hell) mason.rotation.y=lerp(mason.rotation.y,Math.PI,dt*.4); warm.intensity=(hell?4:14)+Math.sin(t*2)*1.2; };
   $('white').style.opacity=0; await sleep(1500);
   if(!hell){
-    await narrate([{lab:'SCENE',title:'The Stone Mason',text:'A cloaked figure turns a rough stone in its hands, the one the builders would not use.'},T('Psalms.118.22'),T('1 Peter.2.4'),T('1 Peter.2.5'),T('1 Peter.2.6'),T('1 Peter.2.7')]);
+    await narrate([{lab:'SCENE',title:'The Stone Mason',text:'A cloaked figure turns a rough stone in its hands, the one the builders would not use.'},{lab:'TYPOLOGY',text:'God is Jesus; Jesus is the Mason — one figure. The stone the builders refused is become the head of the corner.'},T('Psalms.118.22'),T('1 Peter.2.4'),T('1 Peter.2.5'),T('1 Peter.2.6'),T('1 Peter.2.7')]);
     await showLedger(['debt','bigger','who_pays','payment']);
     await narrate([T('Romans.6.23')]);
     $('white').style.opacity=1; await sleep(2400);
@@ -147,31 +147,67 @@ function updateScope(dt){
   if(headAim && !best && G.merged && allDone()){ const now=performance.now(); if(now-(updateScope._zh||-1e9)>6000){ updateScope._zh=now;
     ui.toast(byInput('The stone at the head of the corner. Zoom in closer (scroll or E) and hold it in the glass…','The stone at the head of the corner. Zoom in closer (hold ▸) and hold it in the glass…'),5000); } }
   if(best!==focusOn){ focusOn=best; focusT=0; } else focusT+=dt;
-  if(best && focusT>.5 && !best._shown){ best._shown=true; setTimeout(()=>best._shown=false,6000);
-    if(best.fig) { ui.toast('A cloaked figure. It is holding something heavy, rough, unshaped. A stone.',5000); Audio.whisper(); }
-    else if(best.head){ ui.toast(allDone()&&G.merged ? 'The stone at the head of the corner. Uncut. Hold it in the glass…' : 'High in the corner, one stone left rough. The builders passed it over.',5000); }
-    else ui.toast(`“${best.text}”${best.ref?`<br><span class="ref">${best.ref}</span>`:''}`,6000); }
+  if(best && focusT>.5 && !best._shown){
+    if(best.fig) { best._shown=true; setTimeout(()=>best._shown=false,6000); ui.toast('A cloaked figure. It is holding something heavy, rough, unshaped. A stone.',5000); Audio.whisper(); }
+    else if(best.head){ best._shown=true; setTimeout(()=>best._shown=false,6000); ui.toast(allDone()&&G.merged ? 'The stone at the head of the corner. Uncut. Hold it in the glass…' : 'High in the corner, one stone left rough. The builders passed it over.',5000); }
+    else if(best.vid){
+      // opening the verse through the telescope counts as reading; it stays until dismissed
+      best._shown=true; markHallVerse(best.vid);
+      narrate([T(best.vid)],{stay:true}).then(()=>{ best._shown=false; syncEndDoor(); });
+    } else if(best.text){
+      best._shown=true;
+      narrate([{lab:'',title:best.ref||'',text:best.text}],{stay:true}).then(()=>{ best._shown=false; });
+    }
+  }
   if(best&&best.head&&allDone()&&G.merged){ breakT+=dt; if(breakT>2.4) beginEnding(); } else breakT=Math.max(0,breakT-dt);
 }
 
 /* ---------------- kaleidoscope update ---------------- */
+function kaleidoPlaces(){ return allDone() ? [...VISIONS, MERGE] : VISIONS.slice(); }
+function kaleidoBest(){ const list=kaleidoPlaces(); const i=G.kaleidoIndex; if(i==null||i<0||i>=list.length) return null; return list[i]; }
+function stepKaleido(dir){
+  if(!dir) return kaleidoBest();
+  G.kaleidoTurned=true;
+  const list=kaleidoPlaces();
+  if(!list.length) return null;
+  if(G.kaleidoIndex==null||G.kaleidoIndex<0) G.kaleidoIndex = dir>0 ? 0 : list.length-1;
+  else G.kaleidoIndex = (G.kaleidoIndex+dir+list.length*8)%list.length;
+  kLockId=null; kHold=0;
+  if(G.attuned){ G.attuned=null; if(typeof syncEndDoor==='function') syncEndDoor(); if(ui&&ui.hud) ui.hud(); }
+  return kaleidoBest();
+}
 function updateKaleido(dt,t){
   const rate=(keys.KeyE?1:0)-(keys.KeyQ?1:0)+(touch.hold?.r?1:0)-(touch.hold?.l?1:0); G.turn+=rate*dt*.9;
-  const tt=((G.turn%(Math.PI*2))+Math.PI*2)%(Math.PI*2);
-  const list=[...VISIONS, MERGE]; let best=null, bd=9; for(const v of list){ const d=angDist(tt,v.a); if(d<bd){bd=d;best=v;} }
-  // gentle magnet toward the nearest lock when not turning (helps coarse touch buttons)
-  if(!rate && bd<.2 && bd>.002){ let diff=((best.a-tt)%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI; G.turn+=diff*Math.min(1,dt*3); }
-  let lock = 1-smooth(.025,.13,bd); const avail = G.area==='hall' && (best.id==='merge' ? allDone() : !G.done[best.id]);
-  if(!avail) lock*=best.id==='merge'?0:.35;
-  kMat.uniforms.uLock.value=lock; kMat.uniforms.uTint.value.copy(best.tint); kMat.uniforms.uDots.value=best.dots; kMat.uniforms.uMerge.value=best.id==='merge'?1:0;
-  kMat.uniforms.uFold.value = 12;
+  if(G._kTurn==null) G._kTurn=G.turn;
+  if(G.kaleidoAcc==null) G.kaleidoAcc=0;
+  if(G.kaleidoIndex==null) G.kaleidoIndex=-1;
+  const dTurn=G.turn-G._kTurn; G._kTurn=G.turn;
+  // step through places in sequence by rotation direction (Jordan, Altar, House, Stones, and merge once all are seen)
+  const STEP=.52;
+  if(Math.abs(dTurn)>1e-5){ G.kaleidoAcc+=dTurn;
+    while(G.kaleidoAcc>=STEP){ G.kaleidoAcc-=STEP; stepKaleido(1); }
+    while(G.kaleidoAcc<=-STEP){ G.kaleidoAcc+=STEP; stepKaleido(-1); } }
+  let best=kaleidoBest();
+  // when still, ease the glass toward the current place so the pattern can hold — never snap to a nearest other place
+  if(best && !rate && Math.abs(dTurn)<.002){
+    const tt=((G.turn%(Math.PI*2))+Math.PI*2)%(Math.PI*2);
+    let diff=((best.a-tt)%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI;
+    if(Math.abs(diff)>.002) G.turn+=diff*Math.min(1,dt*3);
+  }
+  const avail = !!(best && G.area==='hall' && (best.id==='merge' ? allDone() : !G.done[best.id]));
+  const still = !rate && Math.abs(dTurn)<.01 && !!best;
+  let lock = still ? (avail?1:.35) : 0;
+  if(best){ kMat.uniforms.uTint.value.copy(best.tint); kMat.uniforms.uDots.value=best.dots; kMat.uniforms.uMerge.value=best.id==='merge'?1:0; }
+  kMat.uniforms.uLock.value=lock; kMat.uniforms.uFold.value = 12;
   const kh=$('kh'); const name=kh.querySelector('.n'), ref=kh.querySelector('.r'), bar=kh.querySelector('i');
-  if(lock>.5 && G.area==='hall'){ name.textContent = (best.id!=='merge'&&G.done[best.id]) ? best.name+' · SEEN' : best.name; ref.textContent=best.ref; }
-  else { name.textContent=''; ref.textContent= G.area==='hall' ? touchText('Q / E or scroll to turn') : ''; }
+  if(best && G.area==='hall'){ name.textContent = (best.id!=='merge'&&G.done[best.id]) ? best.name+' · SEEN' : best.name; ref.textContent=best.ref; }
+  else { name.textContent=''; ref.textContent= G.area==='hall' ? touchText('Turn the glass: one way steps Jordan, Altar, House, Stones') : ''; }
   if(lock>.85 && avail){ kHold+=dt; bar.style.width=Math.min(100,kHold/1.3*100)+'%';
     if(kHold>1.3 && kLockId!==best.id){ kLockId=best.id; Audio.chime(best.id==='merge'?784:494);
       if(best.id==='merge'){ if(G.merged) ui.toast(byInput('Already one stone. Lower the kaleidoscope, open Tools and choose Telescope (zoom in), and look high in the corner of the hallway bend for the glowing stone.','Already one stone. Lower the kaleidoscope, tap TOOLS, then Telescope, and look high in the corner of the hallway bend for the glowing stone.'),8000);
-        else { G.merged=true; ui.hud(); ui.toast(byInput('The four patterns fold into one stone. Lower the kaleidoscope, open Tools and choose Telescope (zoom in), and look high in the corner of the hallway bend for the glowing stone.','The four patterns fold into one stone. Lower the kaleidoscope, tap TOOLS, then Telescope, and look high in the corner of the hallway bend for the glowing stone.'),10000); } }
-      else { G.attuned=best.id; ui.hud(); applyLoop(G.loop); ui.toast(`The pattern holds: ${best.name}. The door at the end of the hall leads there now.`,6000); } } }
+        else { G.merged=true; G.attuned=null; ui.hud(); syncEndDoor(); ui.toast(byInput('The four patterns fold into one stone. Lower the kaleidoscope, open Tools and choose Telescope (zoom in), and look high in the corner of the hallway bend for the glowing stone.','The four patterns fold into one stone. Lower the kaleidoscope, tap TOOLS, then Telescope, and look high in the corner of the hallway bend for the glowing stone.'),10000); } }
+      else { G.attuned=best.id; ui.hud(); applyLoop(G.loop); syncEndDoor();
+        const leads=doorReady();
+        ui.toast(leads?`The pattern holds: ${best.name}. The door at the end of the hall leads there now.`:`The pattern holds: ${best.name}. The door stays shut until every scripture has been looked at through the telescope.`,6000); } } }
   else { kHold=0; bar.style.width='0%'; if(lock<.3) kLockId=null; }
 }

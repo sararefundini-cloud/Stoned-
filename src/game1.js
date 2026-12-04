@@ -183,7 +183,8 @@ const ui = {
   // quiet, persistent cue for the ending path (refreshed every frame; only writes when it changes)
   cue(){ let c=''; try{ if(G.area==='hall' && !G.ended && G.hasScope && G.mode!=='scope'){
       if(G.merged) c=byInput('SPACE → TELESCOPE · LOOK HIGH IN THE CORNER','TOOLS → TELESCOPE · LOOK HIGH IN THE CORNER');
-      else if(allDone()) c=byInput('4 / 4 · SPACE → KALEIDOSCOPE, TURN IT TO FOUR BECOME ONE','4 / 4 · TOOLS → KALEIDOSCOPE, TURN IT TO FOUR BECOME ONE'); } }catch(e){}
+      else if(allDone()) c=byInput('4 / 4 · SPACE → KALEIDOSCOPE, TURN IT TO FOUR BECOME ONE','4 / 4 · TOOLS → KALEIDOSCOPE, TURN IT TO FOUR BECOME ONE');
+      else if(typeof doorReady==='function' && !doorReady()) c=byInput('THE DOOR STAYS SHUT · TELESCOPE THE WRITINGS, THEN TURN THE GLASS','THE DOOR STAYS SHUT · TELESCOPE THE WRITINGS, THEN TURN THE GLASS'); } }catch(e){}
     const el=$('cue'); if(el && el._c!==c){ el._c=c; if(c) el.textContent=c; el.style.opacity=c?.8:0; } },
   help(){ $('help').style.display=hintsOn?'block':'none';
     $('help').innerHTML = G.hasScope
@@ -219,6 +220,6 @@ async function fade(to=1, ms=700){ $('fade').style.transition=`opacity ${ms*FAST
 const G = window.G = {
   area:'title', loop:0, done:{}, attuned:null, hasScope:false, mode:'walk', turn:0, zoom:1, merged:false, ended:false,
   carry:null, pick:[], near:[], update:null, walk:null, ground:()=>0, eye:1.62, frozen:false, readScroll:false, choosing:null,
-  outcomeStones:null
+  outcomeStones:null, readVerses:{}, kaleidoTurned:false, kaleidoIndex:-1, kaleidoAcc:0
 };
 const player = { pos:new THREE.Vector3(0,0,0), yaw:0, pitch:0, bob:0 };
