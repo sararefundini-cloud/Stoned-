@@ -101,5 +101,5 @@ ui.hud();
 
 /* test hooks (used by the automated preview; harmless in play) */
 window.STONED = { returnFromVision, G, player, camera, hall, start, startVision, beginEnding, setMode, takeScope, enterHall, applyLoop, openScroll, closeScroll, narrClear, doorReady, hallScriptureLeft, markHallVerse, showDoorHint, hideDoorHint, syncEndDoor, stepKaleido, kaleidoBest,
-  lookAt(x,y,z){ const c=camera.position; const dx=x-c.x, dy=y-c.y, dz=z-c.z; player.yaw=Math.atan2(-dx,-dz); player.pitch=Math.atan2(dy,Math.hypot(dx,dz)); },
+  lookAt(x,y,z){ const px=player.pos.x, py=(G.ground?G.ground(player.pos.x,player.pos.z):0)+(G.eye||1.62), pz=player.pos.z; const dx=x-px, dy=y-py, dz=z-pz; player.yaw=Math.atan2(-dx,-dz); player.pitch=Math.atan2(dy,Math.hypot(dx,dz)); },
   look(yaw,pitch){ player.yaw=yaw; player.pitch=pitch; }, at(x,z){ player.pos.set(x,0,z); }, data:DATA, scrollPages };

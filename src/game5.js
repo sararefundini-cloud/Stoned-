@@ -133,21 +133,30 @@ function showLedger(ids){ return new Promise(res=>{
   G.ledgerNext=next; $('ledger').onclick=next; next(); }); }
 
 /* ---------------- telescope focus: clues, the figure, the head of the corner ---------------- */
-let focusT=0, focusOn=null, breakT=0; const HEAD_C={head:true}, FIG_C={fig:true}; // stable targets so the focus timer can build up
+let focusT=0, focusOn=null, focusMiss=0, breakT=0; const HEAD_C={head:true}, FIG_C={fig:true}; // stable targets so the focus timer can build up
 function updateScope(dt){
   $('zoom').textContent='×'+G.zoom.toFixed(1); if(G.area!=='hall'){ return; }
   camera.getWorldDirection(fwd); let best=null, bd=1e9;
   const cands=hall.clues.filter(c=>c.m.visible).map(c=>({o:c.m,c})); cands.push({o:hall.head,c:HEAD_C}); if(hall.fig.visible) cands.push({o:hall.fig,c:FIG_C});
   let headAim=false;
   for(const k of cands){ k.o.getWorldPosition(tmpV); if(k.c.fig) tmpV.y=1.4; const dist=tmpV.distanceTo(camera.position); tmpV.sub(camera.position).normalize(); const ang=Math.acos(clamp(tmpV.dot(fwd),-1,1));
-    const lim = k.c.head ? Math.max(.04, Math.atan(.3/dist)*1.7) : Math.max(.015, Math.atan(.3/dist)*1.2); const need = k.c.head ? 2.5 : clamp(dist/2.2,1.5,3.5);
+    const isScripture=!!k.c.vid;
+    // scriptures count at any zoom when reasonably centered (~1s). Head/figure keep a tighter, zoomed hold.
+    const lim = k.c.head ? Math.max(.04, Math.atan(.3/dist)*1.7)
+      : isScripture ? Math.max(.10, Math.atan(.65/Math.max(.4,dist))*1.35)
+      : Math.max(.015, Math.atan(.3/dist)*1.2);
+    const need = isScripture ? 1 : (k.c.head ? 2.5 : clamp(dist/2.2,1.5,3.5));
     if(k.c.head && ang<lim) headAim=true;
     if(ang<lim && G.zoom>=need && ang<bd){ bd=ang; best=k.c; } }
+  G._scopeDbg={zoom:G.zoom, vid:best&&best.vid, text:best&&best.text, focusT, ang:best?bd:null, n:cands.length};
   // aimed at the glowing stone but not zoomed in enough yet: say so at once
   if(headAim && !best && G.merged && allDone()){ const now=performance.now(); if(now-(updateScope._zh||-1e9)>6000){ updateScope._zh=now;
     ui.toast(byInput('The stone at the head of the corner. Zoom in closer (scroll or E) and hold it in the glass…','The stone at the head of the corner. Zoom in closer (hold ▸) and hold it in the glass…'),5000); } }
-  if(best!==focusOn){ focusOn=best; focusT=0; } else focusT+=dt;
-  if(best && focusT>.5 && !best._shown){
+  // brief wobble off-target must not reset the one-second read
+  if(best===focusOn && best){ focusT+=dt; focusMiss=0; }
+  else if(!best && focusOn){ focusMiss=(focusMiss||0)+dt; if(focusMiss>.3){ focusOn=null; focusT=0; } }
+  else { focusOn=best; focusT=0; focusMiss=0; }
+  if(best && focusT>=1 && !best._shown){
     if(best.fig) { best._shown=true; setTimeout(()=>best._shown=false,6000); ui.toast('A cloaked figure. It is holding something heavy, rough, unshaped. A stone.',5000); Audio.whisper(); }
     else if(best.head){ best._shown=true; setTimeout(()=>best._shown=false,6000); ui.toast(allDone()&&G.merged ? 'The stone at the head of the corner. Uncut. Hold it in the glass…' : 'High in the corner, one stone left rough. The builders passed it over.',5000); }
     else if(best.vid){

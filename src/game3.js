@@ -92,7 +92,11 @@ const HALL_RECTS=[[-1.2,1.2,-20.7,1.7],[-11.9,1.2,-20.7,-18.3]];
 function hallScriptureIds(){ return (hall.clues||[]).filter(c=>c.vid).map(c=>c.vid); }
 function hallScriptureLeft(){ G.readVerses=G.readVerses||{}; return hallScriptureIds().filter(id=>!G.readVerses[id]); }
 function hallScriptureAllRead(){ return hallScriptureLeft().length===0 && hallScriptureIds().length>0; }
-function markHallVerse(id){ if(!id) return; G.readVerses=G.readVerses||{}; G.readVerses[id]=true; if(typeof syncEndDoor==='function') syncEndDoor(); if(ui&&ui.hud) ui.hud(); }
+function markHallVerse(id){ if(!id) return; G.readVerses=G.readVerses||{}; if(G.readVerses[id]) return; G.readVerses[id]=true;
+  const n=hallScriptureLeft().length;
+  const msg=n===0?'read · every scripture looked at': n===1?'read · 1 left':`read · ${n} left`;
+  if(ui&&ui.toast) ui.toast(msg,4500);
+  if(typeof syncEndDoor==='function') syncEndDoor(); if(ui&&ui.hud) ui.hud(); }
 function doorReady(){ if(G.ended||G.merged) return false; return hallScriptureAllRead() && !!G.attuned; }
 function doorHintOpen(){ const e=$('doorhint'); return !!(e && e.style.display==='block'); }
 function doorHintText(){
