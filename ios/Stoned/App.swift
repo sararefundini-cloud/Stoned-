@@ -17,12 +17,56 @@ final class GameSceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 }
 
+/// Serves the bundled game over a private `stoned://app/` address instead of file://.
+/// WebKit blocks fetch() of file:// URLs, which the realistic-people models need.
+/// Only index.html and the people/ folder are served; everything else is a 404.
+private final class BundleSchemeHandler: NSObject, WKURLSchemeHandler {
+    static let scheme = "stoned"
+    static let gameURL = URL(string: "stoned://app/index.html")!
+
+    private static let mimeTypes: [String: String] = [
+        "html": "text/html; charset=utf-8",
+        "json": "application/json",
+        "glb": "model/gltf-binary",
+        "txt": "text/plain; charset=utf-8",
+        "md": "text/plain; charset=utf-8"
+    ]
+
+    func webView(_ webView: WKWebView, start urlSchemeTask: WKURLSchemeTask) {
+        guard let url = urlSchemeTask.request.url else {
+            urlSchemeTask.didFailWithError(URLError(.badURL))
+            return
+        }
+        let path = url.path.isEmpty || url.path == "/" ? "/index.html" : url.path
+        let allowed = path == "/index.html" || (path.hasPrefix("/people/") && !path.contains(".."))
+        let relative = String(path.dropFirst())
+        guard allowed, let root = Bundle.main.resourceURL,
+              let data = try? Data(contentsOf: root.appendingPathComponent(relative)) else {
+            let missing: URLResponse = HTTPURLResponse(url: url, statusCode: 404, httpVersion: "HTTP/1.1",
+                                          headerFields: ["Content-Length": "0"])
+                ?? URLResponse(url: url, mimeType: nil, expectedContentLength: 0, textEncodingName: nil)
+            urlSchemeTask.didReceive(missing)
+            urlSchemeTask.didFinish()
+            return
+        }
+        let type = Self.mimeTypes[(relative as NSString).pathExtension.lowercased()] ?? "application/octet-stream"
+        let response: URLResponse = HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1",
+                                       headerFields: ["Content-Type": type, "Content-Length": String(data.count)])
+            ?? URLResponse(url: url, mimeType: type, expectedContentLength: data.count, textEncodingName: nil)
+        urlSchemeTask.didReceive(response)
+        urlSchemeTask.didReceive(data)
+        urlSchemeTask.didFinish()
+    }
+
+    func webView(_ webView: WKWebView, stop urlSchemeTask: WKURLSchemeTask) {}
+}
+
 private final class GameErrorHandler: NSObject, WKScriptMessageHandler {
     var showError: (() -> Void)?
 
     func userContentController(_ userContentController: WKUserContentController,
                                didReceive message: WKScriptMessage) {
-        guard message.frameInfo.isMainFrame, message.frameInfo.request.url?.isFileURL == true else { return }
+        guard message.frameInfo.isMainFrame, message.frameInfo.request.url?.scheme == BundleSchemeHandler.scheme else { return }
         showError?()
     }
 }
@@ -34,12 +78,14 @@ final class GameViewController: UIViewController, WKNavigationDelegate {
     private let detail = UILabel()
     private let play = UIButton(type: .system)
     private let gameErrorHandler = GameErrorHandler()
+    private let bundleHandler = BundleSchemeHandler()
     private var activeNavigation: WKNavigation?
 
     private lazy var game: WKWebView = {
         let config = WKWebViewConfiguration()
         config.websiteDataStore = .nonPersistent()
         config.allowsInlineMediaPlayback = true
+        config.setURLSchemeHandler(bundleHandler, forURLScheme: BundleSchemeHandler.scheme)
         config.userContentController.add(gameErrorHandler, name: "gameError")
         config.userContentController.addUserScript(WKUserScript(
             source: """
@@ -147,13 +193,13 @@ final class GameViewController: UIViewController, WKNavigationDelegate {
     }
 
     @objc private func startGame() {
-        guard let url = Bundle.main.url(forResource: "index", withExtension: "html") else {
+        guard Bundle.main.url(forResource: "index", withExtension: "html") != nil else {
             showMenu(message: "The game file is missing from this build.")
             return
         }
         game.isHidden = false
         menu.isHidden = true
-        activeNavigation = game.loadFileURL(url, allowingReadAccessTo: url)
+        activeNavigation = game.load(URLRequest(url: BundleSchemeHandler.gameURL))
     }
 
     private func showMenu(message: String) {
@@ -178,7 +224,7 @@ final class GameViewController: UIViewController, WKNavigationDelegate {
 
     func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction,
                  decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
-        let allowed = navigationAction.request.url == Bundle.main.url(forResource: "index", withExtension: "html")
+        let allowed = navigationAction.request.url == BundleSchemeHandler.gameURL
         decisionHandler(allowed ? .allow : .cancel)
     }
 

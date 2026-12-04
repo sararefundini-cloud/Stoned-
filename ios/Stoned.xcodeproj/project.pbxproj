@@ -10,6 +10,7 @@
         A10000000000000000000002 /* index.html in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000002 /* index.html */; };
         A10000000000000000000003 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* Assets.xcassets */; };
         A10000000000000000000004 /* Privacy.txt in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000004 /* Privacy.txt */; };
+        A10000000000000000000005 /* people in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000008 /* people */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -19,6 +20,7 @@
         A20000000000000000000004 /* Privacy.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = Privacy.txt; sourceTree = "<group>"; };
         A20000000000000000000005 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
         A20000000000000000000006 /* Stoned.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Stoned.app; sourceTree = BUILT_PRODUCTS_DIR; };
+        A20000000000000000000008 /* people */ = {isa = PBXFileReference; lastKnownFileType = folder; name = people; path = ../people; sourceTree = SOURCE_ROOT; };
         A20000000000000000000007 /* Stoned.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Stoned.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -28,6 +30,7 @@
             children = (
                 A30000000000000000000002 /* Stoned */,
                 A20000000000000000000002 /* index.html */,
+                A20000000000000000000008 /* people */,
                 A30000000000000000000003 /* Products */,
             );
             sourceTree = "<group>";
@@ -97,6 +100,7 @@
                 A10000000000000000000002 /* index.html in Resources */,
                 A10000000000000000000003 /* Assets.xcassets in Resources */,
                 A10000000000000000000004 /* Privacy.txt in Resources */,
+                A10000000000000000000005 /* people in Resources */,
             );
             runOnlyForDeploymentPostprocessing = 0;
         };
