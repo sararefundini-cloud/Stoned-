@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 /* =====================================================================
-   STONED: first playable prototype
+   The Stoning: first playable prototype
    A companion to Sara's Scripture Ripples (Stonings tab).
    All Scripture text comes verbatim (KJV) from stoning_tab.json, or from
    the KJV file of the Scripture Ripples project (extra-data block).

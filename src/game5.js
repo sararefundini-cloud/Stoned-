@@ -112,7 +112,7 @@ async function beginEnding(){
   $('white').style.opacity=1; await sleep(2400);
   endPanel('THE LOOP IS BROKEN', `<p>The rejected stone is the head of the corner.</p><p style="font-size:14px;opacity:.85">The debt on the ledger is real: <i>${esc(V('Romans.6.23').text)}</i> <span class="ref">(Romans 6:23)</span><br>Eternal life is God\u2019s gift through Jesus Christ, the stone the builders refused: <i>${esc(V('Psalms.118.22').text)}</i> <span class="ref">(Psalm 118:22)</span></p>${creditHTML()}`, 'WALK THE HALLWAY AGAIN', ()=>location.reload());
 }
-function creditHTML(){ return `<p style="font-size:12px;opacity:.6;letter-spacing:.1em;margin-top:30px">STONED · a companion to Scripture Ripples, by Sara<br>Stonings tab, ledger and readings from Scripture Ripples · KJV text · AI-assisted</p>`; }
+function creditHTML(){ return `<p style="font-size:12px;opacity:.6;letter-spacing:.1em;margin-top:30px">THE STONING · a companion to Scripture Ripples, by Sara<br>Stonings tab, ledger and readings from Scripture Ripples · KJV text · AI-assisted</p>`; }
 function endPanel(title, html, btn, fn){ const e=$('end'); e.innerHTML=`<h2>${title}</h2>${html}<button>${btn}</button>`; e.style.display='flex'; e.querySelector('button').onclick=fn; unlockPointer(); }
 function showLedger(ids){ return new Promise(res=>{
   const L=DATA.ledger; const rows=L.rows.filter(r=>ids.includes(r.id)); const box=$('ledger').querySelector('.in');

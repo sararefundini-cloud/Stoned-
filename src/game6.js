@@ -74,7 +74,7 @@ async function start(){
   G.seqDoorOpen=false; G.seqHallOutro=false; enterHall(); G.loop=0; applyLoop(0); ui.hud(); focusGame(); await fade(0,1400);
   focusGame(); if(!document.pointerLockElement) lockPointer();
   await narrate([
-    {lab:'',title:'Stoned',text:'A hallway of stone. A heartbeat that is not quite yours. At the far end, a door.'},
+    {lab:'',title:'The Stoning',text:'A hallway of stone. A heartbeat that is not quite yours. At the far end, a door.'},
     {lab:'INFERENCE',text:'The door leads nowhere until every scripture in this hall has been looked at through the telescope, and the kaleidoscope has been turned. Then you may leave.'}
   ],{stay:true});
   if(!G.hasScope) ui.toast('Something lies on the table to the right.',6000);
