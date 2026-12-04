@@ -1,6 +1,6 @@
 # STONED for iPhone
 
-This project builds the repository's root `index.html` into the app as a local resource. Keep the game self-contained or explicitly add any new game assets to the target's Resources phase. The app launch screen includes a content notice and a privacy policy. The game uses both landscape orientations on iPhone.
+This project builds the repository's root `index.html` into the app as a local resource. The game also loads its realistic people models from the bundled `people/` folder (added to the Resources phase as a folder reference). The app serves `index.html` and `people/` to the web view through a private `stoned://app/` address, because WebKit blocks fetching file:// URLs. If a model can't load, the game keeps its built-in simple figures. Add any other new game assets to the target's Resources phase. The app launch screen includes a content notice and a privacy policy. The game uses both landscape orientations on iPhone.
 
 ## Build and test
 
