@@ -36,6 +36,29 @@ jobs:
       - name: Check Xcode
         run: xcodebuild -version
 
+      - name: Check the App Store Connect key (status only)
+        env:
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+        run: |
+          ruby -ropenssl -rbase64 -rjson -rnet/http -e '
+            b64 = ->(s) { Base64.urlsafe_encode64(s, padding: false) }
+            key = OpenSSL::PKey::EC.new(ENV["PRIVATE_KEY"])
+            head = b64.(JSON.generate({alg: "ES256", kid: ENV["KEY_ID"], typ: "JWT"}))
+            body = b64.(JSON.generate({iss: ENV["ISSUER_ID"], iat: Time.now.to_i, exp: Time.now.to_i + 600, aud: "appstoreconnect-v1"}))
+            der = key.sign(OpenSSL::Digest::SHA256.new, "#{head}.#{body}")
+            seq = OpenSSL::ASN1.decode(der).value
+            raw = seq.map { |i| i.value.to_s(2).rjust(32, "\0") }.join
+            jwt = "#{head}.#{body}.#{b64.(raw)}"
+            uri = URI("https://api.appstoreconnect.apple.com/v1/apps?filter[bundleId]=com.sararefundini.scriptureripples&fields[apps]=bundleId,name")
+            res = Net::HTTP.start(uri.host, uri.port, use_ssl: true) { |h| h.get(uri.request_uri, {"Authorization" => "Bearer #{jwt}"}) }
+            puts "App Store Connect API status: #{res.code}"
+            data = JSON.parse(res.body) rescue {}
+            puts((data["data"] || []).map { |a| a["attributes"] }.inspect)
+            puts((data["errors"] || []).map { |e| [e["code"], e["title"]] }.inspect)
+          '
+
       - name: Sign, archive and upload
         env:
           KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
