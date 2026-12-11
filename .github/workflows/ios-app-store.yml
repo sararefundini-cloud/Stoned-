@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: xcode-27
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -33,8 +33,25 @@ jobs:
           cd ios/App
           pod install
 
+      - name: Select Xcode 27
+        run: |
+          set -euo pipefail
+          ls -d /Applications/Xcode_27*.app
+          # Use the newest installed Xcode 27 so the app is built with the iOS 27 SDK.
+          XCODE_APP=""
+          for candidate in /Applications/Xcode_27.2.app /Applications/Xcode_27.1.app /Applications/Xcode_27.app; do
+            if [ -d "$candidate" ]; then XCODE_APP="$candidate"; break; fi
+          done
+          test -n "$XCODE_APP"
+          echo "DEVELOPER_DIR=$XCODE_APP/Contents/Developer" >> "$GITHUB_ENV"
+          echo "Selected $XCODE_APP"
+
       - name: Check Xcode
-        run: xcodebuild -version
+        run: |
+          set -euo pipefail
+          echo "DEVELOPER_DIR=$DEVELOPER_DIR"
+          xcodebuild -version
+          xcodebuild -showsdks | grep -i iphoneos
 
       - name: Check the App Store Connect key (status only)
         env:
