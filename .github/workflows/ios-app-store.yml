@@ -78,9 +78,18 @@ jobs:
             -archivePath "$RUNNER_TEMP/ScriptureRipples.xcarchive" \
             DEVELOPMENT_TEAM=79LXVZ44AJ CODE_SIGN_STYLE=Automatic CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
             MARKETING_VERSION=1.0.1 CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
-            PRODUCT_BUNDLE_IDENTIFIER=com.sararefundini.scriptureripples TARGETED_DEVICE_FAMILY=1 \
             -allowProvisioningUpdates -authenticationKeyPath "$KEY_PATH" \
             -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID" archive
+          # List every bundle inside the archive and its identifier before uploading.
+          APP_DIR="$RUNNER_TEMP/ScriptureRipples.xcarchive/Products/Applications/App.app"
+          echo "Bundles inside App.app (path | CFBundleIdentifier | CFBundlePackageType):"
+          find "$APP_DIR" -name Info.plist -print0 | while IFS= read -r -d '' plist; do
+            bid="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$plist" 2>/dev/null || echo '?')"
+            pkg="$(/usr/libexec/PlistBuddy -c 'Print :CFBundlePackageType' "$plist" 2>/dev/null || echo '?')"
+            echo "  ${plist#$APP_DIR/} | $bid | $pkg"
+          done
+          echo "UIDeviceFamily: $(/usr/libexec/PlistBuddy -c 'Print :UIDeviceFamily' "$APP_DIR/Info.plist" 2>/dev/null || echo missing)"
+          echo "Version: $(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP_DIR/Info.plist") ($(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP_DIR/Info.plist"))"
           cat > "$RUNNER_TEMP/ExportOptions.plist" <<'PLIST'
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
