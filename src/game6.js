@@ -10,7 +10,7 @@ function frame(){
     let f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-touch.mz, s=(keys.KeyD?1:0)-(keys.KeyA?1:0)+touch.mx;
     if(TOUCH_STEER && touch.move && Math.abs(touch.mx)>.25) player.yaw-=(touch.mx-Math.sign(touch.mx)*.25)*dt*2.2;
     { const tr=(keys.ArrowRight||keys.KeyL?1:0)-(keys.ArrowLeft||keys.KeyJ?1:0); if(tr) player.yaw-=tr*rawDt*(G.mode==='scope'?.6/G.zoom:1.9); }
-    if(G.mode==='kaleido'){ f*=.3; s*=.3; }
+    if(G.mode==='kaleido'){ f=0; s=0; } // no walking while the glass is up
     let sp=(keys.ShiftLeft||keys.ShiftRight?4.4:2.5)*(G.area==='hall'?.9:1);
     if(touch.move){ const tm=Math.hypot(touch.mx,touch.mz);
       const base=G.area==='hall'?2.3:2.65, fast=G.area==='hall'?2.85:3.15;

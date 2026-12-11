@@ -15,7 +15,7 @@ const kMat=new THREE.ShaderMaterial({ depthTest:false, depthWrite:false, transpa
   vec4 tri(vec2 p){ vec2 g=vec2(p.x+p.y*.57735,p.y*1.1547); vec2 i=floor(g), f=fract(g); float up=step(f.x+f.y,1.);
     float e= up>.5 ? min(min(f.x,f.y),1.-f.x-f.y) : min(min(1.-f.x,1.-f.y),f.x+f.y-1.);
     vec2 rel=f-(up>.5?vec2(.3333):vec2(.6667)); return vec4(e, h1(i*2.+up), atan(rel.y,rel.x), length(rel)); }
-  void main(){ vec2 p=(vUv-.5)*vec2(uRes.x/uRes.y,1.)*2.; float r=length(p); float a=atan(p.y,p.x);
+  void main(){ vec2 p=(vUv-.5)*uRes/min(uRes.x,uRes.y)*2.; float r=length(p); float a=atan(p.y,p.x);
     float seg=6.2831853/uFold; float aa=mod(a+3.14159,seg); aa=abs(aa-seg*.5);
     vec2 q=vec2(cos(aa),sin(aa))*r; float t=uTurn; mat2 R=mat2(cos(t*.7),-sin(t*.7),sin(t*.7),cos(t*.7));
     vec2 s=R*q+vec2(t*.23,t*.11);
@@ -158,10 +158,10 @@ let hadLock=false;
 document.addEventListener('pointerlockchange',()=>{ if(document.pointerLockElement===cv) hadLock=true; else { drag.on=false; focusGame(); } });
 document.addEventListener('pointerlockerror',()=>{ hadLock=false; });
 addEventListener('mousemove', e=>{
-  if(document.pointerLockElement===cv){ const s=.0022/(G.mode==='scope'?G.zoom*.7:1); player.yaw-=e.movementX*s; player.pitch=clamp(player.pitch-e.movementY*s,-1.45,1.45); return; }
+  if(document.pointerLockElement===cv){ if(G.mode==='kaleido'){ G.turn+=e.movementX*.0022; return; } const s=.0022/(G.mode==='scope'?G.zoom*.7:1); player.yaw-=e.movementX*s; player.pitch=clamp(player.pitch-e.movementY*s,-1.45,1.45); return; }
   if(!drag.on) return; const dx=e.clientX-drag.x, dy=e.clientY-drag.y; drag.x=e.clientX; drag.y=e.clientY; drag.moved+=Math.abs(dx)+Math.abs(dy);
-  if(drag.moved<6) return; const s=.0045/(G.mode==='scope'?G.zoom*.7:1); player.yaw-=dx*s; player.pitch=clamp(player.pitch-dy*s,-1.45,1.45); });
-addEventListener('wheel', e=>{ const d=Math.sign(e.deltaY); if(G.mode==='kaleido') G.turn+=d*.045; else if(G.mode==='scope') G.zoom=clamp(G.zoom*(d<0?1.18:1/1.18),1,ZOOM_MAX); }, {passive:true});
+  if(drag.moved<6) return; if(G.mode==='kaleido'){ G.turn+=dx*.0045; return; } const s=.0045/(G.mode==='scope'?G.zoom*.7:1); player.yaw-=dx*s; player.pitch=clamp(player.pitch-dy*s,-1.45,1.45); });
+addEventListener('wheel', e=>{ const d=Math.sign(e.deltaY); if(G.mode==='kaleido') G.turn+=d*(Math.PI*2/(allDone()?5:4))*.5; else if(G.mode==='scope') G.zoom=clamp(G.zoom*(d<0?1.18:1/1.18),1,ZOOM_MAX); }, {passive:true});
 // touch: left half = move stick, right half = look drag
 const touch={move:null,look:null,mx:0,mz:0};
 let lastPT='';

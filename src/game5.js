@@ -179,13 +179,13 @@ function stepKaleido(dir){
   return kaleidoBest();
 }
 function updateKaleido(dt,t){
-  const rate=(keys.KeyE?1:0)-(keys.KeyQ?1:0)+(touch.hold?.r?1:0)-(touch.hold?.l?1:0); G.turn+=rate*dt*.9;
+  const rate=(keys.KeyE?1:0)-(keys.KeyQ?1:0)+(touch.hold?.r?1:0)-(touch.hold?.l?1:0); G.turn+=rate*dt*1.2;
   if(G._kTurn==null) G._kTurn=G.turn;
   if(G.kaleidoAcc==null) G.kaleidoAcc=0;
   if(G.kaleidoIndex==null) G.kaleidoIndex=-1;
   const dTurn=G.turn-G._kTurn; G._kTurn=G.turn;
   // step through places in sequence by rotation direction (Jordan, Altar, House, Stones, and merge once all are seen)
-  const STEP=.52;
+  const STEP=Math.PI*2/kaleidoPlaces().length; // one step = one equal share of a full turn (4 places, or 5 with the merge)
   if(Math.abs(dTurn)>1e-5){ G.kaleidoAcc+=dTurn;
     while(G.kaleidoAcc>=STEP){ G.kaleidoAcc-=STEP; stepKaleido(1); }
     while(G.kaleidoAcc<=-STEP){ G.kaleidoAcc+=STEP; stepKaleido(-1); } }
@@ -193,7 +193,7 @@ function updateKaleido(dt,t){
   // when still, ease the glass toward the current place so the pattern can hold — never snap to a nearest other place
   if(best && !rate && Math.abs(dTurn)<.002){
     const tt=((G.turn%(Math.PI*2))+Math.PI*2)%(Math.PI*2);
-    let diff=((best.a-tt)%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI;
+    const tgt=(G.kaleidoIndex+.5)*STEP; let diff=((tgt-tt)%(Math.PI*2)+Math.PI*3)%(Math.PI*2)-Math.PI; // ease to the centre of the current place's share
     if(Math.abs(diff)>.002) G.turn+=diff*Math.min(1,dt*3);
   }
   const avail = !!(best && G.area==='hall' && (best.id==='merge' ? allDone() : !G.done[best.id]));

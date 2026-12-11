@@ -144,7 +144,7 @@ class SoftwareRenderer{
     const turn=u.uTurn.value, t=u.uTime.value, lock=u.uLock.value, tint=u.uTint.value, merge=u.uMerge.value*lock, dots=u.uDots.value;
     if(!this.shards){ const R=rng(1212); this.shards=[]; for(let i=0;i<46;i++) this.shards.push({r:Math.sqrt(R())*.98, a:R(), s:.05+R()*.13, ci:(R()*SW_JEWEL.length)|0, rot:R()*6.3, spin:(R()-.5)*2, spd:.4+R()*.9, dia:R()<.4}); }
     c.save(); c.setTransform(1,0,0,1,0,0); c.globalCompositeOperation='source-over'; c.globalAlpha=Math.min(1,raise); c.fillStyle='#000'; c.fillRect(0,0,W,H);
-    const R0=H*.5*.86, R1=H*.5; c.translate(W/2,H/2); const seg=Math.PI/6, half=seg/2;
+    const R0=Math.min(W,H)*.5*.86, R1=Math.min(W,H)*.5; c.translate(W/2,H/2); const seg=Math.PI/6, half=seg/2;
     const tc=new THREE.Color(); const cols=SW_JEWEL.map(h=>{ const x=new THREE.Color(h); x.lerp(x.clone().multiply(tint).multiplyScalar(1.25).addScalar(.06),lock*.38); x.lerp(_swL.setRGB(1,.97,.92),merge*.85); return swCss(x); });
     const seam=swCss(tc.setRGB(.36,.25,.06).lerp(_swL.setRGB(.9,.85,.7),merge*.6));
     for(let k=0;k<12;k++) for(const m of [1,-1]){ c.save(); c.rotate(k*seg); c.scale(1,m); c.beginPath(); c.moveTo(0,0); c.arc(0,0,R0,-.002,half+.004); c.closePath(); c.clip(); c.fillStyle='#120c06'; c.fillRect(0,0,R0,R0);
