@@ -1,8 +1,14 @@
-name: Scripture Ripples - iOS App Store Connect upload
+name: Scripture Ripples - iOS upload to App Store Connect
 on:
+  push:
+    branches:
+      - scripture-ripples-ios
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: scripture-ripples-ios-upload
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: macos-latest
@@ -30,7 +36,7 @@ jobs:
       - name: Check Xcode
         run: xcodebuild -version
 
-      - name: Archive and upload to App Store Connect
+      - name: Sign, archive and upload
         env:
           KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
           ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
@@ -38,17 +44,18 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          KEY_PATH="$RUNNER_TEMP/AuthKey_${KEY_ID}.p8"
+          KEY_PATH="$RUNNER_TEMP/AuthKey_$KEY_ID.p8"
           trap 'rm -f "$KEY_PATH"' EXIT
           printf '%s\n' "$PRIVATE_KEY" > "$KEY_PATH"
-          # Unique build number per run, same approach as the working Stoned upload.
+          # A clock-based build number is always higher than the 1.0 build already on the App Store.
           BUILD_NUMBER="$(date +%s)"
+          echo "Uploading Scripture Ripples 1.0.1 build $BUILD_NUMBER (com.sararefundini.scriptureripples)"
           xcodebuild -workspace ios/App/App.xcworkspace -scheme App \
             -configuration Release -destination 'generic/platform=iOS' \
             -archivePath "$RUNNER_TEMP/ScriptureRipples.xcarchive" \
-            DEVELOPMENT_TEAM=79LXVZ44AJ CODE_SIGN_STYLE=Automatic \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
-            CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+            DEVELOPMENT_TEAM=79LXVZ44AJ CODE_SIGN_STYLE=Automatic CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            MARKETING_VERSION=1.0.1 CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+            PRODUCT_BUNDLE_IDENTIFIER=com.sararefundini.scriptureripples TARGETED_DEVICE_FAMILY=1 \
             -allowProvisioningUpdates -authenticationKeyPath "$KEY_PATH" \
             -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID" archive
           cat > "$RUNNER_TEMP/ExportOptions.plist" <<'PLIST'
