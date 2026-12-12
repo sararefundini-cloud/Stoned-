@@ -7,10 +7,12 @@ function frame(){
   adaptRes(rawDt);
   // movement
   if(G.area!=='title' && !G.frozen && !G.scrollOpen && !G.choosing){
+    // walking keys (or the joystick) put the glass down, so you are never stuck behind it
+    if(G.mode==='kaleido' && performance.now()-(G._kRaisedAt||0)>350 && (keys.KeyW||keys.KeyA||keys.KeyS||keys.KeyD||keys.ArrowUp||keys.ArrowDown||Math.hypot(touch.mx,touch.mz)>.4)) setMode('walk');
     let f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-touch.mz, s=(keys.KeyD?1:0)-(keys.KeyA?1:0)+touch.mx;
     if(TOUCH_STEER && touch.move && Math.abs(touch.mx)>.25) player.yaw-=(touch.mx-Math.sign(touch.mx)*.25)*dt*2.2;
     { const tr=(keys.ArrowRight||keys.KeyL?1:0)-(keys.ArrowLeft||keys.KeyJ?1:0); if(tr) player.yaw-=tr*rawDt*(G.mode==='scope'?.6/G.zoom:1.9); }
-    if(G.mode==='kaleido'){ f=0; s=0; } // no walking while the glass is up
+    if(G.mode==='kaleido'){ f=0; s=0; } // the glass never walks for you
     let sp=(keys.ShiftLeft||keys.ShiftRight?4.4:2.5)*(G.area==='hall'?.9:1);
     if(touch.move){ const tm=Math.hypot(touch.mx,touch.mz);
       const base=G.area==='hall'?2.3:2.65, fast=G.area==='hall'?2.85:3.15;
@@ -36,7 +38,7 @@ function frame(){
   camera.rotation.set(player.pitch, player.yaw, 0, 'YXZ');
   // modes
   const kal=G.mode==='kaleido', sc=G.mode==='scope';
-  raise=lerp(raise, kal?1:0, dt*6); kMat.uniforms.uRaise.value=smooth(.3,.95,raise); kMat.uniforms.uTime.value=t; kMat.uniforms.uTurn.value=G.turn;
+  raise=lerp(raise, kal?1:0, Math.min(1,Math.min(rawDt,.25)*6)); if(!kal && raise<.02) raise=0; else if(kal && raise>.98) raise=1; kMat.uniforms.uRaise.value=smooth(.3,.95,raise); kMat.uniforms.uTime.value=t; kMat.uniforms.uTurn.value=G.turn;
   if(kal) updateKaleido(dt,t);
   const zoomT=sc?G.zoom:1; camera.fov=lerp(camera.fov,70/zoomT,dt*8); camera.updateProjectionMatrix();
   if(G.hasScope){ const so=scopeObj; const tp= kal? [0,-.02,-.16] : sc? [0,-.02,-.2] : [.26,-.25,-.55];

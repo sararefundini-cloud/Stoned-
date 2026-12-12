@@ -132,6 +132,8 @@ addEventListener('keydown', e=>{
   if(k==='KeyH'||e.key==='?'){ toggleControls(); }
   if(k==='Escape' && narrSkip) narrSkip();
   if(k==='Escape' && G.mode!=='walk') setMode('walk');
+  if(k==='KeyX' && G.mode!=='walk') setMode('walk');
+  if(k==='KeyK' && G.hasScope && !G.frozen && !G.choosing && G.area!=='title' && G.area!=='starting' && !narrSkip && !G.ledgerNext) { if(G.mode!=='walk') setMode('walk'); else if(G.area==='hall') setMode('kaleido'); }
   if(k==='KeyE' && G.mode==='walk') interact();
   if(k==='KeyQ' && G.mode==='walk' && G.carry){ if(!putDownCarry() && G.area==='jordan') ui.toast('Set it down at the lodging place, in the blue light on the far bank.'); }
 });
@@ -146,6 +148,7 @@ cv.addEventListener('contextmenu', e=>e.preventDefault());
 const drag={on:false,x:0,y:0,moved:0};
 cv.addEventListener('mousedown', e=>{
   if(G.area==='title') return; focusGame();
+  if(e.button===2 && (G.mode==='kaleido'||G.mode==='scope')){ setMode('walk'); return; }
   if(e.button!==0) return;
   if(document.pointerLockElement===cv){ if(G.mode==='walk') interact(); return; }
   drag.recap = hadLock; // mouse look was captured before and got lost (Esc, scroll, alt-tab): this click only takes it back
@@ -155,7 +158,9 @@ addEventListener('mouseup', e=>{ if(!drag.on || e.button!==0) return; drag.on=fa
   if(drag.moved<6 && !isTouch && lastPT!=='touch' && !G.choosing && !G.scrollOpen){ if(G.mode==='walk' && !drag.recap) interact(); lockPointer(); } });
 // pointer-lock bookkeeping: once granted, a lost lock is recaptured by the next click; if the browser refuses, clicks use things again
 let hadLock=false;
-document.addEventListener('pointerlockchange',()=>{ if(document.pointerLockElement===cv) hadLock=true; else { drag.on=false; focusGame(); } });
+document.addEventListener('pointerlockchange',()=>{ if(document.pointerLockElement===cv) hadLock=true; else { drag.on=false; focusGame();
+  // the browser takes the mouse back on Esc and may not pass that Esc on to the game: treat it as 'lower the glass'
+  if((G.mode==='kaleido'||G.mode==='scope') && toolsBox.hidden && !G.choosing && !G.scrollOpen && ctlBox.hidden && $('end').style.display!=='flex' && $('ledger').style.display!=='flex') setMode('walk'); } });
 document.addEventListener('pointerlockerror',()=>{ hadLock=false; });
 addEventListener('mousemove', e=>{
   if(document.pointerLockElement===cv){ if(G.mode==='kaleido'){ G.turn+=e.movementX*.0022; return; } const s=.0022/(G.mode==='scope'?G.zoom*.7:1); player.yaw-=e.movementX*s; player.pitch=clamp(player.pitch-e.movementY*s,-1.45,1.45); return; }
@@ -224,7 +229,7 @@ function setMode(m){
   if(m!=='scope') G.zoom=1; G.mode=m; document.body.classList.toggle('using-scope', m==='kaleido'||m==='scope'); $('scope').style.display = m==='scope'?'block':'none'; $('kh').style.display = m==='kaleido'?'block':'none';
   $('cross').style.display = m==='walk'?'block':'none';
   if(m!=='scope') G.zoom=1; if(m!=='kaleido'){ kHold=0; kLockId=null; }
-  if(m==='kaleido') Audio.chime(220);
+  if(m==='kaleido'){ G._kRaisedAt=performance.now(); Audio.chime(220); }
 }
 function toggleMode(m){ setMode(G.mode===m?'walk':m); }
 
@@ -318,8 +323,8 @@ setInterval(()=>{
   const show=live&&!tipGone&&toolsBox.hidden;
   tipEl.querySelector('span').innerHTML= isTouch ? 'Tap <b>TOOLS</b> to pick up or put down a rock, or use the kaleidoscope and telescope' : 'Press <b>SPACE</b> for Tools: pick up or put down a rock, kaleidoscope, telescope';
   tipEl.style.display=show?'block':'none';
-  glassTip.innerHTML = G.mode==='kaleido' ? (isTouch ? 'Hold <b>◂ TURN</b> or <b>TURN ▸</b> to turn the glass · <b>TOOLS</b> lowers it' : 'Turn the glass with <b>Q</b> / <b>E</b> or the mouse wheel · <b>Esc</b> lowers it')
-    : G.mode==='scope' ? (isTouch ? 'Hold <b>◂ TURN</b> or <b>TURN ▸</b> to zoom (up to ×4) · <b>TOOLS</b> lowers it' : 'Zoom with the mouse wheel or <b>E</b> / <b>Q</b> (up to ×4) · <b>Esc</b> lowers it') : '';
+  glassTip.innerHTML = G.mode==='kaleido' ? (isTouch ? 'Hold <b>◂ TURN</b> or <b>TURN ▸</b> to turn the glass · <b>TOOLS</b> lowers it' : 'Turn the glass with <b>Q</b> / <b>E</b> or the mouse wheel · <b>Esc</b>, <b>K</b>, right-click or any walking key lowers it')
+    : G.mode==='scope' ? (isTouch ? 'Hold <b>◂ TURN</b> or <b>TURN ▸</b> to zoom (up to ×4) · <b>TOOLS</b> lowers it' : 'Zoom with the mouse wheel or <b>E</b> / <b>Q</b> (up to ×4) · <b>Esc</b>, <b>K</b>, <b>X</b> or right-click lowers it') : '';
   glassTip.style.display=glassTip.innerHTML?'block':'none';
   { linkEl.style.display='none'; }
   const gl=G.goalLine?G.goalLine():''; if(goalEl._t!==gl){ goalEl._t=gl; goalEl.textContent=gl; } goalEl.style.display=gl&&live?'block':'none';
@@ -339,7 +344,7 @@ setInterval(()=>{
 
 /* ---------------- controls panel, Hint button and idle nudges ---------------- */
 const CONTROLS={
-  keys:[['W S or ↑ ↓','Walk forward / back'],['A D','Step sideways'],['← → (or J L)','Turn'],['Mouse or drag','Look around'],['Space','Open Tools: Pick up rock, Put down rock, Use, Kaleidoscope, Telescope (zoom in), Scroll of the Law'],['In Tools','↑ ↓ choose · Space or Enter selects · 1–6 quick pick · Esc closes'],['E or click','Use what is in reach (a stone, a door, a scroll)'],['Q','Set a carried stone down (altar)'],['Kaleidoscope open','Q / E or mouse wheel turn the glass · Esc lowers it'],['Telescope open','Mouse wheel or E / Q zoom in and out (up to ×4) · Esc lowers it'],['Enter','Continue the text'],['1 / 2','Choose an answer'],['Shift','Hurry'],['Esc','Back to walking / close a panel'],['H or ?','Show or hide these controls']],
+  keys:[['W S or ↑ ↓','Walk forward / back'],['A D','Step sideways'],['← → (or J L)','Turn'],['Mouse or drag','Look around'],['Space','Open Tools: Pick up rock, Put down rock, Use, Kaleidoscope, Telescope (zoom in), Scroll of the Law'],['In Tools','↑ ↓ choose · Space or Enter selects · 1–6 quick pick · Esc closes'],['E or click','Use what is in reach (a stone, a door, a scroll)'],['Q','Set a carried stone down (altar)'],['K','Raise or lower the kaleidoscope'],['Kaleidoscope open','Q / E or mouse wheel turn the glass · Esc, K, X, right-click or any walking key (W A S D, ↑ ↓) lowers it'],['Telescope open','Mouse wheel or E / Q zoom in and out (up to ×4) · Esc lowers it'],['Enter','Continue the text'],['1 / 2','Choose an answer'],['Shift','Hurry'],['Esc','Back to walking / close a panel'],['H or ?','Show or hide these controls']],
   touch:[['Left stick','Walk (push further to go faster)'],['Drag right side','Look and turn'],['TOOLS','Pick up rock · Put down rock · Use · Kaleidoscope · Telescope (zoom in) · Scroll'],['USE','Appears when something can be used'],['◂ TURN   TURN ▸','Turn the kaleidoscope · zoom the telescope'],['NEXT','Continue the text'],['1 / 2','Choose an answer'],['? and Hint','Controls and the next step']]
 };
 const ctlBox=document.createElement('section'); ctlBox.id='controls-panel'; ctlBox.hidden=true; ctlBox.setAttribute('role','dialog'); ctlBox.setAttribute('aria-label','Controls');

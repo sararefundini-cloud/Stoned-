@@ -188,7 +188,7 @@ const ui = {
     const el=$('cue'); if(el && el._c!==c){ el._c=c; if(c) el.textContent=c; el.style.opacity=c?.8:0; } },
   help(){ $('help').style.display=hintsOn?'block':'none';
     $('help').innerHTML = G.hasScope
-      ? 'WASD / arrows move · mouse or drag to look · E use · Space tools<br>Kaleidoscope: Q / E or scroll turns it · Esc lowers it · H or ? all controls'
+      ? 'WASD / arrows move · mouse or drag to look · E use · Space tools<br>Kaleidoscope: K raises it · Q / E or scroll turns it · Esc, K, X, right-click or a walking key lowers it · H or ? all controls'
       : 'WASD / arrow keys move (←/→ turn) · mouse or drag to look · E use · Space tools · H or ? all controls'; }
 };
 function verseHTML(item){
